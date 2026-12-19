@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.2.1 — draft
+
+Bundle the release history with the skill and use portable URLs for catalog and available evidence. Assistant behavior remains untested.
+
 ## 0.2.0 — draft
 
 Remove the duplicate category file; the actual skill remains at `skills/<id>/SKILL.md`. Use the current catalog to find it. Assistant behavior remains untested.

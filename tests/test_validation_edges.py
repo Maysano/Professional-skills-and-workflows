@@ -14,7 +14,6 @@ class ValidationEdges(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
         shutil.copytree(ROOT/'skills',self.root/'skills')
-        shutil.copytree(ROOT/'changes',self.root/'changes')
     def tearDown(self): self.temp.cleanup()
     def modify(self,relative,fn):
         path=self.root/relative; _,front,body=path.read_text().split('---\n',2)
@@ -59,7 +58,7 @@ class ValidationEdges(unittest.TestCase):
 class LinkTests(unittest.TestCase):
     def test_broken_and_escaping_references_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             source=root/'skills/validate-product-definition/SKILL.md'
             original=source.read_text()
             for link in ['[bad](references/missing.md)','[bad](../../../../outside)','[bad](http://example.com)']:
@@ -71,7 +70,6 @@ class RequiredChecksTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             shutil.copytree(ROOT/'skills',root/'skills')
-            shutil.copytree(ROOT/'changes',root/'changes')
             source=root/'skills/validate-product-definition/SKILL.md'
             original=source.read_text()
             heading='## Checks for Claude and Codex'
@@ -106,7 +104,7 @@ class StandardStructureTests(unittest.TestCase):
 
     def test_validator_rejects_missing_and_out_of_order_sections(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             source=root/'skills/validate-product-definition/SKILL.md'
             original=source.read_text()
             for changed in (original.replace('## Output','## Result'),original.replace('## Inputs','## TEMP').replace('## Goal','## Inputs').replace('## TEMP','## Goal'), original.replace('Report the validation outcome, errors and warnings. Identify missing prerequisites and unresolved business decisions separately.','')):
@@ -115,7 +113,7 @@ class StandardStructureTests(unittest.TestCase):
 
     def test_validator_rejects_missing_workflow_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             source=root/'skills/prepare-product-handover/SKILL.md'
             source.write_text(source.read_text().replace('### Paths','### Alternatives'))
             with self.assertRaisesRegex(ValueError,'Paths'): all_products(root)

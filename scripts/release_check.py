@@ -9,9 +9,14 @@ from dependencies import resolve
 from git_provenance import digest_at_commit
 from packaging.specifiers import SpecifierSet
 
+def product_files(data):
+    files=[data['source']]
+    if data.get('history'): files.append(data['history'])
+    return files+sorted(data.get('resources',[]))
+
 def product_digest(data, root):
     h=hashlib.sha256()
-    files=[data['source']]+sorted(data.get('resources',[]))
+    files=product_files(data)
     for name in files:
         blob=(root/name).read_bytes(); key=name.encode('utf8')
         h.update(len(key).to_bytes(8,'big'));h.update(key)
@@ -60,7 +65,7 @@ def validate_selection(products, selection, root=ROOT, plugin_index=None, verify
             if item.get('sha256') != product_digest(p,root):
                 raise ValueError(f'{ident}: selected content digest does not match source')
             if verify_git:
-                files=[p['source']]+sorted(p.get('resources',[]))
+                files=product_files(p)
                 if digest_at_commit(root,item['revision'],files) != item['sha256']:
                     raise ValueError(f'{ident}: source revision does not contain selected product bytes')
         if not p.get('owner') or not p.get('license') or not p.get('maintainers'):

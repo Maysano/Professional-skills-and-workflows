@@ -2,20 +2,19 @@
 name: validate-product-definition
 description: Validate an existing data product definition and explain schema errors.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   odps-display-name: Validate a product definition
   odps-status: experimental
   odps-kind: capability
   odps-scope: sdk
   odps-source-type: local
-  odps-release-history: changes/validate-product-definition.md
-  odps-catalog-path: catalog/index.json
+  odps-release-history: RELEASE-HISTORY.md
   odps-domains: '[]'
   odps-license: 'null'
   odps-owner: 'null'
   odps-creators: '[]'
   odps-maintainers: '[]'
-  odps-sdk: '{"constraint":"==0.9.0","evidence":"docs/implementation-mapping.md","package":"open-data-products","version_scheme":"pep440"}'
+  odps-sdk: '{"constraint":"==0.9.0","evidence":"https://github.com/Maysano/Professional-skills-and-workflows/blob/main/docs/implementation-mapping.md","package":"open-data-products","version_scheme":"pep440"}'
   odps-plugins: 'null'
   odps-dependencies: '[]'
   odps-environments: '{"claude-code":{"evidence":null,"status":"untested","tested_versions":null},"codex":{"evidence":null,"status":"untested","tested_versions":null}}'
@@ -23,6 +22,7 @@ metadata:
   odps-execution-paths: '["cli"]'
   odps-workflow-paths: '[]'
   odps-resources: '[]'
+  odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
 ## Goal

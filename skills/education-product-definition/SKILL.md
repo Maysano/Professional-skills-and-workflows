@@ -2,14 +2,13 @@
 name: education-product-definition
 description: Draft an education enrollment data product and identify decisions needed before validation.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   odps-display-name: Draft an education product definition
   odps-status: experimental
   odps-kind: capability
   odps-scope: domain
   odps-source-type: local
-  odps-release-history: changes/education-product-definition.md
-  odps-catalog-path: catalog/index.json
+  odps-release-history: RELEASE-HISTORY.md
   odps-domains: '["education"]'
   odps-license: 'null'
   odps-owner: 'null'
@@ -23,6 +22,7 @@ metadata:
   odps-execution-paths: '["cli"]'
   odps-workflow-paths: '[]'
   odps-resources: '[]'
+  odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
 ## Goal
