@@ -24,6 +24,9 @@ class BuildTests(unittest.TestCase):
                         self.assertEqual(generated.read_bytes(),(checked_in/generated.relative_to(package)).read_bytes())
                 self.assertIn('name: ' + json.dumps(item['id']), content)
                 self.assertIn('description: ' + json.dumps(item['purpose'], ensure_ascii=False), content)
+                self.assertEqual(expected,{Path('SKILL.md')})
+                self.assertIn('## Checks for Claude and Codex',content)
+                self.assertNotIn('references/',content)
                 self.assertFalse((package / 'references/setup.md').exists())
                 self.assertFalse((package / 'references/plugin-dependencies.md').exists())
                 for resource in item['resources']:

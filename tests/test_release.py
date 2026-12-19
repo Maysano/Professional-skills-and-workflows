@@ -34,6 +34,7 @@ class ReleaseTests(unittest.TestCase):
             p['owner']='Fictional owner';p['maintainers']=['Fictional maintainer'];p['license']='Apache-2.0';p['sdk'].update(constraint='>=0.9.0',evidence='fixture');p['plugins']=[]
         edu=next(x for x in products if x['id']=='education-product-definition')
         dep=next(x for x in products if x['id']=='validate-product-definition')
+        edu['dependencies']=[{'id':'validate-product-definition','required':True,'constraint':None}]
         selection={'schema_version':1,'approved':True,'products':[{'id':p['id'],'version':p['version'],'revision':'a'*40,'sdk_version':'0.9.0','sha256':product_digest(p,ROOT)} for p in [edu,dep]]}
         with self.assertRaisesRegex(ValueError,'unknown'):validate_selection(products,selection)
         edu['dependencies'][0]['constraint']='>=0.2.0'

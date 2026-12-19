@@ -6,7 +6,7 @@
   "kind": "capability",
   "scope": "sdk",
   "domains": [],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "experimental",
   "license": null,
   "owner": null,
@@ -39,9 +39,7 @@
   "execution_paths": [
     "cli"
   ],
-  "resources": [
-    "resources/validate-product-definition/example.md"
-  ],
+  "resources": [],
   "workflow_paths": [],
   "source_type": "local"
 }
@@ -53,6 +51,12 @@ Validate an existing data product definition and explain schema errors. This exp
 
 ## Assistant instructions
 
-Ask for the definition file. Run `open-data-products validate <file>` after checking the installed SDK. Report the exit status and diagnostics. Do not edit the input unless asked. Schema validation is not business approval. If the SDK or schema is unavailable, stop validation and report the blocker.
+## Checks for Claude and Codex
 
-[Validation example](references/example.md).
+Use the normal shell. Check that `open-data-products --version` succeeds and `open-data-products validate --help` is available. Confirm the user has supplied an accessible product definition and the intended file is the one to validate. These checks do not establish that its content is valid. If the command or file is unavailable, report the missing prerequisite and stop validation; do not guess an installation or schema.
+
+## Validate
+
+Run `open-data-products validate <file>` using the supplied path. Report the outcome, errors and warnings. Do not modify the file unless requested. Schema validation does not constitute business approval.
+
+For example, a schema-valid synthetic product can still need an owner and business review; identify those as separate decisions.

@@ -16,7 +16,7 @@ def main():
     for data,body in products:
         if data['source_type'] != 'local':
             continue
-        folder=args.output/data['id']; (folder/'references').mkdir(parents=True)
+        folder=args.output/data['id']; folder.mkdir(parents=True)
         (folder/'SKILL.md').write_text('---\nname: '+json.dumps(data['id'])+'\ndescription: '+json.dumps(data['purpose'],ensure_ascii=False)+'\n---\n\n'+body+'\n')
         for resource in data.get('resources', []):
             relative = Path(resource).relative_to(Path('resources') / data['id'])

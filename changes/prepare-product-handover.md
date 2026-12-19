@@ -1,5 +1,9 @@
 # Prepare a product handover history
 
+## 0.1.1 — draft
+
+Make Claude and Codex prerequisite checks self-contained. Assistant behavior remains untested.
+
 ## 0.1.0 — draft
 
 Initial local draft. Owner, license and assistant compatibility are unverified. No release has been published.
