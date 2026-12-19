@@ -35,6 +35,7 @@ class RequestAutomationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'owner, license'):check(self.root,'validate-product-definition')
         _,front,body=source.read_text().split('---\n',2);data=yaml.safe_load(front);meta=data['metadata']
         meta['odps-owner']=json.dumps('Example owner');meta['odps-creators']=json.dumps(['Example creator']);meta['odps-maintainers']=json.dumps(['Example maintainer']);meta['odps-license']=json.dumps('Apache-2.0');data['license']='Apache-2.0'
+        meta['odps-plugins']='null'
         source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body)
         with self.assertRaisesRegex(ValueError,'plugins'):check(self.root,'validate-product-definition')
         meta['odps-plugins']='[]';source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body)

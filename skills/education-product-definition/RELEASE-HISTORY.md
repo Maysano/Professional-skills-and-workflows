@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.3.1 — draft
+
+Record that the SDK-only validation path requires no additional plugin. Assistant behavior remains untested.
+
 ## 0.3.0 — draft
 
 Rename the product kind from capability to skill. Assistant behavior remains untested.
