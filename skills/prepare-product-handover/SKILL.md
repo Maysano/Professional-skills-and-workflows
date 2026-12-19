@@ -2,14 +2,13 @@
 name: prepare-product-handover
 description: Prepare a draft handover from a business brief and identify decisions needing review.
 metadata:
-  version: 0.2.0
+  version: 0.2.1
   odps-display-name: Prepare a product handover
   odps-status: experimental
   odps-kind: workflow
   odps-scope: sdk
   odps-source-type: local
-  odps-release-history: changes/prepare-product-handover.md
-  odps-catalog-path: catalog/index.json
+  odps-release-history: RELEASE-HISTORY.md
   odps-domains: '[]'
   odps-license: 'null'
   odps-owner: 'null'
@@ -23,6 +22,7 @@ metadata:
   odps-execution-paths: '["cli"]'
   odps-workflow-paths: '[]'
   odps-resources: '[]'
+  odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
 ## Goal

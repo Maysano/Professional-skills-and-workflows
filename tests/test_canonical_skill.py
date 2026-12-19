@@ -20,7 +20,7 @@ class CanonicalSkillTests(unittest.TestCase):
             self.assertNotIn('odps-source-path',front['metadata'])
     def test_edits_to_skill_are_seen_without_a_second_source(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp); shutil.copytree(ROOT/'skills',root/'skills')
             path=root/'skills/validate-product-definition/SKILL.md'
             path.write_text(path.read_text().replace('odps-display-name: Validate a product definition','odps-display-name: Updated validation'))
             product=next(p for p,_ in all_products(root) if p['id']=='validate-product-definition')
@@ -30,11 +30,11 @@ class AdditionalFilesTests(unittest.TestCase):
     def test_declared_reference_is_indexed_and_changes_product_digest(self):
         from release_check import product_digest
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             skill=root/'skills/validate-product-definition/SKILL.md'
             folder=skill.parent/'references';folder.mkdir();reference=folder/'guide.md';reference.write_text('Synthetic reference')
             _,front,body=skill.read_text().split('---\n',2);data=yaml.safe_load(front)
-            data['metadata']['odps-resources']=json.dumps([reference.relative_to(root).as_posix()])
+            data['metadata']['odps-resources']=json.dumps([reference.relative_to(skill.parent).as_posix()])
             skill.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body+'\n[Guide](references/guide.md)\n')
             product=next(p for p,_ in all_products(root) if p['id']=='validate-product-definition')
             self.assertEqual(product['resources'],['skills/validate-product-definition/references/guide.md'])
@@ -46,8 +46,21 @@ class AdditionalFilesTests(unittest.TestCase):
             self.assertNotEqual(before,product_digest(product,root))
     def test_undeclared_and_symlinked_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             folder=root/'skills/validate-product-definition';extra=folder/'extra.txt';extra.write_text('unlisted')
             with self.assertRaisesRegex(ValueError,'declare every'):all_products(root)
-            extra.unlink();extra.symlink_to(root/'changes')
+            extra.unlink();extra.symlink_to(root/'skills')
             with self.assertRaisesRegex(ValueError,'symlink'):all_products(root)
+
+class BundledHistoryTests(unittest.TestCase):
+    def test_history_copies_with_skill_and_is_covered_by_release_digest(self):
+        from release_check import product_digest
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
+            product=next(p for p,_ in all_products(root) if p['id']=='validate-product-definition')
+            skill_dir=root/'skills'/product['id']
+            installed=root/'installed'/product['id'];shutil.copytree(skill_dir,installed)
+            self.assertTrue((installed/'RELEASE-HISTORY.md').is_file())
+            before=product_digest(product,root)
+            (root/product['history']).write_text('Changed history')
+            self.assertNotEqual(before,product_digest(product,root))

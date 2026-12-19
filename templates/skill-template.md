@@ -8,8 +8,7 @@ metadata:
   odps-kind: capability
   odps-scope: sdk
   odps-source-type: local
-  odps-release-history: changes/example-skill.md
-  odps-catalog-path: catalog/index.json
+  odps-release-history: RELEASE-HISTORY.md
   odps-domains: '[]'
   odps-license: 'null'
   odps-owner: 'null'
@@ -23,6 +22,7 @@ metadata:
   odps-execution-paths: '["cli"]'
   odps-workflow-paths: '[]'
   odps-resources: '[]'
+  odps-catalog-url: https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json
 ---
 
 # Skill title

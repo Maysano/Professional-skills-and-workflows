@@ -38,6 +38,19 @@ def load(path, root=ROOT):
             data[key] = json.loads(meta['odps-'+key.replace('_','-')])
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError(f'{path}: missing or invalid skill metadata: {exc}') from exc
+    if data['history'] != 'RELEASE-HISTORY.md':
+        raise ValueError(f'{path}: release history must be RELEASE-HISTORY.md in the skill folder')
+    data['history']=(path.parent/'RELEASE-HISTORY.md').relative_to(root).as_posix()
+    catalog_url='https://raw.githubusercontent.com/Maysano/Professional-skills-and-workflows/main/catalog/index.json'
+    if meta.get('odps-catalog-url') != catalog_url or 'odps-catalog-path' in meta:
+        raise ValueError(f'{path}: catalog metadata must use the public catalog URL')
+    sdk=data.get('sdk')
+    if not isinstance(sdk,dict): raise ValueError(f'{path}: sdk metadata must be a mapping')
+    evidence=sdk.get('evidence')
+    if evidence is not None:
+        url=urlparse(evidence) if isinstance(evidence,str) else None
+        if not url or url.scheme!='https' or not url.hostname or url.username or url.password:
+            raise ValueError(f'{path}: SDK evidence must be a public HTTPS URL or unknown')
     if data['license'] != front.get('license'):
         raise ValueError(f'{path}: license front matter and metadata disagree')
     body = parts[2]
@@ -95,17 +108,18 @@ def load(path, root=ROOT):
         rel=Path(name)
         if rel.is_absolute() or '..' in rel.parts or rel.as_posix()!=name:
             raise ValueError(f'{path}: invalid resource path {name}')
-        candidate=root/name
+        candidate=path.parent/name
         if not candidate.resolve().is_relative_to(path.parent.resolve()) or not candidate.is_file() or candidate.is_symlink() or any(p.is_symlink() for p in candidate.parents if p!=path.parent and p.is_relative_to(path.parent)):
             raise ValueError(f'{path}: invalid resource {name}')
-        if candidate.resolve()==path.resolve(): raise ValueError(f'{path}: skill file cannot be listed as a resource')
+        if candidate.resolve() in (path.resolve(), (root/data['history']).resolve()): raise ValueError(f'{path}: skill and history must not be listed as resources')
+    data['resources']=[(path.parent/name).relative_to(root).as_posix() for name in resources]
     folder_files=[]
     for candidate in path.parent.rglob('*'):
         if candidate.is_symlink() or not (candidate.is_file() or candidate.is_dir()):
             raise ValueError(f'{path}: invalid resource or symlink {candidate}')
-        if candidate.is_file() and candidate != path:
+        if candidate.is_file() and candidate not in (path, root/data['history']):
             folder_files.append(candidate.relative_to(root).as_posix())
-    if set(folder_files)!=set(resources):
+    if set(folder_files)!=set(data['resources']):
         raise ValueError(f'{path}: invalid resource list; declare every additional file in metadata')
     plugins=data.get('plugins')
     if plugins is not None:
