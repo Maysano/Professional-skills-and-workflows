@@ -15,10 +15,20 @@ class BuildTests(unittest.TestCase):
             for item in catalog['products']:
                 package = Path(tmp) / item['id']
                 content = (package / 'SKILL.md').read_text()
+                checked_in=ROOT/'skills'/item['id']
+                expected={p.relative_to(package) for p in package.rglob('*') if p.is_file()}
+                actual={p.relative_to(checked_in) for p in checked_in.rglob('*') if p.is_file()}
+                self.assertEqual(expected,actual)
+                for generated in package.rglob('*'):
+                    if generated.is_file():
+                        self.assertEqual(generated.read_bytes(),(checked_in/generated.relative_to(package)).read_bytes())
                 self.assertIn('name: ' + json.dumps(item['id']), content)
                 self.assertIn('description: ' + json.dumps(item['purpose'], ensure_ascii=False), content)
                 self.assertTrue((package / 'references/setup.md').is_file())
                 self.assertTrue((package / 'references/plugin-dependencies.md').is_file())
+                for resource in item['resources']:
+                    relative=Path(resource).relative_to(Path('resources')/item['id'])
+                    self.assertEqual((package/'references'/relative).read_bytes(),(ROOT/resource).read_bytes())
 
     def test_catalog_is_deterministic(self):
         paths = [ROOT / 'catalog/index.json', ROOT / 'catalog/README.md']

@@ -144,6 +144,61 @@ def perform(action, dest, ident, manifest=None, version=None, source=None):
         else:
             print(f'Recovery incomplete: previous files remain at {backup}', file=__import__('sys').stderr)
 
+def replace_with_backup(dest, ident, manifest, version, source, backup_path):
+    """Back up an untrusted copy before replacing it, restoring on failure."""
+    identifier(ident)
+    receipts=state_dirs(dest); target=dest/ident
+    safe_tree(target)
+    if backup_path.exists() or backup_path.is_symlink(): raise InstallError('backup path already exists')
+    if backup_path.parent.is_symlink() or not backup_path.parent.is_dir(): raise InstallError('backup parent must be an existing directory')
+    backup_resolved=backup_path.resolve(); dest_resolved=dest.resolve(); source_resolved=source.resolve()
+    if backup_resolved.is_relative_to(dest_resolved) or backup_resolved.is_relative_to(source_resolved) or dest_resolved.is_relative_to(backup_resolved):
+        raise InstallError('backup must be outside destination and source')
+    product=read_manifest(manifest,ident,version)
+    safe_tree(source)
+    if source.name!=ident or digest(source)!=product.get('sha256'): raise InstallError('replacement source does not match manifest')
+    import yaml
+    try:
+        parts=(source/'SKILL.md').read_text().split('---\n',2)
+        if len(parts)!=3 or parts[0]!='' or yaml.safe_load(parts[1]).get('name')!=ident: raise ValueError('front matter name mismatch')
+    except (OSError,ValueError,AttributeError) as exc: raise InstallError(f'invalid package: {exc}') from exc
+    for dep in product['dependencies']:
+        if receipt_for(dest,dep['id'])['version']!=dep['version']: raise InstallError(f"dependency {dep['id']} version mismatch")
+    for file in receipts.glob('*.json'):
+        if file.stem==ident: continue
+        record=receipt_for(dest,file.stem)
+        for dep in record.get('dependencies',[]):
+            if dep['id']==ident and dep['version']!=version: raise InstallError(f'{file.stem} requires installed version {dep["version"]}')
+    receipt=receipts/(ident+'.json')
+    if receipt.is_symlink(): raise InstallError('receipt is a symlink; move it manually')
+    original_hash=digest(target)
+    backup_path.mkdir()
+    try:
+        shutil.copytree(target,backup_path/ident,symlinks=False)
+        if digest(backup_path/ident)!=original_hash or digest(target)!=original_hash: raise InstallError('backup verification failed or source changed')
+        if receipt.exists(): shutil.copyfile(receipt,backup_path/'receipt.json')
+    except BaseException:
+        shutil.rmtree(backup_path,ignore_errors=True)
+        raise
+    work=Path(tempfile.mkdtemp(prefix='.sdk-skill-replace-',dir=dest));old=work/ident;oldreceipt=work/'receipt.json'
+    moved=False; receipt_moved=False; completed=False
+    try:
+        os.replace(target,old);moved=True
+        if receipt.exists(): os.replace(receipt,oldreceipt);receipt_moved=True
+        record=perform('install',dest,ident,manifest,version,source)
+        completed=True
+        return {'status':'replaced','backup':str(backup_path),'receipt':record}
+    except BaseException as exc:
+        try:
+            if moved and not target.exists(): os.replace(old,target);moved=False
+            if receipt_moved and not receipt.exists(): os.replace(oldreceipt,receipt);receipt_moved=False
+        except OSError as restore:
+            raise InstallError(f'replacement failed ({exc}); recovery failed ({restore}); previous files remain in {work}; backup at {backup_path}') from exc
+        raise
+    finally:
+        if completed or (not old.exists() and not oldreceipt.exists()): shutil.rmtree(work,ignore_errors=True)
+        else: print(f'Previous files remain in {work}; backup at {backup_path}',file=__import__('sys').stderr)
+
 def plan_set(dest, manifest, ident, version, source_root):
     """Validate an explicit version set and return dependencies before dependents."""
     state_dirs(dest)
@@ -200,14 +255,24 @@ def install_set(dest,manifest,ident,version,source_root):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['inspect','install','install-set','upgrade','rollback','uninstall'])
+    p.add_argument('action',choices=['inspect','install','install-set','upgrade','rollback','uninstall','backup-replace'])
     p.add_argument('--destination',type=Path,required=True)
     p.add_argument('--id',required=True)
     p.add_argument('--manifest',type=Path); p.add_argument('--version'); p.add_argument('--source',type=Path)
     p.add_argument('--source-root',type=Path,help='Directory of reviewed folders for install-set')
+    p.add_argument('--backup',type=Path,help='New backup directory outside the destination')
     p.add_argument('--apply',action='store_true',help='Explicitly apply the requested change')
     args=p.parse_args()
     try:
+        if args.action == 'backup-replace':
+            if not args.manifest or not args.version or not args.source or not args.backup: p.error('manifest, version, source and backup are required')
+            if not args.apply:
+                product=read_manifest(args.manifest,args.id,args.version)
+                print(json.dumps({'action':args.action,'existing':str(args.destination/args.id),'backup':str(args.backup),'source':str(args.source),'selection':product},indent=2))
+                print('Preview only. Pass --apply to make this change.')
+                return
+            print(json.dumps(replace_with_backup(args.destination,args.id,args.manifest,args.version,args.source,args.backup),indent=2))
+            return
         if args.action == 'install-set':
             if not args.manifest or not args.version or not args.source_root: p.error('manifest, version and source-root are required')
             plan=plan_set(args.destination,args.manifest,args.id,args.version,args.source_root)

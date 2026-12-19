@@ -6,6 +6,7 @@ from pathlib import Path
 from library import ROOT, all_products
 from versions import Version, satisfies
 from dependencies import resolve
+from git_provenance import digest_at_commit
 from packaging.specifiers import SpecifierSet
 
 def product_digest(data, root):
@@ -40,7 +41,7 @@ def check_baseline(products, baseline, root=ROOT):
         if product['version'] not in history: raise ValueError(f'{ident}: missing history entry')
     return True
 
-def validate_selection(products, selection, root=ROOT, plugin_index=None):
+def validate_selection(products, selection, root=ROOT, plugin_index=None, verify_git=False):
     if selection.get('schema_version') != 1 or selection.get('approved') is not True:
         raise ValueError('selection must be approved schema version 1')
     selected={}
@@ -55,8 +56,13 @@ def validate_selection(products, selection, root=ROOT, plugin_index=None):
         if ident not in available or available[ident]['version'] != item['version']:
             raise ValueError(f'{ident}: selected source version unavailable')
         p=available[ident]
-        if p['source_type']=='local' and item.get('sha256') != product_digest(p,root):
-            raise ValueError(f'{ident}: selected content digest does not match source')
+        if p['source_type']=='local':
+            if item.get('sha256') != product_digest(p,root):
+                raise ValueError(f'{ident}: selected content digest does not match source')
+            if verify_git:
+                files=[p['source']]+sorted(p.get('resources',[]))
+                if digest_at_commit(root,item['revision'],files) != item['sha256']:
+                    raise ValueError(f'{ident}: source revision does not contain selected product bytes')
         if not p.get('owner') or not p.get('license') or not p.get('maintainers'):
             raise ValueError(f'{ident}: owner, maintainer and license are required for release')
         sdk=p.get('sdk') or {}
@@ -87,6 +93,6 @@ def main():
     parser.add_argument('--plugin-index',type=Path)
     args=parser.parse_args(); products=[p for p,_ in all_products()]
     check_baseline(products,json.loads(args.baseline.read_text()))
-    validate_selection(products,json.loads(args.selection.read_text()),plugin_index=json.loads(args.plugin_index.read_text()) if args.plugin_index else None)
+    validate_selection(products,json.loads(args.selection.read_text()),plugin_index=json.loads(args.plugin_index.read_text()) if args.plugin_index else None,verify_git=True)
     print('Release metadata checks passed; human review and release evidence still required.')
 if __name__=='__main__': main()

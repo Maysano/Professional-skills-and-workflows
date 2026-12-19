@@ -48,7 +48,9 @@
   "execution_paths": [
     "cli"
   ],
-  "resources": [],
+  "resources": [
+    "resources/education-product-definition/example.md"
+  ],
   "workflow_paths": [],
   "source_type": "local"
 }
@@ -72,3 +74,5 @@ Draft an education enrollment data product and identify decisions needed before 
    Optional plugins do not block a path that does not use them.
 
 Use synthetic course enrollment data. Ask for educational purpose, event definitions, responsible institution and product owner, access, retention and sensitivity. Do not invent these decisions. Produce a clearly labeled draft and report unresolved questions. For schema validation install and consult `validate-product-definition`; if unavailable, report validation blocked. Do not claim legal compliance.
+
+Use the [synthetic example](references/example.md) to explain expected output and unresolved decisions.
