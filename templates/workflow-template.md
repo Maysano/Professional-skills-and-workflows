@@ -45,6 +45,8 @@ When a required SDK or plugin is missing, explain its purpose, give its verified
 
 For each required commercial plugin, ask whether the user already has a valid license or entitlement. If not, ask them to purchase or obtain access through the verified product link before installing or using that plugin. Do not purchase automatically, invent a price or request license secrets in chat. If the link or entitlement process is unknown, report the blocker. Optional plugins do not require a purchase unless their path is selected.
 
+For each plugin listed in the Maysano plugin store, include its exact store ID in that plugin's `odps-plugins` metadata as `store_plugin_id` and retain the following lookup instructions in this section: Claude or Codex can read `https://plugins.maysano.com/api/plugin-index`, match the declared ID exactly against `plugins[].id`, and show the matching `details_url` to the user. The index lists products; it does not prove release availability, installation compatibility, or entitlement. If the ID is absent, the index is unavailable, or its URL is invalid, report the blocker and do not guess a link. Keep plugin installation and local checks in this skill. For plugins not listed in this store, provide their own verified product links instead.
+
 Test the checks with prerequisites available and unavailable. If an assistant has not been tested, record its status as untested.
 
 

@@ -131,6 +131,9 @@ def load(path, root=ROOT):
             if not isinstance(plugin,dict) or not ID.fullmatch(plugin.get('id','')) or not isinstance(plugin.get('required'),bool):
                 raise ValueError(f'{path}: invalid plugin requirement')
             plugin_ids.append(plugin['id'])
+            store_id=plugin.get('store_plugin_id')
+            if store_id is not None and (not isinstance(store_id,str) or not ID.fullmatch(store_id) or len(store_id)>64):
+                raise ValueError(f'{path}: invalid store plugin ID')
             for field in ('details_url','installation_url'):
                 value=plugin.get(field)
                 if value is not None:
