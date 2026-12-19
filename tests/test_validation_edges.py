@@ -127,3 +127,7 @@ class CommercialLicenseTemplateTests(unittest.TestCase):
                 self.assertIn('purchase or obtain',text)
                 self.assertIn('do not purchase automatically',text)
                 self.assertIn('optional plugins',text)
+                self.assertIn('https://plugins.maysano.com/api/plugin-index',text)
+                self.assertIn('store_plugin_id',text)
+                self.assertIn('details_url',text)
+                self.assertIn('do not guess a link',text)

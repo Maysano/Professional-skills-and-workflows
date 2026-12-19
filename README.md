@@ -12,6 +12,8 @@ Each skill includes its own checks and setup guidance for Claude and Codex. If a
 
 The metadata records the skill's version, status, ownership, SDK and plugin requirements, compatibility, effects and other discovery details. Structured values are JSON encoded as strings: `null` means unknown, while `[]` means a confirmed empty list. Unknown ownership, licenses and compatibility are not invented.
 
+A plugin listed in the Maysano store can include its exact stable `store_plugin_id` inside its `odps-plugins` entry. Skills retain their own local prerequisite and installation checks and tell assistants how to resolve a product page through `https://plugins.maysano.com/api/plugin-index`. A store listing does not establish release availability, installation compatibility or a user's entitlement. For plugins outside that store, the skill must supply its own verified product link.
+
 Each skill's `odps-release-history` points to `RELEASE-HISTORY.md` in the same folder. Copy the entire skill folder when installing so the history and any other supporting files remain available. The machine-readable catalog is generated from the skill metadata.
 
 ## Request a skill or workflow

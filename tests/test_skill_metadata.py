@@ -33,6 +33,21 @@ class SkillMetadataTests(unittest.TestCase):
             self.assertIn('version',front['metadata'])
             self.assertTrue(all(isinstance(x,str) for x in front['metadata'].values()))
 
+    def test_store_plugin_ids_are_validated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
+            source=root/'skills/validate-product-definition/SKILL.md'
+            _,front,body=source.read_text().split('---\n',2);data=yaml.safe_load(front)
+            plugin={'id':'integration','required':True,'store_plugin_id':'databricks'}
+            def save():
+                data['metadata']['odps-plugins']=json.dumps([plugin])
+                source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body)
+            save()
+            selected=next(p for p,_ in all_products(root) if p['id']=='validate-product-definition')
+            self.assertEqual(selected['plugins'][0]['store_plugin_id'],'databricks')
+            plugin['store_plugin_id']='../bad';save()
+            with self.assertRaisesRegex(ValueError,'invalid store plugin ID'): all_products(root)
+
     def test_unknown_and_empty_plugin_metadata_are_distinct(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
