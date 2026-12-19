@@ -1,0 +1,9 @@
+# Contributing
+
+Propose a capability or workflow with a clear outcome, attribution and permission to contribute. Copy the appropriate template to the matching `skills/` or `workflows/` folder, choose a globally unique lowercase ID matching the filename, complete the metadata and both sections, and add a product history in `changes/`. Run `python3 scripts/validate_catalog.py` and `python3 -m unittest discover -s tests`. Review license, owner, evidence, effects and dependencies before publication. Do not include credentials or customer information.
+
+Each product has one canonical source; generated folders are disposable. Plugin-owned skills remain upstream unless redistribution is explicitly permitted and a pinned reviewed copy is agreed. Sync by reviewed change with provenance; never silently replace another installed copy.
+
+Install development requirements with `python3 -m pip install -r requirements-dev.txt`. The pull-request check is read-only and uses no secrets. A separate trusted `main` push workflow regenerates the indexes and commits only those two files. It fails on branch advancement or protected-branch write denial; do not weaken branch protection. A maintainer may instead regenerate locally and submit a reviewed pull request. Neither workflow has been observed running on GitHub. Release review must require matching generated indexes and inspect source, rights and compatibility evidence.
+
+External listings belong in `catalog/external/<id>.yaml`. They are metadata-only, require a public HTTPS canonical URL, owner, license and explicit permission to link, and are never built into local assistant packages. See the fictional test record in `tests/test_external.py`. Record unknown upstream revision explicitly; do not imply reproducible installation. Source availability, rights and attribution require human review.

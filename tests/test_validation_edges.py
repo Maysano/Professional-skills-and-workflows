@@ -1,0 +1,43 @@
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+import yaml
+from jsonschema import Draft202012Validator
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from library import all_products
+
+class ValidationEdges(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
+        shutil.copytree(ROOT/'skills',self.root/'skills')
+        shutil.copytree(ROOT/'changes',self.root/'changes')
+    def tearDown(self): self.temp.cleanup()
+    def modify(self,relative,fn):
+        path=self.root/relative; _,front,body=path.read_text().split('---\n',2)
+        meta=yaml.safe_load(front); fn(meta)
+        path.write_text('---\n'+json.dumps(meta)+'\n---\n'+body)
+    def test_missing_dependency_and_cycle(self):
+        p='skills/sdk/skills/validate-product-definition.md'
+        self.modify(p,lambda x:x.update(dependencies=[{'id':'absent','required':True,'constraint':None}]))
+        with self.assertRaisesRegex(ValueError,'missing dependency'): all_products(self.root)
+        self.modify(p,lambda x:x.update(dependencies=[{'id':'education-product-definition','required':True,'constraint':None}]))
+        with self.assertRaisesRegex(ValueError,'cycle'): all_products(self.root)
+    def test_escaping_resource_and_stable_owner(self):
+        p='skills/sdk/skills/validate-product-definition.md'
+        self.modify(p,lambda x:x.update(resources=['../../outside']))
+        with self.assertRaisesRegex(ValueError,'invalid resource'): all_products(self.root)
+        self.modify(p,lambda x:x.update(resources=[],status='stable'))
+        with self.assertRaisesRegex(ValueError,'owner'): all_products(self.root)
+    def test_schema_and_unknown_schema(self):
+        schema=json.loads((ROOT/'catalog/schema.json').read_text()); index=json.loads((ROOT/'catalog/index.json').read_text())
+        validator=Draft202012Validator(schema); self.assertFalse(list(validator.iter_errors(index)))
+        index['schema_version']='9.0.0'; self.assertTrue(list(validator.iter_errors(index)))
+    def test_templates_have_valid_front_matter(self):
+        for p in (ROOT/'templates').glob('*.md'):
+            _,front,body=p.read_text().split('---\n',2)
+            self.assertIsInstance(yaml.safe_load(front),dict)
+            self.assertEqual(body.count('### First-use setup'),1)
