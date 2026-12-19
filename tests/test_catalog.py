@@ -10,12 +10,14 @@ class CatalogTests(unittest.TestCase):
         products=all_products()
         self.assertEqual({p['id'] for p,_ in products},{'validate-product-definition','prepare-product-handover','education-product-definition'})
         edu=next(p for p,_ in products if p['id']=='education-product-definition')
-        self.assertEqual(edu['dependencies'],[{'id':'validate-product-definition','required':True,'constraint':None}])
+        self.assertEqual(edu['dependencies'],[])
     def test_assistant_instructions_have_setup(self):
         for data,body in all_products():
             self.assertNotIn('references/setup.md',body)
             self.assertNotIn('references/plugin-dependencies.md',body)
-            self.assertNotIn('odp-sdk-setup',body)
+            self.assertIn('## Checks for Claude and Codex',body)
+            self.assertIn('open-data-products --version',body)
+            self.assertNotIn('references/',body)
             self.assertEqual(data['environments']['codex']['status'],'untested')
 
 if __name__=='__main__': unittest.main()

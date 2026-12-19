@@ -54,4 +54,10 @@ Validate an existing data product definition and explain schema errors. This exp
 
 ## Assistant instructions
 
-Ask for the definition file. Run `open-data-products validate <file>` after checking the installed SDK. Report the exit status and diagnostics. Do not edit the input unless asked. Schema validation is not business approval. If the SDK or schema is unavailable, stop validation and report the blocker.
+## Checks for Claude and Codex
+
+Describe task-specific, local prerequisite checks using the assistant's normal shell. State how to distinguish missing, incompatible and unknown prerequisites, and what work can continue. Do not require a separate setup file or helper tool.
+
+## Steps
+
+Describe the task, inputs, decisions, outputs, effects and failure handling. Identify approval points before external writes. Include a short synthetic example.

@@ -14,7 +14,7 @@ class ValidationEdges(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
         shutil.copytree(ROOT/'skills',self.root/'skills')
-        shutil.copytree(ROOT/'changes',self.root/'changes');shutil.copytree(ROOT/'resources',self.root/'resources')
+        shutil.copytree(ROOT/'changes',self.root/'changes')
     def tearDown(self): self.temp.cleanup()
     def modify(self,relative,fn):
         path=self.root/relative; _,front,body=path.read_text().split('---\n',2)
@@ -24,6 +24,7 @@ class ValidationEdges(unittest.TestCase):
         p='skills/sdk/skills/validate-product-definition.md'
         self.modify(p,lambda x:x.update(dependencies=[{'id':'absent','required':True,'constraint':None}]))
         with self.assertRaisesRegex(ValueError,'missing dependency'): all_products(self.root)
+        self.modify('skills/domains/education/skills/education-product-definition.md',lambda x:x.update(dependencies=[{'id':'validate-product-definition','required':True,'constraint':None}]))
         self.modify(p,lambda x:x.update(dependencies=[{'id':'education-product-definition','required':True,'constraint':None}]))
         with self.assertRaisesRegex(ValueError,'cycle'): all_products(self.root)
     def test_escaping_resource_and_stable_owner(self):
@@ -40,13 +41,14 @@ class ValidationEdges(unittest.TestCase):
         for p in (ROOT/'templates').glob('*.md'):
             _,front,body=p.read_text().split('---\n',2)
             self.assertIsInstance(yaml.safe_load(front),dict)
+            self.assertIn('## Checks for Claude and Codex',body)
             self.assertNotIn('references/setup.md',body)
             self.assertNotIn('references/plugin-dependencies.md',body)
 
 class LinkTests(unittest.TestCase):
     def test_broken_and_escaping_references_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes');shutil.copytree(ROOT/'resources',root/'resources')
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
             source=root/'skills/sdk/skills/validate-product-definition.md'
             original=source.read_text()
             for link in ['[bad](references/missing.md)','[bad](../../../../outside)','[bad](http://example.com)']:

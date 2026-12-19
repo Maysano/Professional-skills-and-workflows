@@ -55,4 +55,10 @@ Prepare a draft handover from a business brief and identify decisions needing re
 
 ## Assistant instructions
 
-Ask for the brief, intended outcome and responsible owner. Check SDK version and the handover guide before running `open-data-products handover prepare --input <path> --json`. This can send business content to a configured provider and write local files: explain the effects and obtain required authorization. Missing owner or other blocking decisions remain unresolved; do not assert approval. Review all drafts. Jira delivery is separate and requires explicit authorization; never initiate it as part of preparation. Report partial results and blockers.
+## Checks for Claude and Codex
+
+Describe task-specific, local prerequisite checks using the assistant's normal shell. State how to distinguish missing, incompatible and unknown prerequisites, and what work can continue. Do not require a separate setup file or helper tool.
+
+## Steps
+
+Describe the task, inputs, decisions, outputs, effects and failure handling. Identify approval points before external writes. Include a short synthetic example.

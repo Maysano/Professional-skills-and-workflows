@@ -10,7 +10,7 @@
       "domains": [
         "education"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "experimental",
       "license": null,
       "owner": null,
@@ -35,13 +35,7 @@
         "evidence": null
       },
       "plugins": null,
-      "dependencies": [
-        {
-          "id": "validate-product-definition",
-          "required": true,
-          "constraint": null
-        }
-      ],
+      "dependencies": [],
       "effects": [
         "read",
         "local-write"
@@ -50,9 +44,7 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [
-        "resources/education-product-definition/example.md"
-      ],
+      "resources": [],
       "workflow_paths": [],
       "source_type": "local",
       "source": "skills/domains/education/skills/education-product-definition.md",
@@ -65,7 +57,7 @@
       "kind": "workflow",
       "scope": "sdk",
       "domains": [],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "experimental",
       "license": null,
       "owner": null,
@@ -100,9 +92,7 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [
-        "resources/prepare-product-handover/example.md"
-      ],
+      "resources": [],
       "workflow_paths": [],
       "source_type": "local",
       "source": "skills/sdk/workflows/prepare-product-handover.md",
@@ -115,7 +105,7 @@
       "kind": "capability",
       "scope": "sdk",
       "domains": [],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "status": "experimental",
       "license": null,
       "owner": null,
@@ -148,9 +138,7 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [
-        "resources/validate-product-definition/example.md"
-      ],
+      "resources": [],
       "workflow_paths": [],
       "source_type": "local",
       "source": "skills/sdk/skills/validate-product-definition.md",
