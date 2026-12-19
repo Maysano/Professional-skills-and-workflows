@@ -1,6 +1,7 @@
 name: Validate contributions
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 permissions:
@@ -16,6 +17,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python scripts/validate_catalog.py
       - run: python -m unittest discover -s tests
+      - name: Check request readiness
+        if: github.event_name == 'pull_request'
+        run: python scripts/request_readiness.py --event "$GITHUB_EVENT_PATH"
       - name: Report generated catalog drift
         run: |
           python scripts/build_catalog.py

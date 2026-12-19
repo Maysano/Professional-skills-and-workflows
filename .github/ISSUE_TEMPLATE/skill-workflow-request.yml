@@ -19,6 +19,18 @@
       }
     },
     {
+      "type": "input",
+      "id": "skill_id",
+      "attributes": {
+        "label": "Skill ID",
+        "description": "Unique lowercase letters, numbers and single hyphens; at most 64 characters. This becomes the folder and assistant skill name.",
+        "placeholder": "prepare-example-handover"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
       "type": "textarea",
       "id": "outcome",
       "attributes": {

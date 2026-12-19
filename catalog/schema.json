@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Skill catalog draft 0.1",
+  "title": "Skill catalog draft 0.2",
   "type": "object",
   "required": [
     "schema_version",
@@ -8,7 +8,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "products": {
       "type": "array",
@@ -63,7 +63,7 @@
         },
         "kind": {
           "enum": [
-            "capability",
+            "skill",
             "workflow"
           ]
         },

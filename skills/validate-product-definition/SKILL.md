@@ -2,10 +2,10 @@
 name: validate-product-definition
 description: Validate an existing data product definition and explain schema errors.
 metadata:
-  version: 0.2.1
+  version: 0.3.0
   odps-display-name: Validate a product definition
   odps-status: experimental
-  odps-kind: capability
+  odps-kind: skill
   odps-scope: sdk
   odps-source-type: local
   odps-release-history: RELEASE-HISTORY.md

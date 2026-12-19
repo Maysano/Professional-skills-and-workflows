@@ -7,3 +7,5 @@ The versioned example plugin index in `tests/fixtures/plugin-index.json` uses fi
 ## Dependency resolution
 
 `scripts/dependencies.py` provides a local fixture consumer: it follows required skill references, identifies required global and selected-path plugins, keeps origins and distinct constraints, and reports unknown or conflicting selected versions and missing index entries. A plugin index is accepted only with schema `1.0` and an explicit revision. Selected plugin versions must identify `semver` or `pep440`; constraints are checked in that version scheme. This is an offline proposal and has not been accepted by the marketplace. It does not verify index authenticity, freshness, access, entitlement, platform permissions or public link reachability. Optional plugins are included only when selected. Paths and licenses need human review.
+
+Catalog schema `0.2.0` uses `kind: skill` or `kind: workflow`. This replaces `kind: capability` from `0.1.0`; consumers of the earlier draft must update their filters. Both kinds are delivered as standard skill folders containing `SKILL.md`.

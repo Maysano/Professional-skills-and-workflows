@@ -1,0 +1,32 @@
+name: Merge validated request
+on:
+  workflow_run:
+    workflows: [Validate contributions]
+    types: [completed]
+concurrency:
+  group: request-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+  actions: write
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      # Only trusted main is checked out; the request PR is inspected through the API.
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - name: Verify checks and merge the exact validated commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/merge_request_pr.py --event "$GITHUB_EVENT_PATH"
