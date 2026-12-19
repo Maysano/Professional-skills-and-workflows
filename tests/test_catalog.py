@@ -13,8 +13,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(edu['dependencies'],[{'id':'validate-product-definition','required':True,'constraint':None}])
     def test_assistant_instructions_have_setup(self):
         for data,body in all_products():
-            self.assertIn('references/setup.md',body)
-            self.assertIn('references/plugin-dependencies.md',body)
+            self.assertNotIn('references/setup.md',body)
+            self.assertNotIn('references/plugin-dependencies.md',body)
+            self.assertNotIn('odp-sdk-setup',body)
             self.assertEqual(data['environments']['codex']['status'],'untested')
 
 if __name__=='__main__': unittest.main()

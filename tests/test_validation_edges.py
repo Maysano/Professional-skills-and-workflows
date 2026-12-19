@@ -40,7 +40,8 @@ class ValidationEdges(unittest.TestCase):
         for p in (ROOT/'templates').glob('*.md'):
             _,front,body=p.read_text().split('---\n',2)
             self.assertIsInstance(yaml.safe_load(front),dict)
-            self.assertEqual(body.count('### First-use setup'),1)
+            self.assertNotIn('references/setup.md',body)
+            self.assertNotIn('references/plugin-dependencies.md',body)
 
 class LinkTests(unittest.TestCase):
     def test_broken_and_escaping_references_are_rejected(self):

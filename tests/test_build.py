@@ -24,8 +24,8 @@ class BuildTests(unittest.TestCase):
                         self.assertEqual(generated.read_bytes(),(checked_in/generated.relative_to(package)).read_bytes())
                 self.assertIn('name: ' + json.dumps(item['id']), content)
                 self.assertIn('description: ' + json.dumps(item['purpose'], ensure_ascii=False), content)
-                self.assertTrue((package / 'references/setup.md').is_file())
-                self.assertTrue((package / 'references/plugin-dependencies.md').is_file())
+                self.assertFalse((package / 'references/setup.md').exists())
+                self.assertFalse((package / 'references/plugin-dependencies.md').exists())
                 for resource in item['resources']:
                     relative=Path(resource).relative_to(Path('resources')/item['id'])
                     self.assertEqual((package/'references'/relative).read_bytes(),(ROOT/resource).read_bytes())
