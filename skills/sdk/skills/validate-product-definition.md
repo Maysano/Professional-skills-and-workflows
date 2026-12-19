@@ -39,7 +39,9 @@
   "execution_paths": [
     "cli"
   ],
-  "resources": [],
+  "resources": [
+    "resources/validate-product-definition/example.md"
+  ],
   "workflow_paths": [],
   "source_type": "local"
 }
@@ -63,3 +65,5 @@ Validate an existing data product definition and explain schema errors. This exp
    Optional plugins do not block a path that does not use them.
 
 Ask for the definition file. Run `open-data-products validate <file>` after checking the installed SDK. Report the exit status and diagnostics. Do not edit the input unless asked. Schema validation is not business approval. If the SDK or schema is unavailable, stop validation and report the blocker.
+
+Use the [synthetic example](references/example.md) to explain expected output and unresolved decisions.

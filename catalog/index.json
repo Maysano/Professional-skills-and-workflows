@@ -50,10 +50,13 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
+      "resources": [
+        "resources/education-product-definition/example.md"
+      ],
       "workflow_paths": [],
       "source_type": "local",
-      "source": "skills/domains/education/skills/education-product-definition.md"
+      "source": "skills/domains/education/skills/education-product-definition.md",
+      "artifact": "skills/education-product-definition/SKILL.md"
     },
     {
       "id": "prepare-product-handover",
@@ -97,10 +100,13 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
+      "resources": [
+        "resources/prepare-product-handover/example.md"
+      ],
       "workflow_paths": [],
       "source_type": "local",
-      "source": "skills/sdk/workflows/prepare-product-handover.md"
+      "source": "skills/sdk/workflows/prepare-product-handover.md",
+      "artifact": "skills/prepare-product-handover/SKILL.md"
     },
     {
       "id": "validate-product-definition",
@@ -142,10 +148,13 @@
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
+      "resources": [
+        "resources/validate-product-definition/example.md"
+      ],
       "workflow_paths": [],
       "source_type": "local",
-      "source": "skills/sdk/skills/validate-product-definition.md"
+      "source": "skills/sdk/skills/validate-product-definition.md",
+      "artifact": "skills/validate-product-definition/SKILL.md"
     }
   ]
 }

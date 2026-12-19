@@ -1,5 +1,5 @@
 # Professional skills and workflows
 
-Experimental, locally drafted guidance for the Open Data Products SDK. Start with the [catalog](catalog/README.md). No product in this checkout is an approved release; license, ownership and compatibility require review.
+Installable skills and workflows for the Open Data Products SDK. Browse the [skill catalog](catalog/README.md) or the [machine-readable index](catalog/index.json). Each catalog entry links directly to a complete skill folder containing `SKILL.md` and its references. Copy the individual folder to your assistant's skills directory; see [installation](docs/installation.md). No build is required to use the checked-in folders.
 
-Run `python3 scripts/validate_catalog.py`, `python3 scripts/build_catalog.py` and `python3 scripts/build_skills.py /tmp/skill-packages` with PyYAML installed. See [contribution guidance](CONTRIBUTING.md), [installation](docs/installation.md) and [evidence and gaps](docs/implementation-mapping.md).
+The initial skills are experimental drafts. Assistant discovery, ownership and licensing remain unverified. See [contribution guidance](CONTRIBUTING.md) and [evidence and gaps](docs/implementation-mapping.md).

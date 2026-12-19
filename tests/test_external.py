@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 class ExternalTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
-        shutil.copytree(ROOT/'skills',self.root/'skills');shutil.copytree(ROOT/'changes',self.root/'changes')
+        shutil.copytree(ROOT/'skills',self.root/'skills');shutil.copytree(ROOT/'changes',self.root/'changes');shutil.copytree(ROOT/'resources',self.root/'resources')
         self.dir=self.root/'catalog/external';self.dir.mkdir(parents=True)
         sample=copy.deepcopy(all_products(self.root)[0][0]);sample.update(id='example-external',name='Fictional external',source_type='external',owner='Fictional owner',license='Apache-2.0',canonical_url='https://example.org/skill',linking_permission=True,source_revision=None,listing_revision='1')
         sample['dependencies']=[];self.sample=sample

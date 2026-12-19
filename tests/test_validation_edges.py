@@ -14,7 +14,7 @@ class ValidationEdges(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(); self.root=Path(self.temp.name)
         shutil.copytree(ROOT/'skills',self.root/'skills')
-        shutil.copytree(ROOT/'changes',self.root/'changes')
+        shutil.copytree(ROOT/'changes',self.root/'changes');shutil.copytree(ROOT/'resources',self.root/'resources')
     def tearDown(self): self.temp.cleanup()
     def modify(self,relative,fn):
         path=self.root/relative; _,front,body=path.read_text().split('---\n',2)
@@ -41,3 +41,13 @@ class ValidationEdges(unittest.TestCase):
             _,front,body=p.read_text().split('---\n',2)
             self.assertIsInstance(yaml.safe_load(front),dict)
             self.assertEqual(body.count('### First-use setup'),1)
+
+class LinkTests(unittest.TestCase):
+    def test_broken_and_escaping_references_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes');shutil.copytree(ROOT/'resources',root/'resources')
+            source=root/'skills/sdk/skills/validate-product-definition.md'
+            original=source.read_text()
+            for link in ['[bad](references/missing.md)','[bad](../../../../outside)','[bad](http://example.com)']:
+                source.write_text(original+'\n'+link+'\n')
+                with self.subTest(link=link), self.assertRaises(ValueError): all_products(root)
