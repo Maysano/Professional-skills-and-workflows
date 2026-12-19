@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.1.3 — draft
+
+Organize instructions into standard task sections. Assistant behavior remains untested.
+
 ## 0.1.2 — draft
 
 Guide installation and rechecking of missing SDK prerequisites. Assistant behavior remains untested.

@@ -1,6 +1,6 @@
 # Contributing
 
-Propose a capability or workflow with a clear outcome, attribution and permission to contribute. Copy the appropriate template to the matching `skills/` or `workflows/` folder, choose a globally unique lowercase ID matching the filename, complete the metadata and both sections, and add a product history in `changes/`. Run `python3 scripts/validate_catalog.py` and `python3 -m unittest discover -s tests`. Review license, owner, evidence, effects and dependencies before publication. Do not include credentials or customer information.
+Propose a capability or workflow with a clear outcome, attribution and permission to contribute. Start with the appropriate `SKILL.md` template and choose a globally unique lowercase ID. Complete the task instructions and, for workflows, the paths. For catalog generation, create the matching `skills/sdk/skills/<id>.md`, `skills/sdk/workflows/<id>.md`, or domain source: use `templates/catalog-metadata.json` for its YAML front matter, add `## Human overview`, and place the completed skill body under `## Assistant instructions`. Set `kind`, `scope`, domains and history to match the product, and add a product history in `changes/`. Run the folder refresh to generate the installable `skills/<id>/SKILL.md`. Run `python3 scripts/validate_catalog.py` and `python3 -m unittest discover -s tests`. Review license, owner, evidence, effects and dependencies before publication. Do not include credentials or customer information.
 
 ## Keep prerequisite checks in the skill
 
