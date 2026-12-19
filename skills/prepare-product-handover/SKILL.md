@@ -2,14 +2,13 @@
 name: prepare-product-handover
 description: Prepare a draft handover from a business brief and identify decisions needing review.
 metadata:
-  version: 0.1.4
+  version: 0.2.0
   odps-display-name: Prepare a product handover
   odps-status: experimental
   odps-kind: workflow
   odps-scope: sdk
   odps-source-type: local
   odps-release-history: changes/prepare-product-handover.md
-  odps-source-path: skills/sdk/workflows/prepare-product-handover.md
   odps-catalog-path: catalog/index.json
   odps-domains: '[]'
   odps-license: 'null'

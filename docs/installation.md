@@ -1,6 +1,13 @@
 # Installation and compatibility
 
-The repository contains ready-to-copy skill folders at `skills/<skill-id>/`; these are experimental drafts, not approved releases. A package builder can regenerate those folders for review. Both environments are untested. Codex documents repository discovery under `.agents/skills`; Claude Code documents project skills under `.claude/skills`. Copy one reviewed `<id>` folder into the appropriate location; consult the current official documentation and restart if discovery does not refresh. Skill installation does not install the SDK or plugins, configure credentials, or grant access. For SDK installation and diagnostics, use the SDK-owned [odp-sdk-setup skill](https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/tree/main/skills/odp-sdk-setup). Plugin setup stays with the relevant plugin; consult its documentation when a selected workflow requires it.
+Each skill lives in `skills/<id>/SKILL.md`. The folder name matches the skill's YAML `name`, so the folder can be copied directly into an assistant's discovery directory. For example, from the repository root, install the validation skill for Codex with:
+
+```sh
+mkdir -p .agents/skills
+cp -R skills/validate-product-definition .agents/skills/
+```
+
+Claude Code project skills use `.claude/skills/<id>/SKILL.md`. Check for an existing copy before copying and avoid overwriting local changes. Both assistants remain untested for these products; see their current documentation and restart if discovery does not refresh. Installing a skill does not install the SDK or plugins, configure credentials or grant access.
 
 - https://developers.openai.com/codex/skills/
 - https://code.claude.com/docs/en/skills

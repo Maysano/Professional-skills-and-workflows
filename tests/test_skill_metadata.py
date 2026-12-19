@@ -1,4 +1,6 @@
 import json
+import shutil
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -30,13 +32,15 @@ class SkillMetadataTests(unittest.TestCase):
             self.assertTrue(all(isinstance(x,str) for x in front['metadata'].values()))
 
     def test_unknown_and_empty_plugin_metadata_are_distinct(self):
-        from build_skills import skill_frontmatter
-        source=all_products()[0][0].copy()
-        source['plugins']=None
-        unknown=skill_frontmatter(source)
-        source['plugins']=[]
-        empty=skill_frontmatter(source)
-        self.assertEqual(json.loads(unknown['metadata']['odps-plugins']),None)
-        self.assertEqual(json.loads(empty['metadata']['odps-plugins']),[])
-        source['license']='Apache-2.0'
-        self.assertEqual(skill_frontmatter(source)['license'],'Apache-2.0')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            source=root/'skills/validate-product-definition/SKILL.md'
+            _,front,body=source.read_text().split('---\n',2);data=yaml.safe_load(front)
+            def save():source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body)
+            data['metadata']['odps-plugins']='null';save()
+            selected=lambda:next(p for p,_ in all_products(root) if p['id']=='validate-product-definition')
+            self.assertIsNone(selected()['plugins'])
+            data['metadata']['odps-plugins']='[]';save()
+            self.assertEqual(selected()['plugins'],[])
+            data['metadata']['odps-license']='"Apache-2.0"';data['license']='Apache-2.0';save()
+            self.assertEqual(selected()['license'],'Apache-2.0')

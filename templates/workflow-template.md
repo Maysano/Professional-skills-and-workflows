@@ -9,7 +9,6 @@ metadata:
   odps-scope: sdk
   odps-source-type: local
   odps-release-history: changes/example-workflow.md
-  odps-source-path: skills/sdk/workflows/example-workflow.md
   odps-catalog-path: catalog/index.json
   odps-domains: '[]'
   odps-license: 'null'

@@ -2,14 +2,13 @@
 name: education-product-definition
 description: Draft an education enrollment data product and identify decisions needed before validation.
 metadata:
-  version: 0.1.4
+  version: 0.2.0
   odps-display-name: Draft an education product definition
   odps-status: experimental
   odps-kind: capability
   odps-scope: domain
   odps-source-type: local
   odps-release-history: changes/education-product-definition.md
-  odps-source-path: skills/domains/education/skills/education-product-definition.md
   odps-catalog-path: catalog/index.json
   odps-domains: '["education"]'
   odps-license: 'null'
