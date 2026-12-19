@@ -41,7 +41,8 @@ class ValidationEdges(unittest.TestCase):
         for p in (ROOT/'templates').glob('*.md'):
             _,front,body=p.read_text().split('---\n',2)
             metadata=yaml.safe_load(front)
-            self.assertEqual(set(metadata),{'name','description'})
+            self.assertEqual(set(metadata),{'name','description','metadata'})
+            self.assertTrue(all(isinstance(v,str) for v in metadata['metadata'].values()))
             self.assertRegex(metadata['name'],r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
             self.assertEqual(body.count('## Checks for Claude and Codex'),1)
             self.assertIn('Required: keep this section',body)
