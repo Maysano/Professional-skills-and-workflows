@@ -1,0 +1,159 @@
+"""Offline parsing and validation of canonical skill sources."""
+import json
+import re
+import ipaddress
+from pathlib import Path
+import yaml
+from urllib.parse import urlparse
+from versions import Version, satisfies
+
+ROOT = Path(__file__).resolve().parents[1]
+ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+VERSION = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
+
+def sources(root=ROOT):
+    paths = list((root / 'skills/sdk/skills').glob('*.md')) + list((root / 'skills/sdk/workflows').glob('*.md'))
+    paths += list((root / 'skills/domains').glob('*/skills/*.md')) + list((root / 'skills/domains').glob('*/workflows/*.md'))
+    return sorted(p for p in paths if p.name != 'README.md')
+
+def load(path, root=ROOT):
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f'{path}: source must be inside repository and not a symlink')
+    raw = path.read_text(encoding='utf-8')
+    parts = raw.split('---\n', 2)
+    if len(parts) != 3 or parts[0] != '':
+        raise ValueError(f'{path}: expected YAML front matter')
+    data = yaml.safe_load(parts[1])
+    if not isinstance(data, dict):
+        raise ValueError(f'{path}: metadata must be a mapping')
+    body = parts[2]
+    for heading in ('## Human overview', '## Assistant instructions'):
+        if body.count(heading) != 1:
+            raise ValueError(f'{path}: expected one {heading}')
+    if body.index('## Human overview') > body.index('## Assistant instructions'):
+        raise ValueError(f'{path}: overview must precede instructions')
+    for field in ('id','name','purpose','kind','scope','version','status','history'):
+        if not isinstance(data.get(field), str) or not data[field].strip():
+            raise ValueError(f'{path}: {field} is required')
+    if not ID.fullmatch(data['id']) or data['id'] != path.stem or len(data['id']) > 64:
+        raise ValueError(f'{path}: id must match filename and use lowercase letters, digits and hyphens')
+    if not VERSION.fullmatch(data['version']) or any(x.isdigit() and len(x)>1 and x.startswith('0') for x in data['version'].split('+')[0].partition('-')[2].split('.') if x):
+        raise ValueError(f'{path}: invalid version')
+    Version(data['version'])
+    if data['kind'] not in ('capability','workflow') or data['scope'] not in ('sdk','domain'):
+        raise ValueError(f'{path}: invalid kind or scope')
+    rel=path.relative_to(root).parts
+    if rel[1] != ('sdk' if data['scope']=='sdk' else 'domains') or rel[-2] != ('skills' if data['kind']=='capability' else 'workflows'):
+        raise ValueError(f'{path}: kind or scope does not match placement')
+    if data['scope']=='domain' and (not data.get('domains') or data['domains'][0] != rel[2]):
+        raise ValueError(f'{path}: primary domain must match placement')
+    if data['status'] not in ('experimental','stable','deprecated'):
+        raise ValueError(f'{path}: invalid lifecycle status')
+    if not isinstance(data.get('environments'), dict):
+        raise ValueError(f'{path}: environments must be a mapping')
+    for name, env in data['environments'].items():
+        if name not in ('codex','claude-code','cli') or not isinstance(env, dict) or env.get('status') not in ('supported','untested','planned','unsupported'):
+            raise ValueError(f'{path}: invalid environment {name}')
+        if env['status']=='supported' and (not env.get('evidence') or not env.get('tested_versions')):
+            raise ValueError(f'{path}: supported environment needs test evidence and versions')
+    if data['status']=='stable' and (not data.get('owner') or not data.get('maintainers') or not data.get('license')):
+        raise ValueError(f'{path}: stable products need owner, maintainer and license')
+    for resource in data.get('resources', []):
+        candidate = (root / resource).resolve()
+        expected = (root / 'resources' / data['id']).resolve()
+        if not expected.is_relative_to(root.resolve()) or not candidate.is_relative_to(expected) or not candidate.is_file() or any(part.is_symlink() for part in [root / resource, *(root / resource).parents] if part != root and part.is_relative_to(root)):
+            raise ValueError(f'{path}: invalid resource {resource}')
+    plugins=data.get('plugins')
+    if plugins is not None:
+        if not isinstance(plugins,list): raise ValueError(f'{path}: plugins must be a list or null')
+        plugin_ids=[]
+        for plugin in plugins:
+            if not isinstance(plugin,dict) or not ID.fullmatch(plugin.get('id','')) or not isinstance(plugin.get('required'),bool):
+                raise ValueError(f'{path}: invalid plugin requirement')
+            plugin_ids.append(plugin['id'])
+            for field in ('details_url','installation_url'):
+                value=plugin.get(field)
+                if value is not None:
+                    url=urlparse(value)
+                    if url.scheme!='https' or not url.hostname or url.username or url.password:
+                        raise ValueError(f'{path}: invalid plugin {field}')
+        if len(plugin_ids)!=len(set(plugin_ids)): raise ValueError(f'{path}: duplicate plugin ID')
+    else: plugin_ids=[]
+    paths=data.get('workflow_paths',[])
+    if not isinstance(paths,list) or sum(bool(p.get('default')) for p in paths)>1:
+        raise ValueError(f'{path}: invalid workflow paths or multiple defaults')
+    path_ids=[]
+    for item in paths:
+        ident=item.get('id','')
+        if not ID.fullmatch(ident) or ident in path_ids: raise ValueError(f'{path}: invalid or duplicate path ID')
+        path_ids.append(ident)
+        for key in ('required_plugins','optional_plugins'):
+            values=item.get(key,[])
+            if len(values)!=len(set(values)) or any(x not in plugin_ids for x in values):
+                raise ValueError(f'{path}: invalid {key} in {ident}')
+        if set(item.get('required_plugins',[])) & set(item.get('optional_plugins',[])):
+            raise ValueError(f'{path}: plugin cannot be required and optional in the same path')
+        skills=[d.get('id') for d in data.get('dependencies',[])]
+        if any(x not in skills for x in item.get('required_skills',[])):
+            raise ValueError(f'{path}: undeclared path skill')
+    history=(root/data['history']).resolve()
+    if not history.is_relative_to(root.resolve()) or not history.is_file() or (root / data['history']).is_symlink():
+        raise ValueError(f'{path}: invalid history path')
+    for reference in ('references/setup.md','references/plugin-dependencies.md'):
+        if reference not in body:
+            raise ValueError(f'{path}: first-use setup must reference {reference}')
+    data['source'] = path.relative_to(root).as_posix()
+    return data, body.split('## Assistant instructions',1)[1].strip()
+
+
+def external_sources(root=ROOT):
+    return sorted((root / 'catalog/external').glob('*.yaml'))
+
+def external(path, root=ROOT):
+    if path.is_symlink(): raise ValueError(f'{path}: external listing cannot be a symlink')
+    data=yaml.safe_load(path.read_text(encoding='utf-8'))
+    if not isinstance(data,dict): raise ValueError(f'{path}: external listing must be a mapping')
+    for field in ('id','name','purpose','version','owner','license','canonical_url'):
+        if not isinstance(data.get(field),str) or not data[field].strip():
+            raise ValueError(f'{path}: external listing requires {field}')
+    ident=data['id']
+    if not ID.fullmatch(ident) or ident!=path.stem or len(ident)>64: raise ValueError(f'{path}: invalid ID')
+    Version(data['version'])
+    url=urlparse(data['canonical_url'])
+    hostname=url.hostname or ''
+    try: non_public=not ipaddress.ip_address(hostname).is_global
+    except ValueError: non_public=hostname=='localhost' or hostname.endswith(('.localhost','.local','.internal')) or '.' not in hostname
+    if url.scheme!='https' or not hostname or url.username or url.password or non_public:
+        raise ValueError(f'{path}: canonical_url must be a public HTTPS URL without credentials')
+    if data.get('source_type')!='external' or data.get('linking_permission') is not True:
+        raise ValueError(f'{path}: external source and linking permission are required')
+    if data.get('status') not in ('experimental','stable','deprecated','archived'):
+        raise ValueError(f'{path}: invalid status')
+    data['source']=path.relative_to(root).as_posix()
+    return data,None
+
+def all_products(root=ROOT):
+    products = [load(p,root) for p in sources(root)] + [external(p,root) for p in external_sources(root)]
+    products.sort(key=lambda item: item[0]['id'])
+    ids = [p[0]['id'] for p in products]
+    if len(ids) != len(set(ids)):
+        raise ValueError('duplicate product ID')
+    for data,_ in products:
+        for dep in data.get('dependencies',[]):
+            if not isinstance(dep,dict) or not ID.fullmatch(dep.get('id','')) or not isinstance(dep.get('required'),bool):
+                raise ValueError(f"{data['id']}: malformed skill dependency")
+            constraint=dep.get('constraint')
+            if constraint is not None: satisfies('0.0.0',constraint)
+            if data['status']=='stable' and dep['required'] and constraint is None:
+                raise ValueError(f"{data['id']}: required dependency constraint unknown")
+    graph={p[0]['id']:[d['id'] for d in p[0].get('dependencies',[]) if d.get('required')] for p in products}
+    def visit(node, active, done):
+        if node in active: raise ValueError(f'dependency cycle: {node}')
+        if node in done: return
+        if node not in graph: raise ValueError(f'missing dependency: {node}')
+        active.add(node)
+        for dep in graph[node]: visit(dep,active,done)
+        active.remove(node); done.add(node)
+    done=set()
+    for node in graph: visit(node,set(),done)
+    return products

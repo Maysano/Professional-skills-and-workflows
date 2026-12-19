@@ -1,0 +1,9 @@
+# Marketplace boundary
+
+A future approved skills index should reference a separately versioned and pinned plugin index by stable plugin ID. Missing requirements or prices must be shown as price to be confirmed. Preserve the last valid snapshot on failure. This contract is a proposal, not a verified marketplace integration.
+
+The versioned example plugin index in `tests/fixtures/plugin-index.json` uses fictional IDs and prices. `scripts/marketplace_fixture.py` demonstrates joining selected IDs and quantities to that snapshot and a single best bundle discount. Unknown products, prices, currencies or inconsistent quantities return `price to be confirmed`; these fixtures are not marketplace terms or a production integration. Plugin and skills indexes are independent; pin both approved revisions at import. Preserve the last working index when validation or required release resolution fails. Unknown fields may be ignored only when the schema's major version is supported; an unknown schema version must stop import. The current draft catalog links to the source overview, rather than embedding it.
+
+## Dependency resolution
+
+`scripts/dependencies.py` provides a local fixture consumer: it follows required skill references, identifies required global and selected-path plugins, keeps origins and distinct constraints, and reports unknown or conflicting selected versions and missing index entries. A plugin index is accepted only with schema `1.0` and an explicit revision. Selected plugin versions must identify `semver` or `pep440`; constraints are checked in that version scheme. This is an offline proposal and has not been accepted by the marketplace. It does not verify index authenticity, freshness, access, entitlement, platform permissions or public link reachability. Optional plugins are included only when selected. Paths and licenses need human review.

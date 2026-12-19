@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skill catalog draft 0.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "products"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "product": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "kind",
+        "scope",
+        "domains",
+        "version",
+        "status",
+        "owner",
+        "maintainers",
+        "creators",
+        "license",
+        "environments",
+        "sdk",
+        "dependencies",
+        "plugins",
+        "effects",
+        "history",
+        "source",
+        "source_type",
+        "resources",
+        "execution_paths",
+        "workflow_paths"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "capability",
+            "workflow"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "sdk",
+            "domain",
+            "cross-domain"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "version": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "experimental",
+            "stable",
+            "deprecated",
+            "archived"
+          ]
+        },
+        "source_type": {
+          "enum": [
+            "local",
+            "external"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maintainers": {
+          "type": "array"
+        },
+        "creators": {
+          "type": "array"
+        },
+        "plugins": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "required",
+              "constraint"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "constraint": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "environments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "status",
+              "tested_versions",
+              "evidence"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "supported",
+                  "untested",
+                  "planned",
+                  "unsupported"
+                ]
+              },
+              "tested_versions": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sdk": {
+          "type": "object"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "read",
+              "local-write",
+              "external-write",
+              "network"
+            ]
+          }
+        },
+        "history": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "execution_paths": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "cli",
+              "python",
+              "mcp"
+            ]
+          }
+        },
+        "workflow_paths": {
+          "type": "array"
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "linking_permission": {
+          "type": "boolean"
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "listing_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
