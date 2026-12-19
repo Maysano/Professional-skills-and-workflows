@@ -1,5 +1,9 @@
 # Prepare a product handover history
 
+## 0.2.0 — draft
+
+Remove the duplicate category file; the actual skill remains at `skills/<id>/SKILL.md`. Use the current catalog to find it. Assistant behavior remains untested.
+
 ## 0.1.4 — draft
 
 Include catalog metadata in the installable skill front matter. Assistant behavior remains untested.

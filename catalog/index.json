@@ -3,145 +3,145 @@
   "products": [
     {
       "id": "education-product-definition",
-      "name": "Draft an education product definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
+      "name": "Draft an education product definition",
+      "version": "0.2.0",
+      "status": "experimental",
       "kind": "capability",
       "scope": "domain",
+      "history": "changes/education-product-definition.md",
+      "source_type": "local",
       "domains": [
         "education"
       ],
-      "version": "0.1.4",
-      "status": "experimental",
       "license": null,
       "owner": null,
-      "maintainers": [],
       "creators": [],
-      "environments": {
-        "codex": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        },
-        "claude-code": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        }
-      },
+      "maintainers": [],
       "sdk": {
-        "package": "open-data-products",
         "constraint": null,
-        "version_scheme": "pep440",
-        "evidence": null
+        "evidence": null,
+        "package": "open-data-products",
+        "version_scheme": "pep440"
       },
       "plugins": null,
       "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        },
+        "codex": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        }
+      },
       "effects": [
         "read",
         "local-write"
       ],
-      "history": "changes/education-product-definition.md",
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
       "workflow_paths": [],
-      "source_type": "local",
-      "source": "skills/domains/education/skills/education-product-definition.md",
+      "resources": [],
+      "source": "skills/education-product-definition/SKILL.md",
       "artifact": "skills/education-product-definition/SKILL.md"
     },
     {
       "id": "prepare-product-handover",
-      "name": "Prepare a product handover",
       "purpose": "Prepare a draft handover from a business brief and identify decisions needing review.",
+      "name": "Prepare a product handover",
+      "version": "0.2.0",
+      "status": "experimental",
       "kind": "workflow",
       "scope": "sdk",
+      "history": "changes/prepare-product-handover.md",
+      "source_type": "local",
       "domains": [],
-      "version": "0.1.4",
-      "status": "experimental",
       "license": null,
       "owner": null,
-      "maintainers": [],
       "creators": [],
-      "environments": {
-        "codex": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        },
-        "claude-code": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        }
-      },
+      "maintainers": [],
       "sdk": {
-        "package": "open-data-products",
         "constraint": null,
-        "version_scheme": "pep440",
-        "evidence": null
+        "evidence": null,
+        "package": "open-data-products",
+        "version_scheme": "pep440"
       },
       "plugins": null,
       "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        },
+        "codex": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        }
+      },
       "effects": [
         "read",
         "local-write",
         "network"
       ],
-      "history": "changes/prepare-product-handover.md",
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
       "workflow_paths": [],
-      "source_type": "local",
-      "source": "skills/sdk/workflows/prepare-product-handover.md",
+      "resources": [],
+      "source": "skills/prepare-product-handover/SKILL.md",
       "artifact": "skills/prepare-product-handover/SKILL.md"
     },
     {
       "id": "validate-product-definition",
-      "name": "Validate a product definition",
       "purpose": "Validate an existing data product definition and explain schema errors.",
+      "name": "Validate a product definition",
+      "version": "0.2.0",
+      "status": "experimental",
       "kind": "capability",
       "scope": "sdk",
+      "history": "changes/validate-product-definition.md",
+      "source_type": "local",
       "domains": [],
-      "version": "0.1.4",
-      "status": "experimental",
       "license": null,
       "owner": null,
-      "maintainers": [],
       "creators": [],
-      "environments": {
-        "codex": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        },
-        "claude-code": {
-          "status": "untested",
-          "tested_versions": null,
-          "evidence": null
-        }
-      },
+      "maintainers": [],
       "sdk": {
-        "package": "open-data-products",
         "constraint": "==0.9.0",
-        "version_scheme": "pep440",
-        "evidence": "docs/implementation-mapping.md"
+        "evidence": "docs/implementation-mapping.md",
+        "package": "open-data-products",
+        "version_scheme": "pep440"
       },
       "plugins": null,
       "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        },
+        "codex": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        }
+      },
       "effects": [
         "read"
       ],
-      "history": "changes/validate-product-definition.md",
       "execution_paths": [
         "cli"
       ],
-      "resources": [],
       "workflow_paths": [],
-      "source_type": "local",
-      "source": "skills/sdk/skills/validate-product-definition.md",
+      "resources": [],
+      "source": "skills/validate-product-definition/SKILL.md",
       "artifact": "skills/validate-product-definition/SKILL.md"
     }
   ]

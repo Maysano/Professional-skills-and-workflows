@@ -2,14 +2,13 @@
 name: validate-product-definition
 description: Validate an existing data product definition and explain schema errors.
 metadata:
-  version: 0.1.4
+  version: 0.2.0
   odps-display-name: Validate a product definition
   odps-status: experimental
   odps-kind: capability
   odps-scope: sdk
   odps-source-type: local
   odps-release-history: changes/validate-product-definition.md
-  odps-source-path: skills/sdk/skills/validate-product-definition.md
   odps-catalog-path: catalog/index.json
   odps-domains: '[]'
   odps-license: 'null'

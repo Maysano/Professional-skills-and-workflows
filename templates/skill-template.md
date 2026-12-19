@@ -9,7 +9,6 @@ metadata:
   odps-scope: sdk
   odps-source-type: local
   odps-release-history: changes/example-skill.md
-  odps-source-path: skills/sdk/skills/example-skill.md
   odps-catalog-path: catalog/index.json
   odps-domains: '[]'
   odps-license: 'null'

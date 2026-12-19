@@ -9,37 +9,46 @@ from versions import Version, satisfies
 
 ROOT = Path(__file__).resolve().parents[1]
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+DOMAINS = frozenset(('education','finance','healthcare','government','retail','manufacturing','transport-logistics','energy-utilities','agriculture-food','telecommunications'))
 VERSION = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
 
 def sources(root=ROOT):
-    paths = list((root / 'skills/sdk/skills').glob('*.md')) + list((root / 'skills/sdk/workflows').glob('*.md'))
-    paths += list((root / 'skills/domains').glob('*/skills/*.md')) + list((root / 'skills/domains').glob('*/workflows/*.md'))
-    return sorted(p for p in paths if p.name != 'README.md')
+    return sorted((root / 'skills').glob('*/SKILL.md'))
 
 def load(path, root=ROOT):
-    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
-        raise ValueError(f'{path}: source must be inside repository and not a symlink')
+    if path.is_symlink() or path.parent.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError(f'{path}: skill must be inside repository and not a symlink')
     raw = path.read_text(encoding='utf-8')
     parts = raw.split('---\n', 2)
     if len(parts) != 3 or parts[0] != '':
         raise ValueError(f'{path}: expected YAML front matter')
-    data = yaml.safe_load(parts[1])
-    if not isinstance(data, dict):
-        raise ValueError(f'{path}: metadata must be a mapping')
+    front = yaml.safe_load(parts[1])
+    if not isinstance(front, dict) or not isinstance(front.get('metadata'), dict):
+        raise ValueError(f'{path}: front matter and metadata must be mappings')
+    meta = front['metadata']
+    if not all(isinstance(k,str) and isinstance(v,str) for k,v in meta.items()):
+        raise ValueError(f'{path}: metadata keys and values must be strings')
+    try:
+        data = {'id': front['name'], 'purpose': front['description'],
+                'name': meta['odps-display-name'], 'version': meta['version'],
+                'status': meta['odps-status'], 'kind': meta['odps-kind'],
+                'scope': meta['odps-scope'], 'history': meta['odps-release-history'],
+                'source_type': 'local'}
+        for key in ('domains','license','owner','creators','maintainers','sdk','plugins','dependencies','environments','effects','execution_paths','workflow_paths','resources'):
+            data[key] = json.loads(meta['odps-'+key.replace('_','-')])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f'{path}: missing or invalid skill metadata: {exc}') from exc
+    if data['license'] != front.get('license'):
+        raise ValueError(f'{path}: license front matter and metadata disagree')
     body = parts[2]
-    for heading in ('## Human overview', '## Assistant instructions'):
-        if body.count(heading) != 1:
-            raise ValueError(f'{path}: expected one {heading}')
-    if body.index('## Human overview') > body.index('## Assistant instructions'):
-        raise ValueError(f'{path}: overview must precede instructions')
+    instructions = body
     required_sections = ('Goal', 'Inputs', 'Checks for Claude and Codex', 'Steps', 'Decisions and review', 'Output', 'Example')
-    instructions = body.split('## Assistant instructions', 1)[1]
     last = -1
     for section in required_sections:
         heading = '## ' + section
         matches = list(re.finditer(r'^' + re.escape(heading) + r'[ \t]*$', body, re.MULTILINE))
-        if len(matches) != 1 or matches[0].start() < body.index('## Assistant instructions') or matches[0].start() <= last:
-            raise ValueError(f'{path}: include exactly one {heading} section in the required order inside assistant instructions')
+        if len(matches) != 1 or matches[0].start() <= last:
+            raise ValueError(f'{path}: include exactly one {heading} section in the required order in the skill')
         last = matches[0].start()
         remaining = body[matches[0].end():]
         next_section = re.search(r'^#{1,2}[ \t]+', remaining, re.MULTILINE)
@@ -49,8 +58,8 @@ def load(path, root=ROOT):
     for field in ('id','name','purpose','kind','scope','version','status','history'):
         if not isinstance(data.get(field), str) or not data[field].strip():
             raise ValueError(f'{path}: {field} is required')
-    if not ID.fullmatch(data['id']) or data['id'] != path.stem or len(data['id']) > 64:
-        raise ValueError(f'{path}: id must match filename and use lowercase letters, digits and hyphens')
+    if not ID.fullmatch(data['id']) or data['id'] != path.parent.name or len(data['id']) > 64:
+        raise ValueError(f'{path}: id must match skill folder and use lowercase letters, digits and hyphens')
     if not VERSION.fullmatch(data['version']) or any(x.isdigit() and len(x)>1 and x.startswith('0') for x in data['version'].split('+')[0].partition('-')[2].split('.') if x):
         raise ValueError(f'{path}: invalid version')
     Version(data['version'])
@@ -63,11 +72,11 @@ def load(path, root=ROOT):
         paths = list(re.finditer(r'^### Paths[ \t]*$', steps, re.MULTILINE))
         if len(paths) != 1 or not steps[paths[0].end():].strip():
             raise ValueError(f'{path}: workflow Steps must include one non-empty ### Paths section')
-    rel=path.relative_to(root).parts
-    if rel[1] != ('sdk' if data['scope']=='sdk' else 'domains') or rel[-2] != ('skills' if data['kind']=='capability' else 'workflows'):
-        raise ValueError(f'{path}: kind or scope does not match placement')
-    if data['scope']=='domain' and (not data.get('domains') or data['domains'][0] != rel[2]):
-        raise ValueError(f'{path}: primary domain must match placement')
+    domains=data.get('domains')
+    if not isinstance(domains,list) or any(not isinstance(d,str) or d not in DOMAINS for d in domains) or len(domains)!=len(set(domains)):
+        raise ValueError(f'{path}: invalid or duplicate domain')
+    if data['scope']=='domain' and not domains:
+        raise ValueError(f'{path}: domain-scoped skills require a domain')
     if data['status'] not in ('experimental','stable','deprecated'):
         raise ValueError(f'{path}: invalid lifecycle status')
     if not isinstance(data.get('environments'), dict):
@@ -79,11 +88,25 @@ def load(path, root=ROOT):
             raise ValueError(f'{path}: supported environment needs test evidence and versions')
     if data['status']=='stable' and (not data.get('owner') or not data.get('maintainers') or not data.get('license')):
         raise ValueError(f'{path}: stable products need owner, maintainer and license')
-    for resource in data.get('resources', []):
-        candidate = (root / resource).resolve()
-        expected = (root / 'resources' / data['id']).resolve()
-        if not expected.is_relative_to(root.resolve()) or not candidate.is_relative_to(expected) or not candidate.is_file() or any(part.is_symlink() for part in [root / resource, *(root / resource).parents] if part != root and part.is_relative_to(root)):
-            raise ValueError(f'{path}: invalid resource {resource}')
+    resources=data.get('resources')
+    if not isinstance(resources,list) or any(not isinstance(x,str) for x in resources) or len(resources)!=len(set(resources)):
+        raise ValueError(f'{path}: invalid resource list')
+    for name in resources:
+        rel=Path(name)
+        if rel.is_absolute() or '..' in rel.parts or rel.as_posix()!=name:
+            raise ValueError(f'{path}: invalid resource path {name}')
+        candidate=root/name
+        if not candidate.resolve().is_relative_to(path.parent.resolve()) or not candidate.is_file() or candidate.is_symlink() or any(p.is_symlink() for p in candidate.parents if p!=path.parent and p.is_relative_to(path.parent)):
+            raise ValueError(f'{path}: invalid resource {name}')
+        if candidate.resolve()==path.resolve(): raise ValueError(f'{path}: skill file cannot be listed as a resource')
+    folder_files=[]
+    for candidate in path.parent.rglob('*'):
+        if candidate.is_symlink() or not (candidate.is_file() or candidate.is_dir()):
+            raise ValueError(f'{path}: invalid resource or symlink {candidate}')
+        if candidate.is_file() and candidate != path:
+            folder_files.append(candidate.relative_to(root).as_posix())
+    if set(folder_files)!=set(resources):
+        raise ValueError(f'{path}: invalid resource list; declare every additional file in metadata')
     plugins=data.get('plugins')
     if plugins is not None:
         if not isinstance(plugins,list): raise ValueError(f'{path}: plugins must be a list or null')
@@ -128,14 +151,14 @@ def load(path, root=ROOT):
             if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError(f'{path}: invalid external link {target}')
         elif target.startswith('references/'):
-            resources={'references/'+str(Path(x).relative_to(Path('resources')/data['id'])) for x in data.get('resources',[])}
+            resources={Path(x).relative_to(path.parent.relative_to(root)).as_posix() for x in data.get('resources',[])}
             if target not in resources: raise ValueError(f'{path}: undeclared packaged reference {target}')
         else:
             reference=(path.parent/target).resolve()
             if not reference.is_relative_to(root.resolve()) or not reference.is_file():
                 raise ValueError(f'{path}: broken or unsafe link {target}')
     data['source'] = path.relative_to(root).as_posix()
-    return data, body.split('## Assistant instructions',1)[1].strip()
+    return data, body.strip()
 
 
 def external_sources(root=ROOT):
