@@ -3,6 +3,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,9 @@ class BuildTests(unittest.TestCase):
                 for generated in package.rglob('*'):
                     if generated.is_file():
                         self.assertEqual(generated.read_bytes(),(checked_in/generated.relative_to(package)).read_bytes())
-                self.assertIn('name: ' + json.dumps(item['id']), content)
-                self.assertIn('description: ' + json.dumps(item['purpose'], ensure_ascii=False), content)
+                front=yaml.safe_load(content.split('---\n',2)[1])
+                self.assertEqual(front['name'],item['id'])
+                self.assertEqual(front['description'],item['purpose'])
                 self.assertEqual(expected,{Path('SKILL.md')})
                 self.assertIn('## Checks for Claude and Codex',content)
                 self.assertNotIn('references/',content)

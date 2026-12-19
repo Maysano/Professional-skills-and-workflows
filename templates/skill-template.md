@@ -1,6 +1,29 @@
 ---
 name: example-skill
 description: Describe what this skill does and when to use it.
+metadata:
+  version: 0.1.0
+  odps-display-name: Example skill
+  odps-status: experimental
+  odps-kind: capability
+  odps-scope: sdk
+  odps-source-type: local
+  odps-release-history: changes/example-skill.md
+  odps-source-path: skills/sdk/skills/example-skill.md
+  odps-catalog-path: catalog/index.json
+  odps-domains: '[]'
+  odps-license: 'null'
+  odps-owner: 'null'
+  odps-creators: '[]'
+  odps-maintainers: '[]'
+  odps-sdk: '{"constraint":null,"evidence":null,"package":"open-data-products","version_scheme":"pep440"}'
+  odps-plugins: 'null'
+  odps-dependencies: '[]'
+  odps-environments: '{"claude-code":{"evidence":null,"status":"untested","tested_versions":null},"codex":{"evidence":null,"status":"untested","tested_versions":null}}'
+  odps-effects: '["read"]'
+  odps-execution-paths: '["cli"]'
+  odps-workflow-paths: '[]'
+  odps-resources: '[]'
 ---
 
 # Skill title

@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.1.4 — draft
+
+Include catalog metadata in the installable skill front matter. Assistant behavior remains untested.
+
 ## 0.1.3 — draft
 
 Organize instructions into standard task sections. Assistant behavior remains untested.
