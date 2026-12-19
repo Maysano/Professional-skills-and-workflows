@@ -32,6 +32,15 @@ def load(path, root=ROOT):
             raise ValueError(f'{path}: expected one {heading}')
     if body.index('## Human overview') > body.index('## Assistant instructions'):
         raise ValueError(f'{path}: overview must precede instructions')
+    checks_heading = '## Checks for Claude and Codex'
+    matches = list(re.finditer(r'^## Checks for Claude and Codex[ \t]*$', body, re.MULTILINE))
+    if len(matches) != 1 or matches[0].start() < body.index('## Assistant instructions'):
+        raise ValueError(f'{path}: include exactly one {checks_heading} section in assistant instructions')
+    remaining = body[matches[0].end():]
+    next_section = re.search(r'^#{1,2}[ \t]+', remaining, re.MULTILINE)
+    checks_body = remaining[:next_section.start()] if next_section else remaining
+    if not re.sub(r'<!--.*?-->', '', checks_body, flags=re.DOTALL).strip():
+        raise ValueError(f'{path}: {checks_heading} must describe task-specific checks')
     for field in ('id','name','purpose','kind','scope','version','status','history'):
         if not isinstance(data.get(field), str) or not data[field].strip():
             raise ValueError(f'{path}: {field} is required')

@@ -8,7 +8,7 @@
   "domains": [
     "education"
   ],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "experimental",
   "license": null,
   "owner": null,
@@ -56,7 +56,7 @@ Draft an education enrollment data product and identify decisions needed before 
 
 ## Checks for Claude and Codex
 
-Use the normal shell to check whether `open-data-products --version` and `open-data-products validate --help` succeed before offering schema validation. If the SDK or validation command is unavailable, continue a clearly labeled draft if possible and report validation as blocked. Check the user's requested output location before writing; do not infer permission to publish or grant access.
+Use the normal shell to check `open-data-products --version` and `open-data-products validate --help` before schema validation. If the SDK is missing, identify the user's project Python environment and explain `python3 -m pip install open-data-products`; with appropriate authorization, run it using that environment's Python. Recheck the version and validation command, then resume the original request. If the installed version lacks validation, help select a compatible version without silently replacing it. If installation is unavailable or fails, continue a clearly labeled draft when possible and report validation as blocked. No additional SDK plugin is required for this validation path. Check the requested output location before writing; do not infer permission to publish or grant access.
 
 ## Draft and validate
 

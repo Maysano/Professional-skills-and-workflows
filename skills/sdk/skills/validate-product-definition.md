@@ -6,7 +6,7 @@
   "kind": "capability",
   "scope": "sdk",
   "domains": [],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "experimental",
   "license": null,
   "owner": null,
@@ -53,7 +53,7 @@ Validate an existing data product definition and explain schema errors. This exp
 
 ## Checks for Claude and Codex
 
-Use the normal shell. Check that `open-data-products --version` succeeds and `open-data-products validate --help` is available. Confirm the user has supplied an accessible product definition and the intended file is the one to validate. These checks do not establish that its content is valid. If the command or file is unavailable, report the missing prerequisite and stop validation; do not guess an installation or schema.
+Use the normal shell to check `open-data-products --version` and `open-data-products validate --help`, and confirm the requested input file is accessible. If the SDK is missing, identify the user's project Python environment and explain that `python3 -m pip install open-data-products` installs the SDK there; with appropriate authorization, run it using that environment's Python. Recheck the version and validation command, then resume the requested validation. If the installed version lacks the command, explain the incompatibility and help select an appropriate version without silently replacing it. If installation is unavailable or fails, report the blocker. No additional SDK plugin is required for this validation path. These checks do not establish that the document is valid.
 
 ## Validate
 

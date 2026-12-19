@@ -56,7 +56,13 @@ Validate an existing data product definition and explain schema errors. This exp
 
 ## Checks for Claude and Codex
 
-Describe task-specific, local prerequisite checks using the assistant's normal shell. State how to distinguish missing, incompatible and unknown prerequisites, and what work can continue. Do not require a separate setup file or helper tool.
+**Required: keep this section when you create or update this skill.** Replace this guidance with the checks that apply to your task; do not copy an unrelated checklist.
+
+Explain how Claude and Codex can check prerequisites locally using their normal shell: required inputs, SDK or plugin commands and supported versions when verified. Distinguish missing, incompatible and unknown states, and state what to do or which steps can continue. Check only the inputs and dependencies needed for this capability. Do not require a separate setup file or helper tool for these checks. Avoid network calls or changes during checking unless the user authorizes them; do not expose credentials.
+
+When a required SDK or plugin is missing, explain its purpose, give its verified installation command and version requirements in this section, help install it in the user's selected environment with appropriate authorization, recheck it, and resume the original task. For each plugin required by a path, include its own verified installation and local check; do not invent package names, commands, licenses or entitlement steps. If these details are unknown, say so and stop only the affected step. Optional plugins must not block unrelated paths.
+
+Test the checks with prerequisites available and unavailable. If an assistant has not been tested, record its status as untested.
 
 ## Steps
 
