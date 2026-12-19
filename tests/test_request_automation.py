@@ -52,6 +52,14 @@ class RequestAutomationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'installation command and local check must appear'):check(self.root,'validate-product-definition')
         source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+body.replace('## Steps','Install with `install-example-plugin`, then check `example --version`.\n\n## Steps',1))
         self.assertTrue(check(self.root,'validate-product-definition'))
+        plugin['license_class']='commercial';plugin['details_url']='https://example.org/product';plugin['verification']={'status':'verified'}
+        meta['odps-plugins']=json.dumps([plugin])
+        checks=body.replace('## Steps','Install with `install-example-plugin`, then check `example --version`.\n\n## Steps',1)
+        source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+checks)
+        with self.assertRaisesRegex(ValueError,'license and verified purchase'):check(self.root,'validate-product-definition')
+        checks=checks.replace('## Steps','Ask whether the user has a license; if not, purchase or obtain one at https://example.org/product.\n\n## Steps',1)
+        source.write_text('---\n'+yaml.safe_dump(data,sort_keys=False)+'---\n'+checks)
+        self.assertTrue(check(self.root,'validate-product-definition'))
 
     def test_cross_domain_request_is_not_mislabeled_as_sdk(self):
         event={'issue':{'number':124,'body':FORM.replace('education','cross-domain')}}

@@ -10,7 +10,7 @@ from versions import satisfies
 from request_draft import MARKER
 
 BRANCH=re.compile(r'^skill-request/([1-9][0-9]*)/([a-z0-9]+(?:-[a-z0-9]+)*)$')
-PLACEHOLDERS=('Describe the outcome and when to use','Draft for request #','Draft request ','# Skill title','# Workflow title','**Required: keep this section','Describe the initial change, evidence and limitations before merging.','Describe each path, its required and optional plugins','Provide a concise synthetic input and expected outcome','List required and optional inputs and questions','Explain how Claude and Codex can check prerequisites','When a required SDK or plugin is missing','Test the checks with prerequisites available and unavailable','Provide the ordered, task-specific instructions','Describe blocking questions, review points','Describe deliverables and how to report')
+PLACEHOLDERS=('Describe the outcome and when to use','Draft for request #','Draft request ','# Skill title','# Workflow title','**Required: keep this section','Describe the initial change, evidence and limitations before merging.','Describe each path, its required and optional plugins','Provide a concise synthetic input and expected outcome','List required and optional inputs and questions','Explain how Claude and Codex can check prerequisites','When a required SDK or plugin is missing','For each required commercial plugin, ask','Test the checks with prerequisites available and unavailable','Provide the ordered, task-specific instructions','Describe blocking questions, review points','Describe deliverables and how to report')
 
 def check(root, ident):
     products={p['id']:p for p,_ in all_products(root)}
@@ -34,6 +34,11 @@ def check(root, ident):
             raise ValueError(f"{ident}: required plugin {plugin['id']} evidence must be a public HTTPS URL")
         if plugin['version_scheme']=='pep440': SpecifierSet(plugin['version_constraint'])
         else: satisfies('0.0.0',plugin['version_constraint'])
+        if plugin['license_class']=='commercial':
+            details=plugin.get('details_url');verification=plugin.get('verification') or {}
+            url=urlparse(details) if isinstance(details,str) else None
+            if not url or url.scheme!='https' or not url.hostname or url.username or url.password or verification.get('status')!='verified' or details not in checking or not re.search(r'licen[sc]e|entitlement',checking,re.IGNORECASE) or not re.search(r'purchase|buy|obtain',checking,re.IGNORECASE):
+                raise ValueError(f"{ident}: commercial plugin {plugin['id']} needs inline license and verified purchase guidance")
         if diagnostic['method'] not in checking or plugin['installation_command'] not in checking:
             raise ValueError(f"{ident}: required plugin {plugin['id']} installation command and local check must appear in the skill")
     sdk=p.get('sdk') or {}

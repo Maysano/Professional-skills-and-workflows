@@ -117,3 +117,13 @@ class StandardStructureTests(unittest.TestCase):
             source=root/'skills/prepare-product-handover/SKILL.md'
             source.write_text(source.read_text().replace('### Paths','### Alternatives'))
             with self.assertRaisesRegex(ValueError,'Paths'): all_products(root)
+
+class CommercialLicenseTemplateTests(unittest.TestCase):
+    def test_templates_guide_commercial_license_and_purchase_without_secrets(self):
+        for path in (ROOT/'templates').glob('*-template.md'):
+            text=path.read_text().lower()
+            with self.subTest(template=path.name):
+                self.assertIn('already has a valid license',text)
+                self.assertIn('purchase or obtain',text)
+                self.assertIn('do not purchase automatically',text)
+                self.assertIn('optional plugins',text)
