@@ -1,3 +1,6 @@
 # Skill authoring
 
 Use a single canonical file. Set a unique lowercase hyphenated ID and include exactly one `## Human overview` and `## Assistant instructions`. Give Claude and Codex a self-contained checking section with task-specific local checks and clear blocker handling. Do not require a separate file or helper tool for checking. Declare effects, uncertain requirements and compatibility honestly; request review for rights and claims. The package generator reads files as data and never executes skill scripts. See CONTRIBUTING.md and templates.
+
+
+Keep `## Checks for Claude and Codex` inside every skill and workflow. Tailor the checks to each task and workflow path; distinguish missing, incompatible and unknown prerequisites, and explain what can continue. For missing required SDKs or plugins, include verified installation commands and checks, help install with appropriate authorization, recheck and resume the task. Never invent plugin packages or entitlement steps. Test locally without sending secrets or making unapproved network requests. Do not remove this section during edits: update it when prerequisites change. Automated validation checks the section exists and is non-empty, not whether the checks are correct. Users can report or contribute fixes for incomplete checks.

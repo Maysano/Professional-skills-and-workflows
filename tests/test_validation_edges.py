@@ -41,7 +41,12 @@ class ValidationEdges(unittest.TestCase):
         for p in (ROOT/'templates').glob('*.md'):
             _,front,body=p.read_text().split('---\n',2)
             self.assertIsInstance(yaml.safe_load(front),dict)
-            self.assertIn('## Checks for Claude and Codex',body)
+            self.assertEqual(body.count('## Checks for Claude and Codex'),1)
+            self.assertIn('Required: keep this section',body)
+            self.assertIn('normal shell',body)
+            self.assertIn('required SDK or plugin is missing',body)
+            self.assertIn('recheck it',body)
+            self.assertIn('resume the original task',body)
             self.assertNotIn('references/setup.md',body)
             self.assertNotIn('references/plugin-dependencies.md',body)
 
@@ -54,3 +59,26 @@ class LinkTests(unittest.TestCase):
             for link in ['[bad](references/missing.md)','[bad](../../../../outside)','[bad](http://example.com)']:
                 source.write_text(original+'\n'+link+'\n')
                 with self.subTest(link=link), self.assertRaises(ValueError): all_products(root)
+
+class RequiredChecksTests(unittest.TestCase):
+    def test_validator_rejects_missing_empty_duplicate_and_misplaced_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            shutil.copytree(ROOT/'skills',root/'skills')
+            shutil.copytree(ROOT/'changes',root/'changes')
+            source=root/'skills/sdk/skills/validate-product-definition.md'
+            original=source.read_text()
+            heading='## Checks for Claude and Codex'
+            start=original.index(heading)
+            next_heading=original.index('\n## ',start+len(heading))
+            checks=original[start:next_heading]
+            for label,modified in {
+                'missing':original.replace(checks,''),
+                'empty':original.replace(checks,heading+'\n\n'),
+                'duplicate':original.replace(checks,checks+'\n'+checks),
+                'misplaced':original.replace(checks,'').replace('## Assistant instructions',checks+'\n\n## Assistant instructions'),
+            }.items():
+                with self.subTest(label=label):
+                    source.write_text(modified)
+                    with self.assertRaisesRegex(ValueError,'Checks for Claude and Codex'):
+                        all_products(root)

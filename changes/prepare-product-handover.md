@@ -1,5 +1,9 @@
 # Prepare a product handover history
 
+## 0.1.2 — draft
+
+Guide installation and rechecking of missing SDK prerequisites. Assistant behavior remains untested.
+
 ## 0.1.1 — draft
 
 Make Claude and Codex prerequisite checks self-contained. Assistant behavior remains untested.

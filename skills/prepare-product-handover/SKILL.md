@@ -5,7 +5,9 @@ description: "Prepare a draft handover from a business brief and identify decisi
 
 ## Checks for Claude and Codex
 
-Use the normal shell. Check that `open-data-products --version` succeeds and `open-data-products handover prepare --help` is available. Confirm the brief and intended output location are accessible. Use `open-data-products config status --json` to inspect local readiness without revealing credentials; do not add `--test` or contact a provider merely to check setup. A local status does not prove provider access. If a required command, configuration or input is missing, report the blocker without guessing settings or asking for secrets.
+Use the normal shell to check `open-data-products --version` and `open-data-products handover prepare --help`. Handover requires SDK 0.9.0 or later. If the SDK is missing, identify the user's project Python environment, explain `python3 -m pip install open-data-products`, and, with appropriate authorization, run it using that environment's Python. Recheck the version and command, then resume the original request. If the installed version is incompatible, help select a compatible version without silently replacing the existing installation. If setup fails, report the blocker. This SDK handover path does not require an additional SDK plugin; optional discovery and delivery are separate paths.
+
+Confirm the brief and intended output location are accessible. Use `open-data-products config status --json` to inspect local readiness without exposing credentials; do not add `--test` or contact a provider merely to check setup. If provider configuration is missing, guide the user through `open-data-products config setup` in an interactive terminal; do not request or display secret values. Local configuration does not establish provider access.
 
 ## Prepare the handover
 

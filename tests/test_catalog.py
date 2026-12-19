@@ -21,3 +21,11 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(data['environments']['codex']['status'],'untested')
 
 if __name__=='__main__': unittest.main()
+
+class SetupAssistanceTests(unittest.TestCase):
+    def test_initial_skills_help_install_and_recheck_sdk(self):
+        for data, body in all_products():
+            with self.subTest(product=data['id']):
+                self.assertIn('python3 -m pip install open-data-products',body)
+                self.assertIn('recheck',body.lower())
+                self.assertIn('resume',body.lower())
