@@ -78,7 +78,7 @@ def load(path, root=ROOT):
     Version(data['version'])
     if len(data['purpose']) > 1024:
         raise ValueError(f'{path}: purpose must not exceed 1024 characters')
-    if data['kind'] not in ('capability','workflow') or data['scope'] not in ('sdk','domain'):
+    if data['kind'] not in ('skill','workflow') or data['scope'] not in ('sdk','domain','cross-domain'):
         raise ValueError(f'{path}: invalid kind or scope')
     if data['kind'] == 'workflow':
         steps = instructions.split('## Steps', 1)[1].split('## Decisions and review', 1)[0]
@@ -90,6 +90,8 @@ def load(path, root=ROOT):
         raise ValueError(f'{path}: invalid or duplicate domain')
     if data['scope']=='domain' and not domains:
         raise ValueError(f'{path}: domain-scoped skills require a domain')
+    if data['scope']=='cross-domain' and len(domains)<2:
+        raise ValueError(f'{path}: cross-domain skills require at least two domains')
     if data['status'] not in ('experimental','stable','deprecated'):
         raise ValueError(f'{path}: invalid lifecycle status')
     if not isinstance(data.get('environments'), dict):

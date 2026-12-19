@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.3.0 — draft
+
+Rename the product kind from capability to skill. Assistant behavior remains untested.
+
 ## 0.2.1 — draft
 
 Bundle the release history with the skill and use portable URLs for catalog and available evidence. Assistant behavior remains untested.

@@ -13,3 +13,7 @@ Each skill includes its own checks and setup guidance for Claude and Codex. If a
 The metadata records the skill's version, status, ownership, SDK and plugin requirements, compatibility, effects and other discovery details. Structured values are JSON encoded as strings: `null` means unknown, while `[]` means a confirmed empty list. Unknown ownership, licenses and compatibility are not invented.
 
 Each skill's `odps-release-history` points to `RELEASE-HISTORY.md` in the same folder. Copy the entire skill folder when installing so the history and any other supporting files remain available. The machine-readable catalog is generated from the skill metadata.
+
+## Request a skill or workflow
+
+[Open a request](https://github.com/Maysano/Professional-skills-and-workflows/issues/new?template=skill-workflow-request.yml) with a unique skill ID. GitHub prepares a draft pull request from the appropriate template. A contributor completes the actual instructions and metadata and marks it ready; after all checks pass, the request automation merges that PR and refreshes the catalog. See [the contribution guide](CONTRIBUTING.md#request-to-pr-automation) for the checks, permissions and limitations.

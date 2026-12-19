@@ -23,7 +23,7 @@ class ExternalTests(unittest.TestCase):
         record,body=next(x for x in products if x[0]['id']=='example-external')
         self.assertIsNone(body);self.assertEqual(record['source'],'catalog/external/example-external.yaml')
         schema=json.loads((ROOT/'catalog/schema.json').read_text())
-        Draft202012Validator(schema).validate({'schema_version':'0.1.0','products':[p for p,_ in products]})
+        Draft202012Validator(schema).validate({'schema_version':'0.2.0','products':[p for p,_ in products]})
     def test_private_credential_url_and_rights_fail(self):
         for url in ['http://example.org','https://secret@example.org','https://localhost/']:
             self.sample['canonical_url']=url;self.write()

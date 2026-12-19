@@ -37,7 +37,7 @@ class ReleaseTests(unittest.TestCase):
         edu['dependencies']=[{'id':'validate-product-definition','required':True,'constraint':None}]
         selection={'schema_version':1,'approved':True,'products':[{'id':p['id'],'version':p['version'],'revision':'a'*40,'sdk_version':'0.9.0','sha256':product_digest(p,ROOT)} for p in [edu,dep]]}
         with self.assertRaisesRegex(ValueError,'unknown'):validate_selection(products,selection)
-        edu['dependencies'][0]['constraint']='>=0.3.0'
+        edu['dependencies'][0]['constraint']='>=0.4.0'
         with self.assertRaisesRegex(ValueError,'incompatible'):validate_selection(products,selection)
-        edu['dependencies'][0]['constraint']='>=0.2.0 <0.3.0'
+        edu['dependencies'][0]['constraint']='>=0.3.0 <0.4.0'
         self.assertTrue(validate_selection(products,selection))

@@ -1,13 +1,13 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "products": [
     {
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "experimental",
-      "kind": "capability",
+      "kind": "skill",
       "scope": "domain",
       "history": "skills/education-product-definition/RELEASE-HISTORY.md",
       "source_type": "local",
@@ -102,9 +102,9 @@
       "id": "validate-product-definition",
       "purpose": "Validate an existing data product definition and explain schema errors.",
       "name": "Validate a product definition",
-      "version": "0.2.1",
+      "version": "0.3.0",
       "status": "experimental",
-      "kind": "capability",
+      "kind": "skill",
       "scope": "sdk",
       "history": "skills/validate-product-definition/RELEASE-HISTORY.md",
       "source_type": "local",

@@ -92,7 +92,7 @@ class StandardStructureTests(unittest.TestCase):
 
     def test_templates_and_skills_include_ordered_sections(self):
         files = list((ROOT/'templates').glob('*.md')) + list((ROOT/'skills').glob('*/SKILL.md'))
-        self.assertEqual(len(files),5)
+        self.assertGreaterEqual(len(files),5)
         for path in files:
             text=path.read_text(); positions=[]
             for heading in self.HEADINGS:
