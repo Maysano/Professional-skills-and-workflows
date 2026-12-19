@@ -43,6 +43,8 @@ Explain how Claude and Codex can check prerequisites locally using their normal 
 
 When a required SDK or plugin is missing, explain its purpose, give its verified installation command and version requirements in this section, help install it in the user's selected environment with appropriate authorization, recheck it, and resume the original task. For each plugin required by a path, include its own verified installation and local check; do not invent package names, commands, licenses or entitlement steps. If these details are unknown, say so and stop only the affected step. Optional plugins must not block unrelated paths.
 
+For each required commercial plugin, ask whether the user already has a valid license or entitlement. If not, ask them to purchase or obtain access through the verified product link before installing or using that plugin. Do not purchase automatically, invent a price or request license secrets in chat. If the link or entitlement process is unknown, report the blocker. Optional plugins do not require a purchase unless their path is selected.
+
 Test the checks with prerequisites available and unavailable. If an assistant has not been tested, record its status as untested.
 
 
