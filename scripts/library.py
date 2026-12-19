@@ -99,8 +99,6 @@ def load(path, root=ROOT):
     history=(root/data['history']).resolve()
     if not history.is_relative_to(root.resolve()) or not history.is_file() or (root / data['history']).is_symlink():
         raise ValueError(f'{path}: invalid history path')
-    if body.count('### First-use setup') != 1:
-        raise ValueError(f'{path}: expected exactly one first-use setup block')
     for target in re.findall(r'(?<!!)\[[^\]]+\]\(([^)]+)\)',body):
         target=target.split('#',1)[0]
         if not target: continue
@@ -109,16 +107,12 @@ def load(path, root=ROOT):
             if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password:
                 raise ValueError(f'{path}: invalid external link {target}')
         elif target.startswith('references/'):
-            builtins={'references/setup.md','references/plugin-dependencies.md'}
             resources={'references/'+str(Path(x).relative_to(Path('resources')/data['id'])) for x in data.get('resources',[])}
-            if target not in builtins | resources: raise ValueError(f'{path}: undeclared packaged reference {target}')
+            if target not in resources: raise ValueError(f'{path}: undeclared packaged reference {target}')
         else:
             reference=(path.parent/target).resolve()
             if not reference.is_relative_to(root.resolve()) or not reference.is_file():
                 raise ValueError(f'{path}: broken or unsafe link {target}')
-    for reference in ('references/setup.md','references/plugin-dependencies.md'):
-        if reference not in body:
-            raise ValueError(f'{path}: first-use setup must reference {reference}')
     data['source'] = path.relative_to(root).as_posix()
     return data, body.split('## Assistant instructions',1)[1].strip()
 
