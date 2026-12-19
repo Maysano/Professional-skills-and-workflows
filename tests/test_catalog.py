@@ -12,6 +12,8 @@ class CatalogTests(unittest.TestCase):
         edu=next(p for p,_ in products if p['id']=='education-product-definition')
         self.assertEqual(edu['dependencies'],[])
         self.assertEqual(edu['kind'],'skill')
+        self.assertEqual(edu['plugins'],[])
+        self.assertEqual(next(p for p,_ in products if p['id']=='validate-product-definition')['plugins'],[])
         self.assertEqual(next(p for p,_ in products if p['id']=='prepare-product-handover')['kind'],'workflow')
     def test_assistant_instructions_have_setup(self):
         for data,body in all_products():

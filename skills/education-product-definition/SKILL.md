@@ -2,7 +2,7 @@
 name: education-product-definition
 description: Draft an education enrollment data product and identify decisions needed before validation.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   odps-display-name: Draft an education product definition
   odps-status: experimental
   odps-kind: skill
@@ -15,7 +15,7 @@ metadata:
   odps-creators: '[]'
   odps-maintainers: '[]'
   odps-sdk: '{"constraint":null,"evidence":null,"package":"open-data-products","version_scheme":"pep440"}'
-  odps-plugins: 'null'
+  odps-plugins: '[]'
   odps-dependencies: '[]'
   odps-environments: '{"claude-code":{"evidence":null,"status":"untested","tested_versions":null},"codex":{"evidence":null,"status":"untested","tested_versions":null}}'
   odps-effects: '["read","local-write"]'

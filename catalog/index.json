@@ -5,7 +5,7 @@
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "experimental",
       "kind": "skill",
       "scope": "domain",
@@ -24,7 +24,7 @@
         "package": "open-data-products",
         "version_scheme": "pep440"
       },
-      "plugins": null,
+      "plugins": [],
       "dependencies": [],
       "environments": {
         "claude-code": {
@@ -102,7 +102,7 @@
       "id": "validate-product-definition",
       "purpose": "Validate an existing data product definition and explain schema errors.",
       "name": "Validate a product definition",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "status": "experimental",
       "kind": "skill",
       "scope": "sdk",
@@ -119,7 +119,7 @@
         "package": "open-data-products",
         "version_scheme": "pep440"
       },
-      "plugins": null,
+      "plugins": [],
       "dependencies": [],
       "environments": {
         "claude-code": {

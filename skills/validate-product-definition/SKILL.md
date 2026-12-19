@@ -2,7 +2,7 @@
 name: validate-product-definition
 description: Validate an existing data product definition and explain schema errors.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   odps-display-name: Validate a product definition
   odps-status: experimental
   odps-kind: skill
@@ -15,7 +15,7 @@ metadata:
   odps-creators: '[]'
   odps-maintainers: '[]'
   odps-sdk: '{"constraint":"==0.9.0","evidence":"https://github.com/Maysano/Professional-skills-and-workflows/blob/main/docs/implementation-mapping.md","package":"open-data-products","version_scheme":"pep440"}'
-  odps-plugins: 'null'
+  odps-plugins: '[]'
   odps-dependencies: '[]'
   odps-environments: '{"claude-code":{"evidence":null,"status":"untested","tested_versions":null},"codex":{"evidence":null,"status":"untested","tested_versions":null}}'
   odps-effects: '["read"]'
