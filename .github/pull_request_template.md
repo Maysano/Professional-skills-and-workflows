@@ -30,3 +30,4 @@ Commands, synthetic examples, actual or mocked tests, smoke-test observations, r
 - [ ] No secrets or customer data are included.
 - [ ] Unknown compatibility and dependencies are explicit; write approval is clear.
 - [ ] The skill or workflow keeps its task-specific `Checks for Claude and Codex` section, with local checks, verified SDK and required-plugin installation instructions, rechecks, and a way to resume the task.
+- [ ] The skill retains all standard sections in order; workflow steps describe each applicable path.

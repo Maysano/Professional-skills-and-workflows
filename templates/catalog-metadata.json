@@ -1,0 +1,44 @@
+{
+  "id": "example-skill",
+  "name": "Example skill",
+  "purpose": "Describe the outcome and when to use this skill.",
+  "kind": "capability",
+  "scope": "sdk",
+  "domains": [],
+  "version": "0.1.0",
+  "status": "experimental",
+  "license": null,
+  "owner": null,
+  "maintainers": [],
+  "creators": [],
+  "environments": {
+    "codex": {
+      "status": "untested",
+      "tested_versions": null,
+      "evidence": null
+    },
+    "claude-code": {
+      "status": "untested",
+      "tested_versions": null,
+      "evidence": null
+    }
+  },
+  "sdk": {
+    "package": "open-data-products",
+    "constraint": null,
+    "version_scheme": "pep440",
+    "evidence": null
+  },
+  "plugins": null,
+  "dependencies": [],
+  "effects": [
+    "read"
+  ],
+  "history": "changes/example-skill.md",
+  "execution_paths": [
+    "cli"
+  ],
+  "resources": [],
+  "workflow_paths": [],
+  "source_type": "local"
+}

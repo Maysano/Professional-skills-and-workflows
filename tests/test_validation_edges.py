@@ -40,7 +40,9 @@ class ValidationEdges(unittest.TestCase):
     def test_templates_have_valid_front_matter(self):
         for p in (ROOT/'templates').glob('*.md'):
             _,front,body=p.read_text().split('---\n',2)
-            self.assertIsInstance(yaml.safe_load(front),dict)
+            metadata=yaml.safe_load(front)
+            self.assertEqual(set(metadata),{'name','description'})
+            self.assertRegex(metadata['name'],r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
             self.assertEqual(body.count('## Checks for Claude and Codex'),1)
             self.assertIn('Required: keep this section',body)
             self.assertIn('normal shell',body)
@@ -82,3 +84,34 @@ class RequiredChecksTests(unittest.TestCase):
                     source.write_text(modified)
                     with self.assertRaisesRegex(ValueError,'Checks for Claude and Codex'):
                         all_products(root)
+
+class StandardStructureTests(unittest.TestCase):
+    HEADINGS = ('Goal', 'Inputs', 'Checks for Claude and Codex', 'Steps', 'Decisions and review', 'Output', 'Example')
+
+    def test_templates_and_skills_include_ordered_sections(self):
+        files = list((ROOT/'templates').glob('*.md')) + list((ROOT/'skills').glob('*/SKILL.md'))
+        self.assertEqual(len(files),5)
+        for path in files:
+            text=path.read_text(); positions=[]
+            for heading in self.HEADINGS:
+                marker='## '+heading
+                with self.subTest(path=path, heading=heading):
+                    self.assertEqual(text.count(marker),1)
+                    positions.append(text.index(marker))
+            self.assertEqual(positions,sorted(positions),str(path))
+
+    def test_validator_rejects_missing_and_out_of_order_sections(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            source=root/'skills/sdk/skills/validate-product-definition.md'
+            original=source.read_text()
+            for changed in (original.replace('## Output','## Result'),original.replace('## Inputs','## TEMP').replace('## Goal','## Inputs').replace('## TEMP','## Goal'), original.replace('Report the validation outcome, errors and warnings. Identify missing prerequisites and unresolved business decisions separately.','')):
+                source.write_text(changed)
+                with self.assertRaises(ValueError): all_products(root)
+
+    def test_validator_rejects_missing_workflow_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills');shutil.copytree(ROOT/'changes',root/'changes')
+            source=root/'skills/sdk/workflows/prepare-product-handover.md'
+            source.write_text(source.read_text().replace('### Paths','### Alternatives'))
+            with self.assertRaisesRegex(ValueError,'Paths'): all_products(root)

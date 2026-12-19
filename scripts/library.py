@@ -32,15 +32,20 @@ def load(path, root=ROOT):
             raise ValueError(f'{path}: expected one {heading}')
     if body.index('## Human overview') > body.index('## Assistant instructions'):
         raise ValueError(f'{path}: overview must precede instructions')
-    checks_heading = '## Checks for Claude and Codex'
-    matches = list(re.finditer(r'^## Checks for Claude and Codex[ \t]*$', body, re.MULTILINE))
-    if len(matches) != 1 or matches[0].start() < body.index('## Assistant instructions'):
-        raise ValueError(f'{path}: include exactly one {checks_heading} section in assistant instructions')
-    remaining = body[matches[0].end():]
-    next_section = re.search(r'^#{1,2}[ \t]+', remaining, re.MULTILINE)
-    checks_body = remaining[:next_section.start()] if next_section else remaining
-    if not re.sub(r'<!--.*?-->', '', checks_body, flags=re.DOTALL).strip():
-        raise ValueError(f'{path}: {checks_heading} must describe task-specific checks')
+    required_sections = ('Goal', 'Inputs', 'Checks for Claude and Codex', 'Steps', 'Decisions and review', 'Output', 'Example')
+    instructions = body.split('## Assistant instructions', 1)[1]
+    last = -1
+    for section in required_sections:
+        heading = '## ' + section
+        matches = list(re.finditer(r'^' + re.escape(heading) + r'[ \t]*$', body, re.MULTILINE))
+        if len(matches) != 1 or matches[0].start() < body.index('## Assistant instructions') or matches[0].start() <= last:
+            raise ValueError(f'{path}: include exactly one {heading} section in the required order inside assistant instructions')
+        last = matches[0].start()
+        remaining = body[matches[0].end():]
+        next_section = re.search(r'^#{1,2}[ \t]+', remaining, re.MULTILINE)
+        content = remaining[:next_section.start()] if next_section else remaining
+        if not re.sub(r'<!--.*?-->', '', content, flags=re.DOTALL).strip():
+            raise ValueError(f'{path}: {heading} must not be empty')
     for field in ('id','name','purpose','kind','scope','version','status','history'):
         if not isinstance(data.get(field), str) or not data[field].strip():
             raise ValueError(f'{path}: {field} is required')
@@ -49,8 +54,15 @@ def load(path, root=ROOT):
     if not VERSION.fullmatch(data['version']) or any(x.isdigit() and len(x)>1 and x.startswith('0') for x in data['version'].split('+')[0].partition('-')[2].split('.') if x):
         raise ValueError(f'{path}: invalid version')
     Version(data['version'])
+    if len(data['purpose']) > 1024:
+        raise ValueError(f'{path}: purpose must not exceed 1024 characters')
     if data['kind'] not in ('capability','workflow') or data['scope'] not in ('sdk','domain'):
         raise ValueError(f'{path}: invalid kind or scope')
+    if data['kind'] == 'workflow':
+        steps = instructions.split('## Steps', 1)[1].split('## Decisions and review', 1)[0]
+        paths = list(re.finditer(r'^### Paths[ \t]*$', steps, re.MULTILINE))
+        if len(paths) != 1 or not steps[paths[0].end():].strip():
+            raise ValueError(f'{path}: workflow Steps must include one non-empty ### Paths section')
     rel=path.relative_to(root).parts
     if rel[1] != ('sdk' if data['scope']=='sdk' else 'domains') or rel[-2] != ('skills' if data['kind']=='capability' else 'workflows'):
         raise ValueError(f'{path}: kind or scope does not match placement')
