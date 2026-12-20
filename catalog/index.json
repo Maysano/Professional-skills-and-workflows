@@ -2,6 +2,57 @@
   "schema_version": "0.2.0",
   "products": [
     {
+      "id": "community-publication-test-20261220",
+      "purpose": "Verify a community skill publication workflow with a temporary sample.",
+      "name": "Community publication test",
+      "version": "1.0.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/community-publication-test-20261220/RELEASE-HISTORY.md",
+      "source_type": "local",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Maysano",
+      "creators": [
+        "Maysano"
+      ],
+      "maintainers": [
+        "Maysano"
+      ],
+      "sdk": {
+        "constraint": null,
+        "evidence": null,
+        "package": "open-data-products",
+        "version_scheme": "pep440"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        },
+        "codex": {
+          "evidence": null,
+          "status": "untested",
+          "tested_versions": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source": "skills/community-publication-test-20261220/SKILL.md",
+      "artifact": "skills/community-publication-test-20261220/SKILL.md"
+    },
+    {
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
