@@ -19,3 +19,7 @@ Each skill's `odps-release-history` points to `RELEASE-HISTORY.md` in the same f
 ## Request a skill or workflow
 
 [Open a request](https://github.com/Maysano/Professional-skills-and-workflows/issues/new?template=skill-workflow-request.yml) with a unique skill ID. GitHub prepares a draft pull request from the appropriate template. A contributor completes the actual instructions and metadata and marks it ready; after all checks pass, the request automation merges that PR and refreshes the catalog. See [the contribution guide](CONTRIBUTING.md#request-to-pr-automation) for the checks, permissions and limitations.
+
+## Store submission checks
+
+Store submissions and new versions are checked automatically. The store app bot must be configured as the `STORE_SKILL_BOT_LOGIN` Actions variable; the merge workflow accepts only that exact bot, the expected branch pattern and changes confined to one skill folder, after the exact commit passes all checks. It then dispatches the catalogue rebuild. The checks do not execute submitted skills. Supporting files are limited to UTF-8 Markdown, text, JSON, YAML and CSV. Submissions are rejected for selected unsafe commands, attempts to override instructions, common profanity or slurs, recognizable credentials, common personal identifiers such as email addresses and phone numbers, malformed metadata and missing declared resources. These conservative checks can reject benign text and cannot guarantee that a skill is safe; maintain them as new risks are identified.

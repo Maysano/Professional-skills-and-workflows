@@ -15,7 +15,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements-dev.txt
-      - run: python scripts/validate_catalog.py
+      - name: Check store submission content
+        if: github.event_name == 'pull_request'
+        run: python scripts/check_store_submission.py --event "$GITHUB_EVENT_PATH"
+      - run: python scripts/validate_catalog.py || { echo "::error::The skill is missing or invalid; check the skill metadata and declared resources."; exit 1; }
       - run: python -m unittest discover -s tests
       - name: Check request readiness
         if: github.event_name == 'pull_request'

@@ -29,4 +29,5 @@ jobs:
       - name: Verify checks and merge the exact validated commit
         env:
           GH_TOKEN: ${{ github.token }}
+          STORE_SKILL_BOT_LOGIN: ${{ vars.STORE_SKILL_BOT_LOGIN }}
         run: python scripts/merge_request_pr.py --event "$GITHUB_EVENT_PATH"
