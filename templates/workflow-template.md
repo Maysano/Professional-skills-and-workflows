@@ -37,17 +37,15 @@ List required and optional inputs and questions to ask when information is missi
 
 ## Checks for Claude and Codex
 
-**Required: keep this section when you create or update this workflow.** Replace this guidance with the checks that apply to your task; do not copy an unrelated checklist.
+**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.
 
-Explain how Claude and Codex can check prerequisites locally using their normal shell: required inputs, SDK or plugin commands and supported versions when verified. Distinguish missing, incompatible and unknown states, and state what to do or which steps can continue. For each workflow path, check its own requirements; an unavailable optional dependency blocks only the affected path. Do not require a separate setup file or helper tool for these checks. Avoid network calls or changes during checking unless the user authorizes them; do not expose credentials.
+Before starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.
 
-When a required SDK or plugin is missing, explain its purpose, give its verified installation command and version requirements in this section, help install it in the user's selected environment with appropriate authorization, recheck it, and resume the original task. For each plugin required by a path, include its own verified installation and local check; do not invent package names, commands, licenses or entitlement steps. If these details are unknown, say so and stop only the affected step. Optional plugins must not block unrelated paths.
+For each required commercial plugin, check whether the user already has a valid license. If not, guide them to purchase or obtain access through the verified product page. Do not purchase automatically or ask for license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano store plugin, read https://plugins.maysano.com/api/plugin-index, match its `store_plugin_id` exactly, and show its `details_url`. If the index, ID or URL is unavailable, report the blocker; do not guess a link. A store listing does not establish installation compatibility or entitlement.
 
-For each required commercial plugin, ask whether the user already has a valid license or entitlement. If not, ask them to purchase or obtain access through the verified product link before installing or using that plugin. Do not purchase automatically, invent a price or request license secrets in chat. If the link or entitlement process is unknown, report the blocker. Optional plugins do not require a purchase unless their path is selected.
+### Task-specific checks
 
-For each plugin listed in the Maysano plugin store, include its exact store ID in that plugin's `odps-plugins` metadata as `store_plugin_id` and retain the following lookup instructions in this section: Claude or Codex can read `https://plugins.maysano.com/api/plugin-index`, match the declared ID exactly against `plugins[].id`, and show the matching `details_url` to the user. The index lists products; it does not prove release availability, installation compatibility, or entitlement. If the ID is absent, the index is unavailable, or its URL is invalid, report the blocker and do not guess a link. Keep plugin installation and local checks in this skill. For plugins not listed in this store, provide their own verified product links instead.
-
-Test the checks with prerequisites available and unavailable. If an assistant has not been tested, record its status as untested.
+Add the local input and output checks needed for this task. For each required SDK or plugin, add its verified installation command, supported version and local recheck, or explain the blocker if unknown. Keep this task-specific guidance inside the skill. Test available and missing prerequisites.
 
 
 ## Steps

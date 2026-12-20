@@ -6,7 +6,6 @@ import re
 import subprocess
 import time
 from pathlib import Path
-from request_readiness import BRANCH
 from check_store_submission import CREATE as STORE_CREATE, UPDATE as STORE_UPDATE
 
 SHA=re.compile(r'^[0-9a-f]{40}$')
@@ -19,16 +18,14 @@ def eligible(run, pr, files, repo, main_sha, store_bot=None):
     refs=run.get('pull_requests') or []
     if len(refs)!=1 or refs[0].get('number')!=pr.get('number'): return False
     head=pr.get('head') or {};base=pr.get('base') or {};branch=head.get('ref','')
-    request_match=BRANCH.fullmatch(branch);create_match=STORE_CREATE.fullmatch(branch);update_match=STORE_UPDATE.fullmatch(branch)
-    match=request_match or create_match or update_match
+    create_match=STORE_CREATE.fullmatch(branch);update_match=STORE_UPDATE.fullmatch(branch)
+    match=create_match or update_match
     if not match or len(match.group(2))>64 or not SHA.fullmatch(head.get('sha','')): return False
     if run.get('head_sha')!=head['sha'] or (refs[0].get('head') or {}).get('sha')!=head['sha']: return False
     if base.get('ref')!='main' or base.get('sha')!=main_sha or (refs[0].get('base') or {}).get('sha')!=main_sha: return False
     if (head.get('repo') or {}).get('full_name')!=repo or (base.get('repo') or {}).get('full_name')!=repo: return False
     login=(pr.get('user') or {}).get('login')
-    if request_match:
-        if login!='github-actions[bot]': return False
-    elif not store_bot or login!=store_bot: return False
+    if not store_bot or login!=store_bot: return False
     if pr.get('state')!='open' or pr.get('draft') is not False: return False
     if pr.get('mergeable') is not True: return False
     prefix=f'skills/{match.group(2)}/'

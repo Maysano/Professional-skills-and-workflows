@@ -6,6 +6,7 @@ import sys
 import unicodedata
 from pathlib import Path
 from library import load
+from skill_guidance import check_guidance
 
 ROOT = Path(__file__).resolve().parents[1]
 CREATE = re.compile(r'^store-skill/([0-9a-f]{32})/([a-z0-9]+(?:-[a-z0-9]+)*)$')
@@ -97,6 +98,7 @@ def check(root, ident):
         else:
             reason = 'The skill is missing or invalid; check the required metadata, sections and supporting files.'
         raise ValueError(reason) from exc
+    check_guidance((folder / 'SKILL.md').read_text(encoding='utf-8'), product.get('plugins'), product.get('sdk'))
     if product.get('license') not in OPEN_LICENSES:
         raise ValueError('A supported open licence is required')
     if not isinstance(product.get('owner'),str) or not product['owner'].strip():
