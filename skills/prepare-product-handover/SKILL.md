@@ -1,6 +1,7 @@
 ---
 name: prepare-product-handover
 description: Prepare a draft handover from a business brief and identify decisions needing review.
+license: Apache-2.0
 metadata:
   version: 0.2.1
   odps-display-name: Prepare a product handover
@@ -10,7 +11,7 @@ metadata:
   odps-source-type: local
   odps-release-history: RELEASE-HISTORY.md
   odps-domains: '[]'
-  odps-license: 'null'
+  odps-license: '"Apache-2.0"'
   odps-owner: 'null'
   odps-creators: '[]'
   odps-maintainers: '[]'

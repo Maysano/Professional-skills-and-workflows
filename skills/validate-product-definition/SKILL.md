@@ -1,6 +1,7 @@
 ---
 name: validate-product-definition
 description: Validate an existing data product definition and explain schema errors.
+license: Apache-2.0
 metadata:
   version: 0.3.1
   odps-display-name: Validate a product definition
@@ -10,7 +11,7 @@ metadata:
   odps-source-type: local
   odps-release-history: RELEASE-HISTORY.md
   odps-domains: '[]'
-  odps-license: 'null'
+  odps-license: '"Apache-2.0"'
   odps-owner: 'null'
   odps-creators: '[]'
   odps-maintainers: '[]'
