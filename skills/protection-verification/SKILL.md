@@ -1,1 +1,1 @@
-# Protection verification retry
+# Protection verification policy
