@@ -48,3 +48,25 @@ class MergePolicyTests(unittest.TestCase):
             with patch.object(sys,'argv',args),patch.object(controller,'gh_json',side_effect=api),patch.object(controller,'check_runs',return_value=[{'status':'completed','conclusion':'success'}]),patch.object(controller.subprocess,'run',return_value=SimpleNamespace(stdout='{"merged":false}')) as calls:
                 with self.assertRaisesRegex(RuntimeError,'did not confirm'):controller.main()
                 self.assertEqual(calls.call_count,1)
+
+class StoreMergePolicyTests(MergePolicyTests):
+    def test_store_pr_requires_trusted_app_and_exact_scope(self):
+        pr=copy.deepcopy(self.pr);pr['user']['login']='store-app[bot]';pr['head']['ref']='store-skill/'+'c'*32+'/example'
+        self.assertFalse(eligible(self.run,pr,self.files,self.repo,self.base))
+        self.assertTrue(eligible(self.run,pr,self.files,self.repo,self.base,'store-app[bot]'))
+        self.assertFalse(eligible(self.run,pr,self.files,self.repo,self.base,'another-app[bot]'))
+        self.assertFalse(eligible(self.run,pr,self.files+[{'filename':'.github/workflows/x.yml','status':'added'}],self.repo,self.base,'store-app[bot]'))
+        self.assertFalse(eligible(self.run,pr,self.files+[{'filename':'skills/other/SKILL.md','status':'added'}],self.repo,self.base,'store-app[bot]'))
+        pr['head']['ref']='store-skill-update/'+'c'*32+'/example/'+'d'*12
+        modified=[{'filename':x['filename'],'status':'modified'} for x in self.files]
+        self.assertTrue(eligible(self.run,pr,modified,self.repo,self.base,'store-app[bot]'))
+        self.assertFalse(eligible(self.run,pr,modified+[{'filename':'skills/example/evil.py','status':'renamed','previous_filename':'README.md'}],self.repo,self.base,'store-app[bot]'))
+
+    def test_does_not_wait_for_its_own_merge_job(self):
+        from unittest.mock import patch
+        import merge_request_pr as controller
+        page={'check_runs':[{'name':'validate','status':'completed','conclusion':'success','app':{'slug':'github-actions'}},{'name':'merge','status':'in_progress','app':{'slug':'github-actions'}}]}
+        with patch.object(controller,'gh_json',return_value=[page]):
+            checks=controller.check_runs(self.repo,self.sha)
+        self.assertEqual([c['name'] for c in checks],['validate'])
+        self.assertEqual(checks_state(checks,[]),'success')
