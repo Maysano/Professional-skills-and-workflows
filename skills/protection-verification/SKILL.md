@@ -1,1 +1,0 @@
-# Protection verification policy
