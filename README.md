@@ -16,9 +16,9 @@ A plugin listed in the Maysano store can include its exact stable `store_plugin_
 
 Each skill's `odps-release-history` points to `RELEASE-HISTORY.md` in the same folder. Copy the entire skill folder when installing so the history and any other supporting files remain available. The machine-readable catalog is generated from the skill metadata.
 
-## Request a skill or workflow
+## Submit a community skill
 
-[Open a request](https://github.com/Maysano/Professional-skills-and-workflows/issues/new?template=skill-workflow-request.yml) with a unique skill ID. GitHub prepares a draft pull request from the appropriate template. A contributor completes the actual instructions and metadata and marks it ready; after all checks pass, the request automation merges that PR and refreshes the catalog. See [the contribution guide](CONTRIBUTING.md#request-to-pr-automation) for the checks, permissions and limitations.
+Use the [store submission form](https://plugins.maysano.com/skills/submit/) to add a community skill or workflow. Sign in, provide `SKILL.md`, choose an open licence and confirm contribution rights. Release history is optional for the first submission, and declared supporting resources must be supplied. The store runs automated checks, publishes eligible submissions, and associates them with your profile for updates and publication controls. GitHub is the public source and catalogue; community skill files are not accepted through direct pull requests.
 
 ## Store submission checks
 

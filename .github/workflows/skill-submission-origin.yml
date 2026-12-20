@@ -1,0 +1,20 @@
+name: Skill submission origin
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  enforce-submission-origin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Check contribution source from trusted base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STORE_SKILL_BOT_LOGIN: ${{ vars.STORE_SKILL_BOT_LOGIN }}
+        run: python scripts/check_submission_origin.py --event "$GITHUB_EVENT_PATH"

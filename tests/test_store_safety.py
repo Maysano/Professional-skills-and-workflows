@@ -18,7 +18,7 @@ class SafetyChecks(unittest.TestCase):
         self.product={'license':'Apache-2.0','owner':'Author','creators':['Author'],'maintainers':['Author'],'plugins':[]}
     def tearDown(self): self.tmp.cleanup()
     def check(self):
-        with patch.object(guard,'load',return_value=(self.product,'')):
+        with patch.object(guard,'load',return_value=(self.product,'')), patch.object(guard,'check_guidance',return_value=True):
             return guard.check(self.root,'example')
     def test_accepts_bounded_text(self):
         (self.folder/'notes.txt').write_text('Reference information')
@@ -52,6 +52,8 @@ class SafetyChecks(unittest.TestCase):
         shutil.copytree(original,folder)
         skill=folder/'SKILL.md'
         text=skill.read_text().replace("  odps-owner: 'null'", "  odps-owner: '\"Example author\"'").replace("  odps-creators: '[]'", "  odps-creators: '[\"Example author\"]'").replace("  odps-maintainers: '[]'", "  odps-maintainers: '[\"Example author\"]'")
+        from skill_guidance import SHARED_GUIDANCE
+        text=text.replace('## Checks for Claude and Codex\n', '## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n')
         skill.write_text(text)
         self.assertTrue(guard.check(self.root,'education-product-definition'))
 
