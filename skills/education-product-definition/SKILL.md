@@ -1,6 +1,7 @@
 ---
 name: education-product-definition
 description: Draft an education enrollment data product and identify decisions needed before validation.
+license: Apache-2.0
 metadata:
   version: 0.3.1
   odps-display-name: Draft an education product definition
@@ -10,7 +11,7 @@ metadata:
   odps-source-type: local
   odps-release-history: RELEASE-HISTORY.md
   odps-domains: '["education"]'
-  odps-license: 'null'
+  odps-license: '"Apache-2.0"'
   odps-owner: 'null'
   odps-creators: '[]'
   odps-maintainers: '[]'

@@ -14,7 +14,7 @@
       "domains": [
         "education"
       ],
-      "license": null,
+      "license": "Apache-2.0",
       "owner": null,
       "creators": [],
       "maintainers": [],
@@ -61,7 +61,7 @@
       "history": "skills/prepare-product-handover/RELEASE-HISTORY.md",
       "source_type": "local",
       "domains": [],
-      "license": null,
+      "license": "Apache-2.0",
       "owner": null,
       "creators": [],
       "maintainers": [],
@@ -109,7 +109,7 @@
       "history": "skills/validate-product-definition/RELEASE-HISTORY.md",
       "source_type": "local",
       "domains": [],
-      "license": null,
+      "license": "Apache-2.0",
       "owner": null,
       "creators": [],
       "maintainers": [],
