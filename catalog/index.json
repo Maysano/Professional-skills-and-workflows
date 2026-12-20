@@ -2,59 +2,6 @@
   "schema_version": "0.2.0",
   "products": [
     {
-      "id": "branch-protection-publication-check",
-      "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
-      "name": "Temporary publication verification",
-      "version": "0.3.1",
-      "status": "experimental",
-      "kind": "skill",
-      "scope": "domain",
-      "history": "skills/branch-protection-publication-check/RELEASE-HISTORY.md",
-      "source_type": "local",
-      "domains": [
-        "education"
-      ],
-      "license": "Apache-2.0",
-      "owner": "Test author",
-      "creators": [
-        "Test author"
-      ],
-      "maintainers": [
-        "Test author"
-      ],
-      "sdk": {
-        "constraint": null,
-        "evidence": null,
-        "package": "open-data-products",
-        "version_scheme": "pep440"
-      },
-      "plugins": [],
-      "dependencies": [],
-      "environments": {
-        "claude-code": {
-          "evidence": null,
-          "status": "untested",
-          "tested_versions": null
-        },
-        "codex": {
-          "evidence": null,
-          "status": "untested",
-          "tested_versions": null
-        }
-      },
-      "effects": [
-        "read",
-        "local-write"
-      ],
-      "execution_paths": [
-        "cli"
-      ],
-      "workflow_paths": [],
-      "resources": [],
-      "source": "skills/branch-protection-publication-check/SKILL.md",
-      "artifact": "skills/branch-protection-publication-check/SKILL.md"
-    },
-    {
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
