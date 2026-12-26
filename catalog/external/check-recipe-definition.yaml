@@ -1,0 +1,42 @@
+id: check-recipe-definition
+purpose: Is this recipe definition well formed? Report validity, identity and validation
+  errors.
+name: Check an ODPR recipe before handoff
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/check-recipe-definition/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: ==0.9.0
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py
+plugins: []
+dependencies: []
+environments:
+  claude-code:
+    status: untested
+    tested_versions: null
+    evidence: null
+  codex:
+    status: untested
+    tested_versions: null
+    evidence: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources:
+- skills/check-recipe-definition/examples/recipe.yaml
+source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/check-recipe-definition/SKILL.md
+listing_revision: '1'
+linking_permission: true

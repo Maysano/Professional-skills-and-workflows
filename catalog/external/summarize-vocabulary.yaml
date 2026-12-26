@@ -1,0 +1,41 @@
+id: summarize-vocabulary
+purpose: Which sections and terms are available for modeling? Report vocabulary identity,
+  sections and term counts.
+name: Inventory a controlled vocabulary
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/summarize-vocabulary/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: ==0.9.0
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py
+plugins: []
+dependencies: []
+environments:
+  claude-code:
+    status: untested
+    tested_versions: null
+    evidence: null
+  codex:
+    status: untested
+    tested_versions: null
+    evidence: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/summarize-vocabulary/SKILL.md
+listing_revision: '1'
+linking_permission: true
