@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "collections": [
+    {
+      "id": "dcat-to-odps",
+      "name": "From a DCAT catalogue to an ODPS product",
+      "purpose": "Inventory an open catalogue, then turn one selected dataset into a private product draft using the same air-quality example.",
+      "plugin_id": null,
+      "members": [
+        {
+          "id": "assess-dcat-catalog",
+          "name": "Assess a DCAT catalogue",
+          "purpose": "Inventory a supplied DCAT catalogue and identify evidence gaps before onboarding its datasets.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "draft-odps-from-dcat",
+          "name": "Draft an ODPS product from one DCAT dataset",
+          "purpose": "Convert an explicitly selected DCAT dataset into a private ODPS 4.2 product draft and identify decisions for its owner.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        }
+      ]
+    }
+  ]
+}
