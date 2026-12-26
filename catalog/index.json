@@ -2,6 +2,173 @@
   "schema_version": "0.2.0",
   "products": [
     {
+      "id": "assemble-odpc-catalog",
+      "purpose": "Assemble local ODPC fragments and product references into validated catalogue YAML and standalone HTML.",
+      "name": "Build a browsable catalogue from team contributions",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/assemble-odpc-catalog/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/assemble-odpc-catalog/examples/fragments/catalog_metadata.yaml",
+        "skills/assemble-odpc-catalog/examples/fragments/customer_product.yaml",
+        "skills/assemble-odpc-catalog/examples/fragments/customer_retention_use_case.yaml"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/assemble-odpc-catalog/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/assemble-odpc-catalog.yaml",
+      "artifact": null
+    },
+    {
+      "id": "assess-dcat-catalog",
+      "purpose": "Inventory a supplied DCAT catalogue and identify evidence gaps before onboarding its datasets.",
+      "name": "Assess a DCAT catalogue",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/assess-dcat-catalog/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/assess-dcat-catalog/examples/air-quality.ttl"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/assess-dcat-catalog/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/assess-dcat-catalog.yaml",
+      "artifact": null,
+      "collections": [
+        "dcat-to-odps"
+      ]
+    },
+    {
+      "id": "draft-odps-from-dcat",
+      "purpose": "Convert an explicitly selected DCAT dataset into a private ODPS 4.2 product draft and identify decisions for its owner.",
+      "name": "Draft an ODPS product from one DCAT dataset",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/draft-odps-from-dcat/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/draft-odps-from-dcat/examples/air-quality.ttl"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/draft-odps-from-dcat/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/draft-odps-from-dcat.yaml",
+      "artifact": null,
+      "collections": [
+        "dcat-to-odps"
+      ]
+    },
+    {
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
@@ -51,6 +218,111 @@
       "artifact": "skills/education-product-definition/SKILL.md"
     },
     {
+      "id": "find-graph-governance-gaps",
+      "purpose": "Inspect an ODPG graph for assets with no recorded governance relationship and prepare questions for the steward.",
+      "name": "Find assets missing governance links",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/find-graph-governance-gaps/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/find-graph-governance-gaps/examples/aviation.yaml"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/find-graph-governance-gaps/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/find-graph-governance-gaps.yaml",
+      "artifact": null
+    },
+    {
+      "id": "inspect-portfolio-intake",
+      "purpose": "Preview portfolio source extraction, omissions and masking before committing evidence to generation.",
+      "name": "Find evidence a portfolio build would miss",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/inspect-portfolio-intake/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/inspect-portfolio-intake/examples/objectives/planning.txt",
+        "skills/inspect-portfolio-intake/examples/generation.yaml"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/inspect-portfolio-intake/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/inspect-portfolio-intake.yaml",
+      "artifact": null
+    },
+    {
       "id": "prepare-product-handover",
       "purpose": "Prepare a draft handover from a business brief and identify decisions needing review.",
       "name": "Prepare a product handover",
@@ -97,6 +369,60 @@
       "resources": [],
       "source": "skills/prepare-product-handover/SKILL.md",
       "artifact": "skills/prepare-product-handover/SKILL.md"
+    },
+    {
+      "id": "preview-odpr-recipe",
+      "purpose": "Inspect an ODPR execution plan, required inputs, planned writes and approvals without executing the recipe.",
+      "name": "Preview a recipe before allowing it to run",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/preview-odpr-recipe/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/preview-odpr-recipe/examples/recipe.yaml",
+        "skills/preview-odpr-recipe/examples/runner.yaml",
+        "skills/preview-odpr-recipe/examples/workspace/odpc/catalog.yaml"
+      ],
+      "source_revision": "d024d5037d2572c1bfa17eed7e0dd4802e72b53e",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/preview-odpr-recipe/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/preview-odpr-recipe.yaml",
+      "artifact": null
     },
     {
       "id": "validate-product-definition",
