@@ -21,7 +21,7 @@ class CatalogBuildTests(unittest.TestCase):
             self.assertEqual(front['description'],item['purpose'])
 
     def test_catalog_is_deterministic(self):
-        paths=[ROOT/'catalog/index.json',ROOT/'catalog/README.md']
+        paths=[ROOT/'catalog/index.json',ROOT/'catalog/README.md',ROOT/'catalog/collections.json']
         subprocess.run([sys.executable,'scripts/build_catalog.py'],cwd=ROOT,check=True)
         before=[p.read_bytes() for p in paths]
         subprocess.run([sys.executable,'scripts/build_catalog.py'],cwd=ROOT,check=True)

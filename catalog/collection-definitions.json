@@ -1,0 +1,9 @@
+[
+  {
+    "id": "dcat-to-odps",
+    "name": "From a DCAT catalogue to an ODPS product",
+    "purpose": "Inventory an open catalogue, then turn one selected dataset into a private product draft using the same air-quality example.",
+    "plugin_id": null,
+    "members": ["assess-dcat-catalog", "draft-odps-from-dcat"]
+  }
+]

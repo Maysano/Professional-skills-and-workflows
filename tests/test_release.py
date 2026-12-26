@@ -10,7 +10,7 @@ from release_check import product_digest,check_baseline,validate_selection
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.products=[p for p,_ in all_products()]; self.prod=self.products[0]
+        self.products=[p for p,_ in all_products()]; self.prod=next(p for p in self.products if p['source_type']=='local')
     def test_semver_order_and_errors(self):
         chain=['1.0.0-alpha','1.0.0-alpha.1','1.0.0-alpha.beta','1.0.0-beta','1.0.0-beta.2','1.0.0-beta.11','1.0.0-rc.1','1.0.0']
         self.assertEqual([Version(x) for x in chain],sorted(Version(x) for x in reversed(chain)))
