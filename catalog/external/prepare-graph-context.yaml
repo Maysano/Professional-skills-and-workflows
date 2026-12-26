@@ -1,0 +1,42 @@
+id: prepare-graph-context
+purpose: Give my agent the context around this aviation use case. Deliver the bounded
+  context packet for the requested node.
+name: Prepare context for one graph node
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/prepare-graph-context/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: ==0.9.0
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py
+plugins: []
+dependencies: []
+environments:
+  claude-code:
+    status: untested
+    tested_versions: null
+    evidence: null
+  codex:
+    status: untested
+    tested_versions: null
+    evidence: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources:
+- skills/prepare-graph-context/examples/graph.yaml
+source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/prepare-graph-context/SKILL.md
+listing_revision: '1'
+linking_permission: true

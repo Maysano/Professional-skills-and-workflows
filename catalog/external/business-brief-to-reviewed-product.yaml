@@ -1,0 +1,46 @@
+id: business-brief-to-reviewed-product
+purpose: Use the partner inventory brief to prepare a product definition for a business
+  owner. Deliver the generated YAML, schema result, source-backed business purpose
+  and a short decision list for the owner.
+name: Turn a business brief into a reviewed ODPS draft
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/business-brief-to-reviewed-product/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: ==0.9.0
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py
+plugins: []
+dependencies: []
+environments:
+  claude-code:
+    status: untested
+    tested_versions: null
+    evidence: null
+  codex:
+    status: untested
+    tested_versions: null
+    evidence: null
+effects:
+- read
+- local-write
+- network
+execution_paths:
+- cli
+workflow_paths: []
+resources:
+- skills/business-brief-to-reviewed-product/examples/brief.md
+- skills/business-brief-to-reviewed-product/examples/inventory.yaml
+source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/business-brief-to-reviewed-product/SKILL.md
+listing_revision: '1'
+linking_permission: true
