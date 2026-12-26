@@ -113,6 +113,482 @@
       ]
     },
     {
+      "id": "audit-product-definition",
+      "purpose": "Which product and contract checks pass before review? Summarize the individual audit checks, failures and skipped checks.",
+      "name": "Run a static product audit",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/audit-product-definition/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/audit-product-definition/examples/orders.yaml",
+        "skills/audit-product-definition/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/audit-product-definition/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/audit-product-definition.yaml",
+      "artifact": null
+    },
+    {
+      "id": "business-brief-to-reviewed-product",
+      "purpose": "Use the partner inventory brief to prepare a product definition for a business owner. Deliver the generated YAML, schema result, source-backed business purpose and a short decision list for the owner.",
+      "name": "Turn a business brief into a reviewed ODPS draft",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/business-brief-to-reviewed-product/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write",
+        "network"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/business-brief-to-reviewed-product/examples/brief.md",
+        "skills/business-brief-to-reviewed-product/examples/inventory.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/business-brief-to-reviewed-product/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/business-brief-to-reviewed-product.yaml",
+      "artifact": null
+    },
+    {
+      "id": "catalog-to-knowledge-handoff",
+      "purpose": "Assemble contributions into a catalogue that humans can browse and agents can read. Deliver the validated catalogue, HTML view, knowledge bundle and any broken-link warnings.",
+      "name": "Build a browsable catalog and a knowledge handoff",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/catalog-to-knowledge-handoff/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/catalog-to-knowledge-handoff/examples/fragments/catalog_metadata.yaml",
+        "skills/catalog-to-knowledge-handoff/examples/fragments/customer_product.yaml",
+        "skills/catalog-to-knowledge-handoff/examples/fragments/customer_retention_use_case.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/catalog-to-knowledge-handoff/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/catalog-to-knowledge-handoff.yaml",
+      "artifact": null
+    },
+    {
+      "id": "check-knowledge-bundle",
+      "purpose": "Can the team share this Open Knowledge Format folder? Return validation findings, including missing link targets reported as warnings.",
+      "name": "Check a knowledge bundle for broken references",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/check-knowledge-bundle/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/check-knowledge-bundle/examples/knowledge/orders.md"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/check-knowledge-bundle/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/check-knowledge-bundle.yaml",
+      "artifact": null
+    },
+    {
+      "id": "check-product-contract-alignment",
+      "purpose": "Do these two documents describe a compatible product contract? Identify the alignment checks and discrepancies from the report.",
+      "name": "Check product and contract alignment",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/check-product-contract-alignment/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/check-product-contract-alignment/examples/orders.yaml",
+        "skills/check-product-contract-alignment/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/check-product-contract-alignment/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/check-product-contract-alignment.yaml",
+      "artifact": null
+    },
+    {
+      "id": "check-recipe-definition",
+      "purpose": "Is this recipe definition well formed? Report validity, identity and validation errors.",
+      "name": "Check an ODPR recipe before handoff",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/check-recipe-definition/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/check-recipe-definition/examples/recipe.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/check-recipe-definition/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/check-recipe-definition.yaml",
+      "artifact": null
+    },
+    {
+      "id": "check-vocabulary-relationship",
+      "purpose": "Can a DataProduct support a UseCase in the controlled vocabulary? Return the source, verb, target and relationship check result.",
+      "name": "Check a proposed graph relationship",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/check-vocabulary-relationship/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/check-vocabulary-relationship/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/check-vocabulary-relationship.yaml",
+      "artifact": null
+    },
+    {
+      "id": "contract-to-product-review-pack",
+      "purpose": "Turn the orders contract into a private draft and show a reviewer what was carried across. Deliver the product YAML, source contract identifier, extracted field inventory, reference-resolution result and validation outcome.",
+      "name": "Prepare an ODCS-to-ODPS review pack",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/contract-to-product-review-pack/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/contract-to-product-review-pack/examples/orders.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/contract-to-product-review-pack/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/contract-to-product-review-pack.yaml",
+      "artifact": null
+    },
+    {
+      "id": "convert-graphml-to-odpg",
+      "purpose": "Make this existing directed graph usable by the SDK. Deliver the generated graph and the conversion report.",
+      "name": "Convert GraphML into ODPG YAML",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/convert-graphml-to-odpg/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/convert-graphml-to-odpg/examples/graph.graphml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/convert-graphml-to-odpg/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/convert-graphml-to-odpg.yaml",
+      "artifact": null
+    },
+    {
       "id": "draft-odps-from-dcat",
       "purpose": "Convert an explicitly selected DCAT dataset into a private ODPS 4.2 product draft and identify decisions for its owner.",
       "name": "Draft an ODPS product from one DCAT dataset",
@@ -169,6 +645,112 @@
       ]
     },
     {
+      "id": "draft-product-from-contract",
+      "purpose": "Give this contract a private product definition for review. Deliver the ODPS draft and identify its reference to the input contract.",
+      "name": "Draft an ODPS product from an ODCS contract",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/draft-product-from-contract/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/draft-product-from-contract/examples/orders.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/draft-product-from-contract/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/draft-product-from-contract.yaml",
+      "artifact": null
+    },
+    {
+      "id": "draft-product-from-dprod",
+      "purpose": "Draft an ODPS definition for this air-quality product IRI. Return the selected IRI, generated ODPS draft and mapping evidence.",
+      "name": "Turn a DPROD record into an ODPS draft",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/draft-product-from-dprod/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/draft-product-from-dprod/examples/air.ttl"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/draft-product-from-dprod/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/draft-product-from-dprod.yaml",
+      "artifact": null
+    },
+    {
       "id": "education-product-definition",
       "purpose": "Draft an education enrollment data product and identify decisions needed before validation.",
       "name": "Draft an education product definition",
@@ -216,6 +798,263 @@
       "resources": [],
       "source": "skills/education-product-definition/SKILL.md",
       "artifact": "skills/education-product-definition/SKILL.md"
+    },
+    {
+      "id": "explain-product-definition",
+      "purpose": "Tell me what this YAML describes before I edit it. Report the detected specification and describe the product using its declared fields.",
+      "name": "Explain an unfamiliar product definition",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/explain-product-definition/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/explain-product-definition/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/explain-product-definition/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/explain-product-definition.yaml",
+      "artifact": null
+    },
+    {
+      "id": "explain-vocabulary-term",
+      "purpose": "What does DataProduct mean in this vocabulary? Return the official term packet and a plain-language explanation.",
+      "name": "Explain a canonical modeling term",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/explain-vocabulary-term/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/explain-vocabulary-term/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/explain-vocabulary-term.yaml",
+      "artifact": null
+    },
+    {
+      "id": "export-catalog-knowledge",
+      "purpose": "Give analysts a navigable Markdown version of this catalog. Deliver the bundle directory and its concept index.",
+      "name": "Export an ODPC catalog as a knowledge bundle",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/export-catalog-knowledge/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/export-catalog-knowledge/examples/catalog.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/export-catalog-knowledge/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/export-catalog-knowledge.yaml",
+      "artifact": null
+    },
+    {
+      "id": "extract-contract-schema",
+      "purpose": "Which fields does the orders contract declare? Return the model names, field names and types the contract parser extracted.",
+      "name": "Extract the field list from a contract",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/extract-contract-schema/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/extract-contract-schema/examples/orders.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/extract-contract-schema/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/extract-contract-schema.yaml",
+      "artifact": null
+    },
+    {
+      "id": "find-catalog-modeling-guidance",
+      "purpose": "What catalog object should represent a business objective? Return the most relevant bundled ODPC guidance entries and their IDs.",
+      "name": "Look up catalog modeling guidance",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/find-catalog-modeling-guidance/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/find-catalog-modeling-guidance/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/find-catalog-modeling-guidance.yaml",
+      "artifact": null
     },
     {
       "id": "find-graph-governance-gaps",
@@ -270,6 +1109,211 @@
       "artifact": null
     },
     {
+      "id": "find-recipe-starter",
+      "purpose": "Which reusable starter can assemble catalog fragments? Return starter IDs and identify the one matching the requested outcome.",
+      "name": "Find a packaged recipe starter",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/find-recipe-starter/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/find-recipe-starter/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/find-recipe-starter.yaml",
+      "artifact": null
+    },
+    {
+      "id": "fingerprint-product-definition",
+      "purpose": "Give me a compact reference to this exact product file. Return the file identity, byte count and digest from the summary.",
+      "name": "Fingerprint a product definition",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/fingerprint-product-definition/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/fingerprint-product-definition/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/fingerprint-product-definition/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/fingerprint-product-definition.yaml",
+      "artifact": null
+    },
+    {
+      "id": "graph-impact-review",
+      "purpose": "Which aviation use cases might be affected if this product changes? Deliver affected incoming relationships, relevant governance findings and a compact context packet for the reviewer.",
+      "name": "Review the impact of a product change",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/graph-impact-review/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/graph-impact-review/examples/graph.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/graph-impact-review/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/graph-impact-review.yaml",
+      "artifact": null
+    },
+    {
+      "id": "initialize-catalog-workspace",
+      "purpose": "Set up a local workspace for assembling ODPC fragments. Deliver the initialized workspace path and identify the recipe and input directory.",
+      "name": "Initialize a catalog recipe workspace",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/initialize-catalog-workspace/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/initialize-catalog-workspace/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/initialize-catalog-workspace.yaml",
+      "artifact": null
+    },
+    {
       "id": "inspect-portfolio-intake",
       "purpose": "Preview portfolio source extraction, omissions and masking before committing evidence to generation.",
       "name": "Find evidence a portfolio build would miss",
@@ -320,6 +1364,316 @@
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/inspect-portfolio-intake.yaml",
+      "artifact": null
+    },
+    {
+      "id": "inspect-vocabulary-profile",
+      "purpose": "Is the bundled DCAT mapping profile structurally usable? Report profile identity, validation result and warnings.",
+      "name": "Check a vocabulary mapping profile",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/inspect-vocabulary-profile/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/inspect-vocabulary-profile/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/inspect-vocabulary-profile.yaml",
+      "artifact": null
+    },
+    {
+      "id": "list-catalog-references",
+      "purpose": "Which product documents would I need to move with this catalogue? Return the reference paths found in the catalog.",
+      "name": "List the files referenced by a catalog",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/list-catalog-references/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/list-catalog-references/examples/catalog.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/list-catalog-references/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/list-catalog-references.yaml",
+      "artifact": null
+    },
+    {
+      "id": "locate-product-contracts",
+      "purpose": "Where is the contract for this product? Return each contract profile, its reference and the resolution result.",
+      "name": "Locate contracts referenced by a product",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/locate-product-contracts/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/locate-product-contracts/examples/orders.yaml",
+        "skills/locate-product-contracts/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/locate-product-contracts/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/locate-product-contracts.yaml",
+      "artifact": null
+    },
+    {
+      "id": "map-term-to-dcat",
+      "purpose": "How does this mapping profile represent Dataset in DCAT? Return the target identifier and the mapping relation from the selected profile.",
+      "name": "Map an ODPV term to DCAT",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/map-term-to-dcat/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/map-term-to-dcat/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/map-term-to-dcat.yaml",
+      "artifact": null
+    },
+    {
+      "id": "prepare-graph-context",
+      "purpose": "Give my agent the context around this aviation use case. Deliver the bounded context packet for the requested node.",
+      "name": "Prepare context for one graph node",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/prepare-graph-context/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/prepare-graph-context/examples/graph.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/prepare-graph-context/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/prepare-graph-context.yaml",
+      "artifact": null
+    },
+    {
+      "id": "prepare-knowledge-sources",
+      "purpose": "Turn the catalog knowledge notes into traceable source documents. Deliver the generated source documents and preserve their concept references.",
+      "name": "Prepare knowledge concepts as generation inputs",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/prepare-knowledge-sources/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/prepare-knowledge-sources/examples/knowledge/orders.md"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/prepare-knowledge-sources/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/prepare-knowledge-sources.yaml",
       "artifact": null
     },
     {
@@ -422,6 +1776,470 @@
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/preview-odpr-recipe.yaml",
+      "artifact": null
+    },
+    {
+      "id": "report-product-contract",
+      "purpose": "Give a reviewer one report for a product and its contract. Return the static report, the two input identities and any unresolved contract findings.",
+      "name": "Summarize product and contract evidence",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/report-product-contract/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/report-product-contract/examples/orders.yaml",
+        "skills/report-product-contract/examples/product.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/report-product-contract/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/report-product-contract.yaml",
+      "artifact": null
+    },
+    {
+      "id": "resolve-vocabulary-alias",
+      "purpose": "What is the canonical ID for “reusable data asset”? Report the canonical ID and the resolution evidence returned for the phrase.",
+      "name": "Resolve a phrase to a vocabulary term",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/resolve-vocabulary-alias/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/resolve-vocabulary-alias/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/resolve-vocabulary-alias.yaml",
+      "artifact": null
+    },
+    {
+      "id": "review-dprod-to-odps-exchange",
+      "purpose": "Can an external air-quality RDF product become a reviewable ODPS definition? Deliver DPROD conformance findings, the selected IRI, generated YAML and ODPS validation outcome.",
+      "name": "Review a DPROD-to-ODPS exchange end to end",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/review-dprod-to-odps-exchange/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read",
+        "local-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/review-dprod-to-odps-exchange/examples/air.ttl"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/review-dprod-to-odps-exchange/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/review-dprod-to-odps-exchange.yaml",
+      "artifact": null
+    },
+    {
+      "id": "search-vocabulary-terms",
+      "purpose": "Which controlled terms relate to governance policy? Return up to three candidate term IDs and their descriptions.",
+      "name": "Find candidate vocabulary terms",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/search-vocabulary-terms/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/search-vocabulary-terms/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/search-vocabulary-terms.yaml",
+      "artifact": null
+    },
+    {
+      "id": "summarize-catalog-inventory",
+      "purpose": "How many products and use cases are in this catalog? Report the catalog identifier and the counts by object type.",
+      "name": "Count the contents of an ODPC catalog",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/summarize-catalog-inventory/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/summarize-catalog-inventory/examples/catalog.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/summarize-catalog-inventory/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/summarize-catalog-inventory.yaml",
+      "artifact": null
+    },
+    {
+      "id": "summarize-knowledge-bundle",
+      "purpose": "What concepts are included without opening every file? List concept identities and types without returning the full concept bodies.",
+      "name": "Inventory a knowledge bundle",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/summarize-knowledge-bundle/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/summarize-knowledge-bundle/examples/knowledge/orders.md"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/summarize-knowledge-bundle/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/summarize-knowledge-bundle.yaml",
+      "artifact": null
+    },
+    {
+      "id": "summarize-vocabulary",
+      "purpose": "Which sections and terms are available for modeling? Report vocabulary identity, sections and term counts.",
+      "name": "Inventory a controlled vocabulary",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/summarize-vocabulary/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/summarize-vocabulary/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/summarize-vocabulary.yaml",
+      "artifact": null
+    },
+    {
+      "id": "trace-graph-neighborhood",
+      "purpose": "What connects to the aviation use case within two steps? Report the visited node IDs and edges within the requested depth.",
+      "name": "Trace one product’s graph connections",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/trace-graph-neighborhood/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/trace-graph-neighborhood/examples/graph.yaml"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/trace-graph-neighborhood/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/trace-graph-neighborhood.yaml",
+      "artifact": null
+    },
+    {
+      "id": "validate-dprod-exchange",
+      "purpose": "Does the supplied RDF describe a conforming DPROD product? Report conformance and findings against the SDK’s pinned DPROD shapes.",
+      "name": "Check a DPROD exchange file",
+      "version": "0.1.0",
+      "status": "experimental",
+      "kind": "skill",
+      "scope": "sdk",
+      "history": "skills/validate-dprod-exchange/RELEASE-HISTORY.md",
+      "source_type": "external",
+      "domains": [],
+      "license": "Apache-2.0",
+      "owner": "Open Data Product Initiative",
+      "creators": [],
+      "maintainers": [],
+      "sdk": {
+        "package": "open-data-products",
+        "version_scheme": "pep440",
+        "constraint": "==0.9.0",
+        "evidence": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py"
+      },
+      "plugins": [],
+      "dependencies": [],
+      "environments": {
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "workflow_paths": [],
+      "resources": [
+        "skills/validate-dprod-exchange/examples/air.ttl"
+      ],
+      "source_revision": "c1a47c10a2fb03f3e4700d9b5ea504c0557fe768",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/validate-dprod-exchange/SKILL.md",
+      "listing_revision": "1",
+      "linking_permission": true,
+      "source": "catalog/external/validate-dprod-exchange.yaml",
       "artifact": null
     },
     {
