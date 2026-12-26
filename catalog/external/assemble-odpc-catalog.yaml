@@ -1,0 +1,45 @@
+id: assemble-odpc-catalog
+purpose: Assemble local ODPC fragments and product references into validated catalogue
+  YAML and standalone HTML.
+name: Build a browsable catalogue from team contributions
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/assemble-odpc-catalog/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: ==0.9.0
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/tests/test_sdk_skill_examples.py
+plugins: []
+dependencies: []
+environments:
+  claude-code:
+    status: untested
+    tested_versions: null
+    evidence: null
+  codex:
+    status: untested
+    tested_versions: null
+    evidence: null
+effects:
+- read
+- local-write
+execution_paths:
+- cli
+workflow_paths: []
+resources:
+- skills/assemble-odpc-catalog/examples/fragments/catalog_metadata.yaml
+- skills/assemble-odpc-catalog/examples/fragments/customer_product.yaml
+- skills/assemble-odpc-catalog/examples/fragments/customer_retention_use_case.yaml
+source_revision: d024d5037d2572c1bfa17eed7e0dd4802e72b53e
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/assemble-odpc-catalog/SKILL.md
+listing_revision: '1'
+linking_permission: true
