@@ -12,13 +12,229 @@
           "name": "Assess a DCAT catalogue",
           "purpose": "Inventory a supplied DCAT catalogue and identify evidence gaps before onboarding its datasets.",
           "kind": "skill",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "status": "experimental"
         },
         {
           "id": "draft-odps-from-dcat",
           "name": "Draft an ODPS product from one DCAT dataset",
           "purpose": "Convert an explicitly selected DCAT dataset into a private ODPS 4.2 product draft and identify decisions for its owner.",
+          "kind": "skill",
+          "version": "0.1.1",
+          "status": "experimental"
+        }
+      ]
+    },
+    {
+      "id": "open-semantics-skills",
+      "name": "Open Semantics skills",
+      "purpose": "Connect a vocabulary, annotate a product, assess coverage and export reviewed field mappings.",
+      "plugin_id": "open-data-products-semantics",
+      "members": [
+        {
+          "id": "open-semantics-setup",
+          "name": "Set up Open Semantics",
+          "purpose": "Verify the local analyzer, then configure and test the vocabulary connection needed for a real payload.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-annotate-product",
+          "name": "Annotate a product from a sample",
+          "purpose": "Generate an annotated ODPS product and field assessment in one unattended two-file run.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-audit-coverage",
+          "name": "Explain semantic assessment coverage",
+          "purpose": "Explain which fields were mapped, left unresolved or never searched in an existing Open Semantics assessment.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-export-dictionary",
+          "name": "Export a field dictionary",
+          "purpose": "Turn an assessment into a reader-facing JSON dictionary of field meanings and vocabulary links.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-export-rdf",
+          "name": "Export semantic mappings as RDF",
+          "purpose": "Serialize a payload mapping as Turtle and deliver an ODPS snippet with a relative reference.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-find-concepts",
+          "name": "Find vocabulary concepts for a term",
+          "purpose": "Look up a field name and inspect the vocabulary labels, URIs and lexical evidence returned for it.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-map-payload",
+          "name": "Map fields in a JSON sample",
+          "purpose": "Assess observed payload fields against a vocabulary without requiring an ODPS product.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-review-mappings",
+          "name": "Apply explicit mapping decisions",
+          "purpose": "Produce a reviewed mapping artifact from a saved assessment and the reviewer’s field-by-field decisions.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        }
+      ]
+    },
+    {
+      "id": "data-contract-skills",
+      "name": "Data Contract skills",
+      "purpose": "Lint ODCS contracts, export consumer schemas, review schema changes and draft an ODPS product.",
+      "plugin_id": "data-contract",
+      "members": [
+        {
+          "id": "odp-data-contract-setup",
+          "name": "Set up Data Contract",
+          "purpose": "Verify that the selected SDK environment discovers the Data Contract integration before running its workflows.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "draft-product-from-contract",
+          "name": "Draft an ODPS product from an ODCS contract",
+          "purpose": "Give this contract a private product definition for review. Deliver the ODPS draft and identify its reference to the input contract.",
+          "kind": "skill",
+          "version": "0.2.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-data-contract-export-schema",
+          "name": "Export JSON Schema from ODCS",
+          "purpose": "Give a consumer the JSON Schema generated from a particular ODCS contract.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-data-contract-lint",
+          "name": "Lint an ODCS contract",
+          "purpose": "Check an ODCS contract with Data Contract CLI and identify the findings that block handoff.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-data-contract-review-schema-change",
+          "name": "Review a contract schema change",
+          "purpose": "Identify consumer-visible changes between the JSON Schemas exported from two ODCS revisions.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        }
+      ]
+    },
+    {
+      "id": "datacompy-skills",
+      "name": "DataComPy skills",
+      "purpose": "Reconcile dispatch and delivery CSVs, trace missing records, check tolerances and verify a replay.",
+      "plugin_id": "datacompy",
+      "members": [
+        {
+          "id": "odp-datacompy-setup",
+          "name": "Set up DataComPy",
+          "purpose": "Verify that the selected SDK environment discovers the DataComPy integration before running its workflows.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-datacompy-check-tolerance",
+          "name": "Check the effect of numeric tolerance",
+          "purpose": "Measure which CSV column differences remain when the agreed absolute numeric tolerance is applied.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-datacompy-reconcile",
+          "name": "Reconcile a delivered CSV",
+          "purpose": "Compare a dispatched CSV and a delivered CSV by unique record key to find missing rows, extra rows and changed values.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-datacompy-trace-missing-keys",
+          "name": "Trace missing delivery records",
+          "purpose": "Identify records present on only one side of a CSV delivery and provide bounded examples for investigation.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-datacompy-verify-replay",
+          "name": "Verify a replayed CSV delivery",
+          "purpose": "Determine whether a corrected customer load resolves discrepancies against the same frozen dispatch.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        }
+      ]
+    },
+    {
+      "id": "duckdb-skills",
+      "name": "DuckDB skills",
+      "purpose": "Inspect Parquet deliveries and check schema, volume and date coverage across revisions.",
+      "plugin_id": "duckdb",
+      "members": [
+        {
+          "id": "odp-duckdb-setup",
+          "name": "Set up DuckDB",
+          "purpose": "Verify that the selected SDK environment discovers the DuckDB integration before running its workflows.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-duckdb-check-delivery-day",
+          "name": "Check a daily Parquet batch",
+          "purpose": "Check whether every delivered row can be assigned to the day and volume declared in a dispatch notice.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-duckdb-check-schema",
+          "name": "Check a Parquet delivery schema",
+          "purpose": "Compare a Parquet delivery’s ordered names and DuckDB logical types with the recipient’s expected schema.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-duckdb-compare-revisions",
+          "name": "Compare revised Parquet deliveries",
+          "purpose": "Verify which schema, volume and date coverage checks a replacement Parquet file fixes.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-duckdb-inspect",
+          "name": "Inspect a Parquet delivery",
+          "purpose": "Describe the ordered schema, row count and observed date range of one local Parquet file.",
           "kind": "skill",
           "version": "0.1.0",
           "status": "experimental"

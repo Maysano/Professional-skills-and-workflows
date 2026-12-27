@@ -1,0 +1,47 @@
+id: odp-data-contract-setup
+purpose: Verify that the selected SDK environment discovers the Data Contract integration
+  before running its workflows.
+name: Set up Data Contract
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/odp-data-contract-setup/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: '>=1.0.0.dev1'
+  evidence: null
+plugins:
+- id: odp-data-contract
+  store_plugin_id: data-contract
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration
+  details_url: https://plugins.maysano.com/plugins/data-contract/
+dependencies: []
+environments:
+  claude-code:
+    evidence: null
+    status: untested
+    tested_versions: null
+  codex:
+    evidence: null
+    status: untested
+    tested_versions: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: cfaab2d7b8f31ecd4202f902390c2aa1bf4ff4e1
+canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/cfaab2d7b8f31ecd4202f902390c2aa1bf4ff4e1/skills/odp-data-contract-setup/SKILL.md
+listing_revision: '1'
+linking_permission: true

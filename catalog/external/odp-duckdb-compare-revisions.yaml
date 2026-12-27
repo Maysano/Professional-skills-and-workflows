@@ -1,0 +1,47 @@
+id: odp-duckdb-compare-revisions
+purpose: Verify which schema, volume and date coverage checks a replacement Parquet
+  file fixes.
+name: Compare revised Parquet deliveries
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/odp-duckdb-compare-revisions/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: '>=1.0.0.dev1'
+  evidence: null
+plugins:
+- id: odp-duckdb
+  store_plugin_id: duckdb
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration
+  details_url: https://plugins.maysano.com/plugins/duckdb/
+dependencies: []
+environments:
+  claude-code:
+    evidence: null
+    status: untested
+    tested_versions: null
+  codex:
+    evidence: null
+    status: untested
+    tested_versions: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: 506ef53623f1bd1895351ab14d3646e43c0ce704
+canonical_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration/blob/506ef53623f1bd1895351ab14d3646e43c0ce704/skills/odp-duckdb-compare-revisions/SKILL.md
+listing_revision: '1'
+linking_permission: true
