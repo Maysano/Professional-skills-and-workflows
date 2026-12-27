@@ -2,7 +2,7 @@ id: draft-product-from-contract
 purpose: Give this contract a private product definition for review. Deliver the ODPS
   draft and identify its reference to the input contract.
 name: Draft an ODPS product from an ODCS contract
-version: 0.1.0
+version: 0.2.0
 status: experimental
 kind: skill
 scope: sdk
@@ -16,9 +16,15 @@ maintainers: []
 sdk:
   package: open-data-products
   version_scheme: pep440
-  constraint: ==0.9.0
-  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/tests/test_sdk_operation_skills.py
-plugins: []
+  constraint: '>=1.0.0.dev1'
+  evidence: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/369fd60c6f079a45783cc65efc1b7406ea34b941/tests/test_sdk_operation_skills.py
+plugins:
+- id: odp-data-contract
+  store_plugin_id: data-contract
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration
+  details_url: https://plugins.maysano.com/plugins/data-contract/
 dependencies: []
 environments:
   claude-code:
@@ -37,7 +43,7 @@ execution_paths:
 workflow_paths: []
 resources:
 - skills/draft-product-from-contract/examples/orders.yaml
-source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/draft-product-from-contract/SKILL.md
-listing_revision: '1'
+source_revision: 369fd60c6f079a45783cc65efc1b7406ea34b941
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/369fd60c6f079a45783cc65efc1b7406ea34b941/skills/draft-product-from-contract/SKILL.md
+listing_revision: '2'
 linking_permission: true
