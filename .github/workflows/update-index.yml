@@ -7,6 +7,7 @@ on:
       - 'skills/**'
       - 'resources/**'
       - 'catalog/external/**'
+      - 'catalog/releases/**'
       - 'catalog/schema.json'
       - 'catalog/collection-definitions.json'
       - 'scripts/**'
@@ -41,7 +42,7 @@ jobs:
       - run: python scripts/validate_catalog.py && python -m unittest discover -s tests && python scripts/build_catalog.py
       - name: Publish index or fail if the branch advanced
         run: |
-          git add catalog/index.json catalog/README.md catalog/collections.json
+          git add catalog/plugin-releases.json catalog/index.json catalog/README.md catalog/collections.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

@@ -1581,6 +1581,376 @@
       "artifact": null
     },
     {
+      "id": "odp-om-dq-dataframe",
+      "name": "Validate a DataFrame batch",
+      "purpose": "Evaluate an in-memory pandas DataFrame or CSV batch using OpenMetadata validators and ODPS dimension reporting.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-inventory",
+      "name": "Inspect executable quality rules",
+      "purpose": "Identify supported executable rules, their ODPS dimensions and their mapping to OpenMetadata test definitions.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-publish",
+      "name": "Publish a measured DQ result",
+      "purpose": "Publish one measured rule to its corresponding existing OpenMetadata test case and verify the stored timestamp and metrics.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network",
+        "external-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-read-result",
+      "name": "Read back a quality result",
+      "purpose": "Retrieve a stored OpenMetadata quality result by case and exact execution timestamp for audit or ETL reconciliation.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-setup",
+      "name": "Check OpenMetadata DQ readiness",
+      "purpose": "Check the installed SDK, plugin configuration and local activation before a DQ run.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-table",
+      "name": "Validate a SQL table",
+      "purpose": "Run ODPS quality controls on a named SQL table and examine dimension-level results without copying the table into a DataFrame.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
       "id": "prepare-graph-context",
       "purpose": "Give my agent the context around this aviation use case. Deliver the bounded context packet for the requested node.",
       "name": "Prepare context for one graph node",
