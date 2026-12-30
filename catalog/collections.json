@@ -80,6 +80,62 @@
           "status": "experimental"
         }
       ]
+    },
+    {
+      "id": "soda-skills",
+      "name": "Professional Soda skills",
+      "purpose": "Run existing ODPS SodaCL checks on DuckDB tables or CSV batches, explain failures by dimension, compare results and gate CI.",
+      "plugin_id": "soda",
+      "members": [
+        {
+          "id": "odp-soda-compare",
+          "name": "Compare two Soda batch reports",
+          "purpose": "Compare measured metrics and status changes across two Soda reports and identify added or removed rules.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-soda-explain",
+          "name": "Explain a Soda failure by dimension",
+          "purpose": "Trace a failed or unevaluable dimension to its source rule, threshold and measured Soda metrics.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-soda-gate",
+          "name": "Gate CI using a Soda report",
+          "purpose": "Set the CI job exit status from a saved Soda report, with separate warning, data failure and execution-error outcomes.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-soda-inventory",
+          "name": "Inventory ODPS SodaCL checks",
+          "purpose": "Locate SodaCL rules in an ODPS product or quality profile and identify their declared dimensions.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-soda-lint",
+          "name": "Lint an ODPS SodaCL profile",
+          "purpose": "Find unsupported check syntax, missing thresholds or ambiguous ODPS dimension bindings before running a batch.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-soda-scan",
+          "name": "Scan a batch with SodaCL",
+          "purpose": "Run selected SodaCL rules on a DuckDB table or CSV and collect measured checks grouped by ODPS dimension.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        }
+      ]
     }
   ]
 }

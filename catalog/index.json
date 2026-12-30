@@ -1951,6 +1951,372 @@
       ]
     },
     {
+      "id": "odp-soda-compare",
+      "name": "Compare two Soda batch reports",
+      "purpose": "Compare measured metrics and status changes across two Soda reports and identify added or removed rules.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-explain",
+      "name": "Explain a Soda failure by dimension",
+      "purpose": "Trace a failed or unevaluable dimension to its source rule, threshold and measured Soda metrics.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-gate",
+      "name": "Gate CI using a Soda report",
+      "purpose": "Set the CI job exit status from a saved Soda report, with separate warning, data failure and execution-error outcomes.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-inventory",
+      "name": "Inventory ODPS SodaCL checks",
+      "purpose": "Locate SodaCL rules in an ODPS product or quality profile and identify their declared dimensions.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-lint",
+      "name": "Lint an ODPS SodaCL profile",
+      "purpose": "Find unsupported check syntax, missing thresholds or ambiguous ODPS dimension bindings before running a batch.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-scan",
+      "name": "Scan a batch with SodaCL",
+      "purpose": "Run selected SodaCL rules on a DuckDB table or CSV and collect measured checks grouped by ODPS dimension.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
       "id": "prepare-graph-context",
       "purpose": "Give my agent the context around this aviation use case. Deliver the bounded context packet for the requested node.",
       "name": "Prepare context for one graph node",
