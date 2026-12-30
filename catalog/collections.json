@@ -28,7 +28,7 @@
     {
       "id": "openmetadata-dq-skills",
       "name": "Professional OpenMetadata skills",
-      "purpose": "Run existing ODPS data quality rules on SQL tables and pandas DataFrames, report results by dimension, and publish and verify failed results in OpenMetadata.",
+      "purpose": "Run existing ODPS rules on SQL tables and pandas DataFrames. Report every result by dimension or stop at the first failure, then publish a failed result to OpenMetadata and read it back.",
       "plugin_id": "openmetadata-dq",
       "members": [
         {
