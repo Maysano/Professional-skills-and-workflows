@@ -1,10 +1,10 @@
 {
   "slug": "openmetadata-dq",
   "name": "Professional OpenMetadata",
-  "summary": "Run existing ODPS data quality rules on SQL tables and pandas DataFrames, report results by dimension, and publish and verify failed results in OpenMetadata.",
+  "summary": "Run existing ODPS rules on SQL tables and pandas DataFrames. Report every result by dimension or stop at the first failure, then publish a failed result to OpenMetadata and read it back.",
   "platform": "OpenMetadata",
   "repository": "Maysano/professional-openmetadata",
-  "revision": "6aba350111456183d2382d8f0c2d0d7b936f5895",
+  "revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
   "distribution": "professional-openmetadata",
   "version": "0.1.0.dev1",
   "artifact_sha256": "13a36c93fcde7c04c80055be0d9b4ff7f0e032eb6a50fe7aa8532279519c4e8c",
