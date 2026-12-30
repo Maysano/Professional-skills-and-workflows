@@ -1,0 +1,218 @@
+{
+  "slug": "soda",
+  "name": "Professional Soda",
+  "summary": "Run existing ODPS SodaCL checks on DuckDB tables or CSV batches, explain failures by dimension, compare results and gate CI.",
+  "platform": "Soda",
+  "repository": "Maysano/professional-soda",
+  "revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+  "distribution": "professional-soda",
+  "version": "0.1.0.dev1",
+  "artifact_sha256": "8317fa74cc3e4832fc034e9fb9b0f7eaaa8a20bbb3a9c20c6cdb229f5f49814a",
+  "command": "professional-soda setup",
+  "sdk_requirement": ">=1.0.0.dev1,<2",
+  "skills": [
+    {
+      "id": "odp-soda-compare",
+      "name": "Compare two Soda batch reports",
+      "purpose": "Compare measured metrics and status changes across two Soda reports and identify added or removed rules.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "odp-soda-explain",
+      "name": "Explain a Soda failure by dimension",
+      "purpose": "Trace a failed or unevaluable dimension to its source rule, threshold and measured Soda metrics.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "odp-soda-gate",
+      "name": "Gate CI using a Soda report",
+      "purpose": "Set the CI job exit status from a saved Soda report, with separate warning, data failure and execution-error outcomes.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "odp-soda-inventory",
+      "name": "Inventory ODPS SodaCL checks",
+      "purpose": "Locate SodaCL rules in an ODPS product or quality profile and identify their declared dimensions.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "odp-soda-lint",
+      "name": "Lint an ODPS SodaCL profile",
+      "purpose": "Find unsupported check syntax, missing thresholds or ambiguous ODPS dimension bindings before running a batch.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    },
+    {
+      "id": "odp-soda-scan",
+      "name": "Scan a batch with SodaCL",
+      "purpose": "Run selected SodaCL rules on a DuckDB table or CSV and collect measured checks grouped by ODPS dimension.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      }
+    }
+  ],
+  "inventory": {
+    "commands": [
+      "open-data-products soda compare",
+      "open-data-products soda config init",
+      "open-data-products soda config show",
+      "open-data-products soda explain",
+      "open-data-products soda gate",
+      "open-data-products soda inventory",
+      "open-data-products soda license activate",
+      "open-data-products soda license offline-import",
+      "open-data-products soda license offline-request",
+      "open-data-products soda license status",
+      "open-data-products soda lint",
+      "open-data-products soda scan",
+      "open-data-products soda setup",
+      "open-data-products soda status",
+      "professional-soda compare",
+      "professional-soda config init",
+      "professional-soda config show",
+      "professional-soda explain",
+      "professional-soda gate",
+      "professional-soda inventory",
+      "professional-soda license activate",
+      "professional-soda license offline-import",
+      "professional-soda license offline-request",
+      "professional-soda license status",
+      "professional-soda lint",
+      "professional-soda scan",
+      "professional-soda setup",
+      "professional-soda status"
+    ],
+    "skills": [
+      "odp-soda-compare",
+      "odp-soda-explain",
+      "odp-soda-gate",
+      "odp-soda-inventory",
+      "odp-soda-lint",
+      "odp-soda-scan"
+    ],
+    "tools": []
+  }
+}
