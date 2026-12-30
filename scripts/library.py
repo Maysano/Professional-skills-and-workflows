@@ -208,6 +208,8 @@ def external(path, root=ROOT):
 
 def all_products(root=ROOT):
     products = [load(p,root) for p in sources(root)] + [external(p,root) for p in external_sources(root)]
+    from plugin_releases import release_products
+    products.extend(release_products(root))
     products.sort(key=lambda item: item[0]['id'])
     ids = [p[0]['id'] for p in products]
     if len(ids) != len(set(ids)):

@@ -24,6 +24,62 @@
           "status": "experimental"
         }
       ]
+    },
+    {
+      "id": "openmetadata-dq-skills",
+      "name": "Professional OpenMetadata skills",
+      "purpose": "Run existing ODPS data quality rules on SQL tables and pandas DataFrames, report results by dimension, and publish and verify failed results in OpenMetadata.",
+      "plugin_id": "openmetadata-dq",
+      "members": [
+        {
+          "id": "odp-om-dq-dataframe",
+          "name": "Validate a DataFrame batch",
+          "purpose": "Evaluate an in-memory pandas DataFrame or CSV batch using OpenMetadata validators and ODPS dimension reporting.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-om-dq-inventory",
+          "name": "Inspect executable quality rules",
+          "purpose": "Identify supported executable rules, their ODPS dimensions and their mapping to OpenMetadata test definitions.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-om-dq-publish",
+          "name": "Publish a measured DQ result",
+          "purpose": "Publish one measured rule to its corresponding existing OpenMetadata test case and verify the stored timestamp and metrics.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-om-dq-read-result",
+          "name": "Read back a quality result",
+          "purpose": "Retrieve a stored OpenMetadata quality result by case and exact execution timestamp for audit or ETL reconciliation.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-om-dq-setup",
+          "name": "Check OpenMetadata DQ readiness",
+          "purpose": "Check the installed SDK, plugin configuration and local activation before a DQ run.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        },
+        {
+          "id": "odp-om-dq-table",
+          "name": "Validate a SQL table",
+          "purpose": "Run ODPS quality controls on a named SQL table and examine dimension-level results without copying the table into a DataFrame.",
+          "kind": "skill",
+          "version": "0.1.0-dev.1",
+          "status": "experimental"
+        }
+      ]
     }
   ]
 }
