@@ -6,7 +6,9 @@ from pathlib import PurePosixPath
 from packaging.requirements import InvalidRequirement, Requirement
 from packaging.utils import InvalidWheelFilename, canonicalize_name, parse_wheel_filename
 
-SHARED_GUIDANCE = "**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.\n\nBefore starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.\n\nFor each required commercial plugin, check whether the user already has a valid license. If not, guide them to purchase or obtain access through the verified product page. Do not purchase automatically or ask for license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano store plugin, read https://plugins.maysano.com/api/plugin-index, match its `store_plugin_id` exactly, and show its `details_url`. If the index, ID or URL is unavailable, report the blocker; do not guess a link. A store listing does not establish installation compatibility or entitlement."
+STORE_PURCHASE_GUIDANCE = 'If the user wants to buy a required commercial license, show the verified `details_url` for that exact plugin in the Maysano store. Let the user complete the purchase there. Never submit an order or request payment details.'
+
+SHARED_GUIDANCE = "**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.\n\nBefore starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.\n\nFor each required commercial plugin, check whether the user already has a valid license through the documented local check or existing account. If access is missing, explain which capability requires it and suggest checking with their organization’s license administrator. Never request license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano plugin, match its `store_plugin_id` exactly in https://plugins.maysano.com/api/plugin-index. For setup or access information, use only the matching `codex_info_url` from the index. If the index, ID or information URL is unavailable, report that the information link is unavailable and continue any supported local work. Do not guess a link. A listing does not establish compatibility or entitlement." + "\n\n" + STORE_PURCHASE_GUIDANCE
 
 
 def _install_packages(text):
@@ -81,8 +83,8 @@ def check_guidance(body, plugins=None, sdk=None, *, kind="skill"):
         store_id=plugin.get('store_plugin_id')
         if store_id and (not isinstance(store_id,str) or store_id.lower() not in text.lower() or 'https://plugins.maysano.com/api/plugin-index' not in full_text):
             raise ValueError('Include the required plugin store ID and product lookup guidance')
-        if plugin.get('license_class') == 'commercial' and not (re.search(r'\blicen[cs]e\b',text,re.I) and re.search(r'\b(?:purchase|buy|obtain)\b',text,re.I)):
-            raise ValueError('Explain how to obtain the required commercial plugin licence')
+        if plugin.get('license_class') == 'commercial' and not (re.search(r'\blicen[cs]e\b',text,re.I) and re.search(r'\b(?:check|verify|confirm|inspect|valid|entitlement|access|licensed)\b',text,re.I)):
+            raise ValueError('Explain how to check existing access to the required commercial plugin')
     if kind == "skill":
         check_install_commands(text, plugins)
     return True
