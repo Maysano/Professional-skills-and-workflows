@@ -1,0 +1,49 @@
+id: open-semantics-map-payload
+purpose: Assess observed payload fields against a vocabulary without requiring an
+  ODPS product.
+name: Map fields in a JSON sample
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/open-semantics-map-payload/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: '>=0.9.0'
+  evidence: null
+plugins:
+- id: open-data-products-semantics
+  store_plugin_id: open-data-products-semantics
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/open-semantics
+  details_url: https://plugins.maysano.com/plugins/open-data-products-semantics/
+dependencies: []
+environments:
+  claude-code:
+    evidence: null
+    status: untested
+    tested_versions: null
+  codex:
+    evidence: null
+    status: untested
+    tested_versions: null
+effects:
+- read
+- local-write
+- network
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: 629efcc548ec58ca9c2cdaabcd1f03b24946a9bc
+canonical_url: https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-map-payload/SKILL.md
+listing_revision: '1'
+linking_permission: true

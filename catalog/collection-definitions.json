@@ -5,5 +5,21 @@
     "purpose": "Inventory an open catalogue, then turn one selected dataset into a private product draft using the same air-quality example.",
     "plugin_id": null,
     "members": ["assess-dcat-catalog", "draft-odps-from-dcat"]
+  },
+  {
+    "id": "open-semantics-skills",
+    "name": "Open Semantics skills",
+    "purpose": "Connect a vocabulary, annotate a product, assess coverage and export reviewed field mappings.",
+    "plugin_id": "open-data-products-semantics",
+    "members": [
+      "open-semantics-setup",
+      "open-semantics-annotate-product",
+      "open-semantics-audit-coverage",
+      "open-semantics-export-dictionary",
+      "open-semantics-export-rdf",
+      "open-semantics-find-concepts",
+      "open-semantics-map-payload",
+      "open-semantics-review-mappings"
+    ]
   }
 ]

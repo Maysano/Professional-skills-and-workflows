@@ -26,6 +26,78 @@
       ]
     },
     {
+      "id": "open-semantics-skills",
+      "name": "Open Semantics skills",
+      "purpose": "Connect a vocabulary, annotate a product, assess coverage and export reviewed field mappings.",
+      "plugin_id": "open-data-products-semantics",
+      "members": [
+        {
+          "id": "open-semantics-setup",
+          "name": "Set up Open Semantics",
+          "purpose": "Verify the local analyzer, then configure and test the vocabulary connection needed for a real payload.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-annotate-product",
+          "name": "Annotate a product from a sample",
+          "purpose": "Generate an annotated ODPS product and field assessment in one unattended two-file run.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-audit-coverage",
+          "name": "Explain semantic assessment coverage",
+          "purpose": "Explain which fields were mapped, left unresolved or never searched in an existing Open Semantics assessment.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-export-dictionary",
+          "name": "Export a field dictionary",
+          "purpose": "Turn an assessment into a reader-facing JSON dictionary of field meanings and vocabulary links.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-export-rdf",
+          "name": "Export semantic mappings as RDF",
+          "purpose": "Serialize a payload mapping as Turtle and deliver an ODPS snippet with a relative reference.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-find-concepts",
+          "name": "Find vocabulary concepts for a term",
+          "purpose": "Look up a field name and inspect the vocabulary labels, URIs and lexical evidence returned for it.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-map-payload",
+          "name": "Map fields in a JSON sample",
+          "purpose": "Assess observed payload fields against a vocabulary without requiring an ODPS product.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        },
+        {
+          "id": "open-semantics-review-mappings",
+          "name": "Apply explicit mapping decisions",
+          "purpose": "Produce a reviewed mapping artifact from a saved assessment and the reviewer’s field-by-field decisions.",
+          "kind": "skill",
+          "version": "0.1.0",
+          "status": "experimental"
+        }
+      ]
+    },
+    {
       "id": "openmetadata-dq-skills",
       "name": "Professional OpenMetadata skills",
       "purpose": "Run existing ODPS rules on SQL tables and pandas DataFrames. Report every result by dimension or stop at the first failure, then publish a failed result to OpenMetadata and read it back.",
