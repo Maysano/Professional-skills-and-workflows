@@ -1,0 +1,443 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "slug": "openmetadata-dq",
+      "name": "Professional OpenMetadata",
+      "summary": "Run existing ODPS rules on SQL tables and pandas DataFrames. Report every result by dimension or stop at the first failure, then publish a failed result to OpenMetadata and read it back.",
+      "platform": "OpenMetadata",
+      "repository": "Maysano/professional-openmetadata",
+      "revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "distribution": "professional-openmetadata",
+      "version": "0.1.0.dev1",
+      "artifact_sha256": "13a36c93fcde7c04c80055be0d9b4ff7f0e032eb6a50fe7aa8532279519c4e8c",
+      "command": "professional-openmetadata setup",
+      "sdk_requirement": ">=1.0.0.dev1,<2",
+      "skills": [
+        {
+          "id": "odp-om-dq-dataframe",
+          "name": "Validate a DataFrame batch",
+          "purpose": "Evaluate an in-memory pandas DataFrame or CSV batch using OpenMetadata validators and ODPS dimension reporting.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-om-dq-inventory",
+          "name": "Inspect executable quality rules",
+          "purpose": "Identify supported executable rules, their ODPS dimensions and their mapping to OpenMetadata test definitions.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-om-dq-publish",
+          "name": "Publish a measured DQ result",
+          "purpose": "Publish one measured rule to its corresponding existing OpenMetadata test case and verify the stored timestamp and metrics.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read",
+            "network",
+            "external-write"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-om-dq-read-result",
+          "name": "Read back a quality result",
+          "purpose": "Retrieve a stored OpenMetadata quality result by case and exact execution timestamp for audit or ETL reconciliation.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read",
+            "network"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-om-dq-setup",
+          "name": "Check OpenMetadata DQ readiness",
+          "purpose": "Check the installed SDK, plugin configuration and local activation before a DQ run.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-om-dq-table",
+          "name": "Validate a SQL table",
+          "purpose": "Run ODPS quality controls on a named SQL table and examine dimension-level results without copying the table into a DataFrame.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read",
+            "network"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        }
+      ],
+      "inventory": {
+        "commands": [
+          "open-data-products openmetadata-dq config init",
+          "open-data-products openmetadata-dq config show",
+          "open-data-products openmetadata-dq dataframe",
+          "open-data-products openmetadata-dq inventory",
+          "open-data-products openmetadata-dq license activate",
+          "open-data-products openmetadata-dq license offline-import",
+          "open-data-products openmetadata-dq license offline-request",
+          "open-data-products openmetadata-dq license status",
+          "open-data-products openmetadata-dq publish",
+          "open-data-products openmetadata-dq read-result",
+          "open-data-products openmetadata-dq setup",
+          "open-data-products openmetadata-dq status",
+          "open-data-products openmetadata-dq table",
+          "professional-openmetadata config init",
+          "professional-openmetadata config show",
+          "professional-openmetadata dataframe",
+          "professional-openmetadata inventory",
+          "professional-openmetadata license activate",
+          "professional-openmetadata license offline-import",
+          "professional-openmetadata license offline-request",
+          "professional-openmetadata license status",
+          "professional-openmetadata publish",
+          "professional-openmetadata read-result",
+          "professional-openmetadata setup",
+          "professional-openmetadata status",
+          "professional-openmetadata table"
+        ],
+        "skills": [
+          "odp-om-dq-dataframe",
+          "odp-om-dq-inventory",
+          "odp-om-dq-publish",
+          "odp-om-dq-read-result",
+          "odp-om-dq-setup",
+          "odp-om-dq-table"
+        ],
+        "tools": []
+      }
+    },
+    {
+      "slug": "soda",
+      "name": "Professional Soda",
+      "summary": "Run existing ODPS SodaCL checks on DuckDB tables or CSV batches, explain failures by dimension, compare results and gate CI.",
+      "platform": "Soda",
+      "repository": "Maysano/professional-soda",
+      "revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "distribution": "professional-soda",
+      "version": "0.1.0.dev1",
+      "artifact_sha256": "8317fa74cc3e4832fc034e9fb9b0f7eaaa8a20bbb3a9c20c6cdb229f5f49814a",
+      "command": "professional-soda setup",
+      "sdk_requirement": ">=1.0.0.dev1,<2",
+      "skills": [
+        {
+          "id": "odp-soda-compare",
+          "name": "Compare two Soda batch reports",
+          "purpose": "Compare measured metrics and status changes across two Soda reports and identify added or removed rules.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-soda-explain",
+          "name": "Explain a Soda failure by dimension",
+          "purpose": "Trace a failed or unevaluable dimension to its source rule, threshold and measured Soda metrics.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-soda-gate",
+          "name": "Gate CI using a Soda report",
+          "purpose": "Set the CI job exit status from a saved Soda report, with separate warning, data failure and execution-error outcomes.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-soda-inventory",
+          "name": "Inventory ODPS SodaCL checks",
+          "purpose": "Locate SodaCL rules in an ODPS product or quality profile and identify their declared dimensions.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-soda-lint",
+          "name": "Lint an ODPS SodaCL profile",
+          "purpose": "Find unsupported check syntax, missing thresholds or ambiguous ODPS dimension bindings before running a batch.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        },
+        {
+          "id": "odp-soda-scan",
+          "name": "Scan a batch with SodaCL",
+          "purpose": "Run selected SodaCL rules on a DuckDB table or CSV and collect measured checks grouped by ODPS dimension.",
+          "version": "0.1.0-dev.1",
+          "domains": [
+            "data-quality"
+          ],
+          "effects": [
+            "read"
+          ],
+          "execution_paths": [
+            "cli"
+          ],
+          "environments": {
+            "codex": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            },
+            "claude-code": {
+              "status": "untested",
+              "tested_versions": null,
+              "evidence": null
+            }
+          }
+        }
+      ],
+      "inventory": {
+        "commands": [
+          "open-data-products soda compare",
+          "open-data-products soda config init",
+          "open-data-products soda config show",
+          "open-data-products soda explain",
+          "open-data-products soda gate",
+          "open-data-products soda inventory",
+          "open-data-products soda license activate",
+          "open-data-products soda license offline-import",
+          "open-data-products soda license offline-request",
+          "open-data-products soda license status",
+          "open-data-products soda lint",
+          "open-data-products soda scan",
+          "open-data-products soda setup",
+          "open-data-products soda status",
+          "professional-soda compare",
+          "professional-soda config init",
+          "professional-soda config show",
+          "professional-soda explain",
+          "professional-soda gate",
+          "professional-soda inventory",
+          "professional-soda license activate",
+          "professional-soda license offline-import",
+          "professional-soda license offline-request",
+          "professional-soda license status",
+          "professional-soda lint",
+          "professional-soda scan",
+          "professional-soda setup",
+          "professional-soda status"
+        ],
+        "skills": [
+          "odp-soda-compare",
+          "odp-soda-explain",
+          "odp-soda-gate",
+          "odp-soda-inventory",
+          "odp-soda-lint",
+          "odp-soda-scan"
+        ],
+        "tools": []
+      }
+    }
+  ]
+}

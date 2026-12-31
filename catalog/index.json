@@ -2458,6 +2458,742 @@
       ]
     },
     {
+      "id": "odp-om-dq-dataframe",
+      "name": "Validate a DataFrame batch",
+      "purpose": "Evaluate an in-memory pandas DataFrame or CSV batch using OpenMetadata validators and ODPS dimension reporting.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-inventory",
+      "name": "Inspect executable quality rules",
+      "purpose": "Identify supported executable rules, their ODPS dimensions and their mapping to OpenMetadata test definitions.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-publish",
+      "name": "Publish a measured DQ result",
+      "purpose": "Publish one measured rule to its corresponding existing OpenMetadata test case and verify the stored timestamp and metrics.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network",
+        "external-write"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-read-result",
+      "name": "Read back a quality result",
+      "purpose": "Retrieve a stored OpenMetadata quality result by case and exact execution timestamp for audit or ETL reconciliation.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-setup",
+      "name": "Check OpenMetadata DQ readiness",
+      "purpose": "Check the installed SDK, plugin configuration and local activation before a DQ run.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-om-dq-table",
+      "name": "Validate a SQL table",
+      "purpose": "Run ODPS quality controls on a named SQL table and examine dimension-level results without copying the table into a DataFrame.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read",
+        "network"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/openmetadata-dq.json",
+      "source_revision": "a6c406722811198c79d1446737c8eaccc4166f9c",
+      "canonical_url": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/openmetadata-dq/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "openmetadata-dq",
+          "package": "professional-openmetadata",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "openmetadata-dq-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-compare",
+      "name": "Compare two Soda batch reports",
+      "purpose": "Compare measured metrics and status changes across two Soda reports and identify added or removed rules.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-explain",
+      "name": "Explain a Soda failure by dimension",
+      "purpose": "Trace a failed or unevaluable dimension to its source rule, threshold and measured Soda metrics.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-gate",
+      "name": "Gate CI using a Soda report",
+      "purpose": "Set the CI job exit status from a saved Soda report, with separate warning, data failure and execution-error outcomes.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-inventory",
+      "name": "Inventory ODPS SodaCL checks",
+      "purpose": "Locate SodaCL rules in an ODPS product or quality profile and identify their declared dimensions.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-lint",
+      "name": "Lint an ODPS SodaCL profile",
+      "purpose": "Find unsupported check syntax, missing thresholds or ambiguous ODPS dimension bindings before running a batch.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
+      "id": "odp-soda-scan",
+      "name": "Scan a batch with SodaCL",
+      "purpose": "Run selected SodaCL rules on a DuckDB table or CSV and collect measured checks grouped by ODPS dimension.",
+      "version": "0.1.0-dev.1",
+      "domains": [
+        "data-quality"
+      ],
+      "effects": [
+        "read"
+      ],
+      "execution_paths": [
+        "cli"
+      ],
+      "environments": {
+        "codex": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        },
+        "claude-code": {
+          "status": "untested",
+          "tested_versions": null,
+          "evidence": null
+        }
+      },
+      "kind": "skill",
+      "scope": "domain",
+      "status": "experimental",
+      "source_type": "external",
+      "source": "catalog/releases/soda.json",
+      "source_revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+      "canonical_url": "https://plugins.maysano.com/plugins/soda/",
+      "linking_permission": true,
+      "owner": "Maysano",
+      "license": "Proprietary",
+      "creators": [],
+      "maintainers": [],
+      "dependencies": [],
+      "resources": [],
+      "workflow_paths": [],
+      "history": "https://plugins.maysano.com/plugins/soda/",
+      "sdk": {
+        "package": "open-data-products",
+        "constraint": ">=1.0.0.dev1,<2",
+        "version_scheme": "pep440"
+      },
+      "plugins": [
+        {
+          "id": "soda",
+          "package": "professional-soda",
+          "required": true,
+          "constraint": "==0.1.0.dev1",
+          "version_scheme": "pep440"
+        }
+      ],
+      "artifact": null,
+      "collections": [
+        "soda-skills"
+      ]
+    },
+    {
       "id": "open-semantics-annotate-product",
       "purpose": "Generate an annotated ODPS product and field assessment in one unattended two-file run.",
       "name": "Annotate a product from a sample",
@@ -2511,8 +3247,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-annotate-product/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-annotate-product/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-annotate-product.yaml",
@@ -2573,8 +3309,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-audit-coverage/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-audit-coverage/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-audit-coverage.yaml",
@@ -2636,8 +3372,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-export-dictionary/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-export-dictionary/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-export-dictionary.yaml",
@@ -2699,8 +3435,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-export-rdf/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-export-rdf/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-export-rdf.yaml",
@@ -2763,8 +3499,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-find-concepts/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-find-concepts/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-find-concepts.yaml",
@@ -2827,8 +3563,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-map-payload/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-map-payload/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-map-payload.yaml",
@@ -2890,8 +3626,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-review-mappings/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-review-mappings/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-review-mappings.yaml",
@@ -2954,8 +3690,8 @@
       ],
       "workflow_paths": [],
       "resources": [],
-      "source_revision": "3ba669b59bc7c70832e93cfeb262c6b294475f2f",
-      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-setup/SKILL.md",
+      "source_revision": "629efcc548ec58ca9c2cdaabcd1f03b24946a9bc",
+      "canonical_url": "https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-setup/SKILL.md",
       "listing_revision": "1",
       "linking_permission": true,
       "source": "catalog/external/open-semantics-setup.yaml",

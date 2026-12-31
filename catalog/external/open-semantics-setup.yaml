@@ -43,7 +43,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: 3ba669b59bc7c70832e93cfeb262c6b294475f2f
-canonical_url: https://github.com/Open-Data-Product-Initiative/open-semantics/blob/3ba669b59bc7c70832e93cfeb262c6b294475f2f/skills/open-semantics-setup/SKILL.md
+source_revision: 629efcc548ec58ca9c2cdaabcd1f03b24946a9bc
+canonical_url: https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-setup/SKILL.md
 listing_revision: '1'
 linking_permission: true
