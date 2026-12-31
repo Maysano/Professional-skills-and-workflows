@@ -4,7 +4,7 @@
   "summary": "Run existing ODPS SodaCL checks on DuckDB tables or CSV batches, explain failures by dimension, compare results and gate CI.",
   "platform": "Soda",
   "repository": "Maysano/professional-soda",
-  "revision": "38791c1d43ec56f8a27f18aac3d510ce6fa69199",
+  "revision": "7de1f0903cec7d923776e32caef07ca6c9184f2a",
   "distribution": "professional-soda",
   "version": "0.1.0.dev1",
   "artifact_sha256": "8317fa74cc3e4832fc034e9fb9b0f7eaaa8a20bbb3a9c20c6cdb229f5f49814a",
