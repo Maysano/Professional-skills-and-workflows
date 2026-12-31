@@ -10,12 +10,12 @@ class GuidanceTests(unittest.TestCase):
             with self.subTest(text=text),self.assertRaises(ValueError):
                 check_guidance('## Checks for Claude and Codex\n\n'+text+'\n\n## Steps\n')
     def test_accepts_explicit_prerequisite_paths(self):
-        self.assertTrue(check_guidance('## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nConfirm the input is available; no SDK or plugins are required.\n'))
-        self.assertTrue(check_guidance('## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the SDK version locally; if missing, install it with the verified command.\n'))
+        self.assertTrue(check_guidance('## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the SDK with `open-data-products --version`. If missing, run `python -m pip install open-data-products` and repeat the check.\n'))
+        self.assertTrue(check_guidance('## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the SDK with `open-data-products --version`. If missing, run `python -m pip install "open-data-products>=0.9"` and repeat the check.\n'))
 
     def test_required_plugin_needs_store_and_licence_guidance(self):
         plugin={'id':'example-plugin','required':True,'store_plugin_id':'store-xyz','license_class':'commercial'}
-        text='## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the example-plugin version; install it if missing.\n'
+        text='## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the example-plugin version; if missing, use `python -m pip install open-data-products example-plugin`.\n'
         with self.assertRaisesRegex(ValueError,'store ID'):
             check_guidance(text,[plugin])
         text+='Use store-xyz to identify the product in the store index.\n'
@@ -24,7 +24,7 @@ class GuidanceTests(unittest.TestCase):
         self.assertTrue(check_guidance(text+'Confirm the licence, and obtain it before installation.\n',[plugin]))
 
     def test_shared_guidance_must_remain_unchanged(self):
-        section='## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck local inputs; no SDK or plugins are required.\n'
+        section='## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the SDK with `open-data-products --version`. If missing, run `python -m pip install open-data-products` and repeat the check.\n'
         self.assertTrue(check_guidance(section))
         with self.assertRaisesRegex(ValueError,'unchanged'):
             check_guidance(section.replace('Do not purchase automatically','Purchase automatically'))
@@ -40,3 +40,13 @@ class GuidanceTests(unittest.TestCase):
         placeholder = (ROOT / 'templates' / 'skill-template.md').read_text()
         with self.assertRaisesRegex(ValueError, 'task-specific'):
             check_guidance(placeholder)
+
+
+class InstallCommandTests(unittest.TestCase):
+    def test_skill_needs_named_install_commands(self):
+        section = '## Checks for Claude and Codex\n\n' + SHARED_GUIDANCE + '\n\nCheck the environment. '
+        with self.assertRaisesRegex(ValueError, 'open-data-products'):
+            check_guidance(section + 'Install the SDK using the README.')
+        with self.assertRaisesRegex(ValueError, 'example-plugin'):
+            check_guidance(section + '`python -m pip install open-data-products`. Verify example-plugin.', [{'id': 'example-plugin', 'required': False}])
+        assert check_guidance(section + '`python -m pip install "open-data-products @ git+https://example.org/sdk.git@v1"`')

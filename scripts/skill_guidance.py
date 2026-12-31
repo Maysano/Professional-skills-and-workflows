@@ -1,10 +1,56 @@
 """Check that skills retain actionable inline assistant prerequisite guidance."""
 import re
+import shlex
+from pathlib import PurePosixPath
+
+from packaging.requirements import InvalidRequirement, Requirement
+from packaging.utils import InvalidWheelFilename, canonicalize_name, parse_wheel_filename
 
 SHARED_GUIDANCE = "**NOTE — Required: keep this section and mandatory Claude and Codex guidance:** Keep this shared guidance unchanged in every skill and workflow. Add task-specific checks after this block.\n\nBefore starting, use your normal shell to check task inputs, the output location, and required SDK and plugins. If a required SDK or plugin is missing, explain its purpose and use the verified installation instructions in this skill with the user's authorization, then recheck it and resume the original task. If installation or compatibility is unknown, stop only the affected steps and report the blocker. Do not ask for or expose credentials.\n\nFor each required commercial plugin, check whether the user already has a valid license. If not, guide them to purchase or obtain access through the verified product page. Do not purchase automatically or ask for license secrets. Optional plugins do not block unrelated tasks. For a declared Maysano store plugin, read https://plugins.maysano.com/api/plugin-index, match its `store_plugin_id` exactly, and show its `details_url`. If the index, ID or URL is unavailable, report the blocker; do not guess a link. A store listing does not establish installation compatibility or entitlement."
 
 
-def check_guidance(body, plugins=None, sdk=None):
+def _install_packages(text):
+    """Read package operands in documented pip commands without executing them."""
+    packages = set()
+    code = re.findall(r"`{3}(?:sh|bash|shell|console)?[ \t]*\n(.*?)^`{3}[ \t]*$|`([^`\n]+)`", text, re.S | re.M)
+    for block, inline in code:
+        for line in (block or inline).replace("\\\n", " ").splitlines():
+            match = re.fullmatch(r"\s*(?:\$ )?(?:python(?:3(?:\.\d+)?)? -m pip|(?:uv )?pip3?) install (.+)", line)
+            if not match:
+                continue
+            try:
+                args = iter(shlex.split(match[1], comments=True))
+            except ValueError:
+                continue
+            for arg in args:
+                if arg in {"-f", "--find-links", "-i", "--index-url", "--extra-index-url", "-c", "--constraint", "-r", "--requirement", "--target"}:
+                    next(args, None)
+                    continue
+                try:
+                    if arg.endswith(".whl"):
+                        name = parse_wheel_filename(PurePosixPath(arg).name)[0]
+                    else:
+                        name = Requirement(arg).name
+                    packages.add(canonicalize_name(name))
+                except (InvalidRequirement, InvalidWheelFilename):
+                    continue
+    return packages
+
+
+def check_install_commands(text, plugins):
+    packages = _install_packages(text)
+    expected = {"open-data-products"}
+    for plugin in plugins or []:
+        if isinstance(plugin, dict):
+            name = plugin.get("package") or plugin.get("id")
+            if name:
+                expected.add(name)
+    missing = sorted(name for name in expected if canonicalize_name(name) not in packages)
+    if missing:
+        raise ValueError("Include a copyable install command in the checks for " + ", ".join(missing))
+
+
+def check_guidance(body, plugins=None, sdk=None, *, kind="skill"):
     """Reject missing, empty, placeholder or non-actionable prerequisite guidance."""
     matches=list(re.finditer(r'^## Checks for Claude and Codex[ \t]*$',body,re.MULTILINE))
     if len(matches)!=1:
@@ -37,4 +83,6 @@ def check_guidance(body, plugins=None, sdk=None):
             raise ValueError('Include the required plugin store ID and product lookup guidance')
         if plugin.get('license_class') == 'commercial' and not (re.search(r'\blicen[cs]e\b',text,re.I) and re.search(r'\b(?:purchase|buy|obtain)\b',text,re.I)):
             raise ValueError('Explain how to obtain the required commercial plugin licence')
+    if kind == "skill":
+        check_install_commands(text, plugins)
     return True

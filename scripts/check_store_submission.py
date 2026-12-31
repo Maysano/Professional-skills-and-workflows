@@ -98,7 +98,7 @@ def check(root, ident):
         else:
             reason = 'The skill is missing or invalid; check the required metadata, sections and supporting files.'
         raise ValueError(reason) from exc
-    check_guidance((folder / 'SKILL.md').read_text(encoding='utf-8'), product.get('plugins'), product.get('sdk'))
+    check_guidance((folder / 'SKILL.md').read_text(encoding='utf-8'), product.get('plugins'), product.get('sdk'), kind=product['kind'])
     if product.get('license') not in OPEN_LICENSES:
         raise ValueError('A supported open licence is required')
     if not isinstance(product.get('owner'),str) or not product['owner'].strip():

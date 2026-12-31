@@ -177,6 +177,10 @@ def load(path, root=ROOT):
             if not reference.is_relative_to(root.resolve()) or not reference.is_file():
                 raise ValueError(f'{path}: broken or unsafe link {target}')
     data['source'] = path.relative_to(root).as_posix()
+    if data['kind'] == 'skill':
+        from skill_guidance import check_install_commands
+        checks = body.split('\n## Checks for Claude and Codex', 1)[1].split('\n## ', 1)[0]
+        check_install_commands(re.sub(r'<!--.*?-->', '', checks, flags=re.DOTALL), data.get('plugins'))
     return data, body.strip()
 
 

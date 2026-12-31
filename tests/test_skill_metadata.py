@@ -38,6 +38,7 @@ class SkillMetadataTests(unittest.TestCase):
             root=Path(tmp);shutil.copytree(ROOT/'skills',root/'skills')
             source=root/'skills/validate-product-definition/SKILL.md'
             _,front,body=source.read_text().split('---\n',2);data=yaml.safe_load(front)
+            body = body.replace('## Steps', 'Install the databricks integration with `python -m pip install integration`.\n\n## Steps')
             plugin={'id':'integration','required':True,'store_plugin_id':'databricks'}
             def save():
                 data['metadata']['odps-plugins']=json.dumps([plugin])

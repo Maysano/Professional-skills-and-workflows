@@ -15,7 +15,7 @@ class SafetyChecks(unittest.TestCase):
         self.folder=self.root/'skills'/'example';self.folder.mkdir(parents=True)
         (self.folder/'SKILL.md').write_text('Safe instructions for the user.\n')
         (self.folder/'RELEASE-HISTORY.md').write_text('# Release history\n')
-        self.product={'license':'Apache-2.0','owner':'Author','creators':['Author'],'maintainers':['Author'],'plugins':[]}
+        self.product={'kind':'skill','license':'Apache-2.0','owner':'Author','creators':['Author'],'maintainers':['Author'],'plugins':[]}
     def tearDown(self): self.tmp.cleanup()
     def check(self):
         with patch.object(guard,'load',return_value=(self.product,'')), patch.object(guard,'check_guidance',return_value=True):
