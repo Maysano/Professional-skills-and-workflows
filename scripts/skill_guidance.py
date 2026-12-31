@@ -37,6 +37,19 @@ def _install_packages(text):
     return packages
 
 
+def check_install_commands(text, plugins):
+    packages = _install_packages(text)
+    expected = {"open-data-products"}
+    for plugin in plugins or []:
+        if isinstance(plugin, dict):
+            name = plugin.get("package") or plugin.get("id")
+            if name:
+                expected.add(name)
+    missing = sorted(name for name in expected if canonicalize_name(name) not in packages)
+    if missing:
+        raise ValueError("Include a copyable install command in the checks for " + ", ".join(missing))
+
+
 def check_guidance(body, plugins=None, sdk=None, *, kind="skill"):
     """Reject missing, empty, placeholder or non-actionable prerequisite guidance."""
     matches=list(re.finditer(r'^## Checks for Claude and Codex[ \t]*$',body,re.MULTILINE))
@@ -71,14 +84,5 @@ def check_guidance(body, plugins=None, sdk=None, *, kind="skill"):
         if plugin.get('license_class') == 'commercial' and not (re.search(r'\blicen[cs]e\b',text,re.I) and re.search(r'\b(?:purchase|buy|obtain)\b',text,re.I)):
             raise ValueError('Explain how to obtain the required commercial plugin licence')
     if kind == "skill":
-        packages = _install_packages(text)
-        expected = {"open-data-products"}
-        for plugin in plugins or []:
-            if isinstance(plugin, dict):
-                name = plugin.get("package") or plugin.get("id")
-                if name:
-                    expected.add(name)
-        missing = sorted(name for name in expected if canonicalize_name(name) not in packages)
-        if missing:
-            raise ValueError("Include a copyable install command in the checks for " + ", ".join(missing))
+        check_install_commands(text, plugins)
     return True

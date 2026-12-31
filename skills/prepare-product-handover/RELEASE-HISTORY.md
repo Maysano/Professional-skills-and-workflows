@@ -1,9 +1,5 @@
 # Prepare a product handover history
 
-## 0.2.2 — draft
-
-Include the shared setup checks and the SDK installation command in the skill.
-
 ## 0.2.1 — draft
 
 Bundle the release history with the skill and use portable URLs for catalog and available evidence. Assistant behavior remains untested.
