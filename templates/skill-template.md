@@ -45,7 +45,7 @@ For each required commercial plugin, check whether the user already has a valid 
 
 ### Task-specific checks
 
-Add the local input and output checks needed for this task. For each required SDK or plugin, add its verified installation command, supported version and local recheck, or explain the blocker if unknown. Keep this task-specific guidance inside the skill. Test available and missing prerequisites.
+Add the local input and output checks needed for this task. Always include a copyable installation command for the Open Data Products SDK and one for every plugin this skill uses. A single command may install both. Name the compatible distributions and versions or pinned source revisions. For a private release, explain where to obtain its authorized wheel and dependencies. Identify optional plugins by task. Show the local command to verify the capability and resume the task. For example, an SDK-only validation skill can install `python -m pip install open-data-products==0.9.0` and verify `open-data-products validate --help`. Replace this example with the commands verified for your skill. Keep this task-specific guidance inside the skill. Test available and missing prerequisites.
 
 
 ## Steps

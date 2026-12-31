@@ -177,6 +177,9 @@ def load(path, root=ROOT):
             if not reference.is_relative_to(root.resolve()) or not reference.is_file():
                 raise ValueError(f'{path}: broken or unsafe link {target}')
     data['source'] = path.relative_to(root).as_posix()
+    if data['kind'] == 'skill':
+        from skill_guidance import check_guidance
+        check_guidance(body, data.get('plugins'), sdk)
     return data, body.strip()
 
 
