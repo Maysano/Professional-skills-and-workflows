@@ -47,6 +47,8 @@ If the user wants to buy a required commercial license, show the verified `detai
 
 ### Task-specific checks
 
+<!-- For each commercial path distributed through Maysano or skills.sh, put its access instructions inside this skill. Name the plugin and its exact store ID. Show how to check the user's existing license. If access is missing, explain how the user can obtain it on the matching Maysano product page. Include the authorized distribution, copyable SDK and plugin install commands, and a local verification command. Leave payment and license secrets with the user. Keep the store purchase guidance in the store edition when exporting to another directory. -->
+
 Add the local input and output checks needed for this task. Always include a copyable installation command for the Open Data Products SDK and one for every plugin this skill uses. A single command may install both. Name the compatible distributions and versions or pinned source revisions. For a private release, explain where to obtain its authorized wheel and dependencies. Identify optional plugins by task. Show the local command to verify the capability and resume the task. For example, an SDK-only validation skill can install `python -m pip install open-data-products==0.9.0` and verify `open-data-products validate --help`. Replace this example with the commands verified for your skill. Keep this task-specific guidance inside the skill. Test available and missing prerequisites.
 
 
