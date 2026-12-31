@@ -41,7 +41,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: a4c778a2098ddc3da7d526728e922509bd7062c0
-canonical_url: https://github.com/Open-Data-Product-Initiative/datacompy-integration/blob/a4c778a2098ddc3da7d526728e922509bd7062c0/skills/odp-datacompy-setup/SKILL.md
-listing_revision: '1'
+source_revision: 4e66f95606dcd98149ba81a46b2a359854577dee
+canonical_url: https://github.com/Open-Data-Product-Initiative/datacompy-integration/blob/4e66f95606dcd98149ba81a46b2a359854577dee/skills/odp-datacompy-setup/SKILL.md
+listing_revision: '2'
 linking_permission: true

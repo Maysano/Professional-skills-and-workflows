@@ -41,7 +41,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: 506ef53623f1bd1895351ab14d3646e43c0ce704
-canonical_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration/blob/506ef53623f1bd1895351ab14d3646e43c0ce704/skills/odp-duckdb-compare-revisions/SKILL.md
-listing_revision: '1'
+source_revision: 619928788002e93885a616bc876f7c28442e5095
+canonical_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration/blob/619928788002e93885a616bc876f7c28442e5095/skills/odp-duckdb-compare-revisions/SKILL.md
+listing_revision: '2'
 linking_permission: true

@@ -41,7 +41,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: cfaab2d7b8f31ecd4202f902390c2aa1bf4ff4e1
-canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/cfaab2d7b8f31ecd4202f902390c2aa1bf4ff4e1/skills/odp-data-contract-review-schema-change/SKILL.md
-listing_revision: '1'
+source_revision: 3bc39de149930abc3849566e3b7008dbdd5077bc
+canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/3bc39de149930abc3849566e3b7008dbdd5077bc/skills/odp-data-contract-review-schema-change/SKILL.md
+listing_revision: '2'
 linking_permission: true
