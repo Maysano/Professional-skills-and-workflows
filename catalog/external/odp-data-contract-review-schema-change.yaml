@@ -1,0 +1,47 @@
+id: odp-data-contract-review-schema-change
+purpose: Identify consumer-visible changes between the JSON Schemas exported from
+  two ODCS revisions.
+name: Review a contract schema change
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/odp-data-contract-review-schema-change/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: '>=1.0.0.dev1'
+  evidence: null
+plugins:
+- id: odp-data-contract
+  store_plugin_id: data-contract
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration
+  details_url: https://plugins.maysano.com/plugins/data-contract/
+dependencies: []
+environments:
+  claude-code:
+    evidence: null
+    status: untested
+    tested_versions: null
+  codex:
+    evidence: null
+    status: untested
+    tested_versions: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: 3bc39de149930abc3849566e3b7008dbdd5077bc
+canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/3bc39de149930abc3849566e3b7008dbdd5077bc/skills/odp-data-contract-review-schema-change/SKILL.md
+listing_revision: '2'
+linking_permission: true

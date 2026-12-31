@@ -43,7 +43,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: 629efcc548ec58ca9c2cdaabcd1f03b24946a9bc
-canonical_url: https://github.com/Open-Data-Product-Initiative/open-semantics/blob/629efcc548ec58ca9c2cdaabcd1f03b24946a9bc/skills/open-semantics-find-concepts/SKILL.md
-listing_revision: '1'
+source_revision: 01a2251f7cd988adac3098fdf08dcdd7ab9d2731
+canonical_url: https://github.com/Open-Data-Product-Initiative/open-semantics/blob/01a2251f7cd988adac3098fdf08dcdd7ab9d2731/skills/open-semantics-find-concepts/SKILL.md
+listing_revision: '2'
 linking_permission: true

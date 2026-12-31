@@ -1,0 +1,47 @@
+id: odp-datacompy-check-tolerance
+purpose: Measure which CSV column differences remain when the agreed absolute numeric
+  tolerance is applied.
+name: Check the effect of numeric tolerance
+version: 0.1.0
+status: experimental
+kind: skill
+scope: sdk
+history: skills/odp-datacompy-check-tolerance/RELEASE-HISTORY.md
+source_type: external
+domains: []
+license: Apache-2.0
+owner: Open Data Product Initiative
+creators: []
+maintainers: []
+sdk:
+  package: open-data-products
+  version_scheme: pep440
+  constraint: '>=1.0.0.dev1'
+  evidence: null
+plugins:
+- id: odp-datacompy
+  store_plugin_id: datacompy
+  required: true
+  license_class: open
+  installation_url: https://github.com/Open-Data-Product-Initiative/datacompy-integration
+  details_url: https://plugins.maysano.com/plugins/datacompy/
+dependencies: []
+environments:
+  claude-code:
+    evidence: null
+    status: untested
+    tested_versions: null
+  codex:
+    evidence: null
+    status: untested
+    tested_versions: null
+effects:
+- read
+execution_paths:
+- cli
+workflow_paths: []
+resources: []
+source_revision: 4e66f95606dcd98149ba81a46b2a359854577dee
+canonical_url: https://github.com/Open-Data-Product-Initiative/datacompy-integration/blob/4e66f95606dcd98149ba81a46b2a359854577dee/skills/odp-datacompy-check-tolerance/SKILL.md
+listing_revision: '2'
+linking_permission: true

@@ -2,7 +2,7 @@ id: find-graph-governance-gaps
 purpose: Inspect an ODPG graph for assets with no recorded governance relationship
   and prepare questions for the steward.
 name: Find assets missing governance links
-version: 0.1.0
+version: 0.1.1
 status: experimental
 kind: skill
 scope: sdk
@@ -36,7 +36,7 @@ execution_paths:
 workflow_paths: []
 resources:
 - skills/find-graph-governance-gaps/examples/aviation.yaml
-source_revision: d024d5037d2572c1bfa17eed7e0dd4802e72b53e
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/find-graph-governance-gaps/SKILL.md
-listing_revision: '1'
+source_revision: 0bc69e37e072df94a4ac60645e125c488de06f2a
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/0bc69e37e072df94a4ac60645e125c488de06f2a/skills/find-graph-governance-gaps/SKILL.md
+listing_revision: '2'
 linking_permission: true

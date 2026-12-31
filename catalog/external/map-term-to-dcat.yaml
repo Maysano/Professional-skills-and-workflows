@@ -2,7 +2,7 @@ id: map-term-to-dcat
 purpose: How does this mapping profile represent Dataset in DCAT? Return the target
   identifier and the mapping relation from the selected profile.
 name: Map an ODPV term to DCAT
-version: 0.1.0
+version: 0.1.1
 status: experimental
 kind: skill
 scope: sdk
@@ -35,7 +35,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/map-term-to-dcat/SKILL.md
-listing_revision: '1'
+source_revision: 0bc69e37e072df94a4ac60645e125c488de06f2a
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/0bc69e37e072df94a4ac60645e125c488de06f2a/skills/map-term-to-dcat/SKILL.md
+listing_revision: '2'
 linking_permission: true

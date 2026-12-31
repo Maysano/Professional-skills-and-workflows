@@ -2,7 +2,7 @@ id: preview-odpr-recipe
 purpose: Inspect an ODPR execution plan, required inputs, planned writes and approvals
   without executing the recipe.
 name: Preview a recipe before allowing it to run
-version: 0.1.0
+version: 0.1.1
 status: experimental
 kind: skill
 scope: sdk
@@ -38,7 +38,7 @@ resources:
 - skills/preview-odpr-recipe/examples/recipe.yaml
 - skills/preview-odpr-recipe/examples/runner.yaml
 - skills/preview-odpr-recipe/examples/workspace/odpc/catalog.yaml
-source_revision: d024d5037d2572c1bfa17eed7e0dd4802e72b53e
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/d024d5037d2572c1bfa17eed7e0dd4802e72b53e/skills/preview-odpr-recipe/SKILL.md
-listing_revision: '1'
+source_revision: 0bc69e37e072df94a4ac60645e125c488de06f2a
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/0bc69e37e072df94a4ac60645e125c488de06f2a/skills/preview-odpr-recipe/SKILL.md
+listing_revision: '2'
 linking_permission: true

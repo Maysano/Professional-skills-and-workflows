@@ -4,7 +4,10 @@
     "name": "From a DCAT catalogue to an ODPS product",
     "purpose": "Inventory an open catalogue, then turn one selected dataset into a private product draft using the same air-quality example.",
     "plugin_id": null,
-    "members": ["assess-dcat-catalog", "draft-odps-from-dcat"]
+    "members": [
+      "assess-dcat-catalog",
+      "draft-odps-from-dcat"
+    ]
   },
   {
     "id": "open-semantics-skills",
@@ -20,6 +23,45 @@
       "open-semantics-find-concepts",
       "open-semantics-map-payload",
       "open-semantics-review-mappings"
+    ]
+  },
+  {
+    "id": "data-contract-skills",
+    "name": "Data Contract skills",
+    "purpose": "Lint ODCS contracts, export consumer schemas, review schema changes and draft an ODPS product.",
+    "plugin_id": "data-contract",
+    "members": [
+      "odp-data-contract-setup",
+      "draft-product-from-contract",
+      "odp-data-contract-export-schema",
+      "odp-data-contract-lint",
+      "odp-data-contract-review-schema-change"
+    ]
+  },
+  {
+    "id": "datacompy-skills",
+    "name": "DataComPy skills",
+    "purpose": "Reconcile dispatch and delivery CSVs, trace missing records, check tolerances and verify a replay.",
+    "plugin_id": "datacompy",
+    "members": [
+      "odp-datacompy-setup",
+      "odp-datacompy-check-tolerance",
+      "odp-datacompy-reconcile",
+      "odp-datacompy-trace-missing-keys",
+      "odp-datacompy-verify-replay"
+    ]
+  },
+  {
+    "id": "duckdb-skills",
+    "name": "DuckDB skills",
+    "purpose": "Inspect Parquet deliveries and check schema, volume and date coverage across revisions.",
+    "plugin_id": "duckdb",
+    "members": [
+      "odp-duckdb-setup",
+      "odp-duckdb-check-delivery-day",
+      "odp-duckdb-check-schema",
+      "odp-duckdb-compare-revisions",
+      "odp-duckdb-inspect"
     ]
   }
 ]

@@ -3,7 +3,7 @@ purpose: Use the partner inventory brief to prepare a product definition for a b
   owner. Deliver the generated YAML, schema result, source-backed business purpose
   and a short decision list for the owner.
 name: Turn a business brief into a reviewed ODPS draft
-version: 0.1.0
+version: 0.1.1
 status: experimental
 kind: skill
 scope: sdk
@@ -40,7 +40,7 @@ workflow_paths: []
 resources:
 - skills/business-brief-to-reviewed-product/examples/brief.md
 - skills/business-brief-to-reviewed-product/examples/inventory.yaml
-source_revision: c1a47c10a2fb03f3e4700d9b5ea504c0557fe768
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/c1a47c10a2fb03f3e4700d9b5ea504c0557fe768/skills/business-brief-to-reviewed-product/SKILL.md
-listing_revision: '1'
+source_revision: 0bc69e37e072df94a4ac60645e125c488de06f2a
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/0bc69e37e072df94a4ac60645e125c488de06f2a/skills/business-brief-to-reviewed-product/SKILL.md
+listing_revision: '2'
 linking_permission: true
