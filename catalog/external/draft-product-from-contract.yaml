@@ -43,7 +43,7 @@ execution_paths:
 workflow_paths: []
 resources:
 - skills/draft-product-from-contract/examples/orders.yaml
-source_revision: 3bc39de149930abc3849566e3b7008dbdd5077bc
-canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/3bc39de149930abc3849566e3b7008dbdd5077bc/skills/draft-product-from-contract/SKILL.md
-listing_revision: '4'
+source_revision: 54f7f5844cddc2a863213798fca19448f02ad702
+canonical_url: https://github.com/Open-Data-Product-Initiative/data-contract-integration/blob/54f7f5844cddc2a863213798fca19448f02ad702/skills/draft-product-from-contract/SKILL.md
+listing_revision: '5'
 linking_permission: true

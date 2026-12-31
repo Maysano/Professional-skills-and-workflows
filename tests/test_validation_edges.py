@@ -119,15 +119,15 @@ class StandardStructureTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Paths'): all_products(root)
 
 class CommercialLicenseTemplateTests(unittest.TestCase):
-    def test_templates_guide_commercial_license_and_purchase_without_secrets(self):
+    def test_templates_guide_commercial_license_and_access_without_secrets(self):
         for path in (ROOT/'templates').glob('*-template.md'):
             text=path.read_text().lower()
             with self.subTest(template=path.name):
                 self.assertIn('already has a valid license',text)
-                self.assertIn('purchase or obtain',text)
-                self.assertIn('do not purchase automatically',text)
+                self.assertIn('access is missing',text)
+                self.assertIn('never request license secrets',text)
                 self.assertIn('optional plugins',text)
                 self.assertIn('https://plugins.maysano.com/api/plugin-index',text)
                 self.assertIn('store_plugin_id',text)
-                self.assertIn('details_url',text)
+                self.assertIn('codex_info_url',text)
                 self.assertIn('do not guess a link',text)

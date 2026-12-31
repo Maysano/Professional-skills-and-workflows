@@ -21,13 +21,13 @@ class GuidanceTests(unittest.TestCase):
         text+='Use store-xyz to identify the product in the store index.\n'
         with self.assertRaisesRegex(ValueError,'commercial'):
             check_guidance(text,[plugin])
-        self.assertTrue(check_guidance(text+'Confirm the licence, and obtain it before installation.\n',[plugin]))
+        self.assertTrue(check_guidance(text+'Verify the existing licence before installation.\n',[plugin]))
 
     def test_shared_guidance_must_remain_unchanged(self):
         section='## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n\nCheck the SDK with `open-data-products --version`. If missing, run `python -m pip install open-data-products` and repeat the check.\n'
         self.assertTrue(check_guidance(section))
         with self.assertRaisesRegex(ValueError,'unchanged'):
-            check_guidance(section.replace('Do not purchase automatically','Purchase automatically'))
+            check_guidance(section.replace('use only the matching','ignore the matching'))
         with self.assertRaisesRegex(ValueError,'task-specific'):
             check_guidance('## Checks for Claude and Codex\n\n'+SHARED_GUIDANCE+'\n')
 

@@ -42,7 +42,7 @@ execution_paths:
 workflow_paths: []
 resources:
 - skills/odp-duckdb-inspect/assets/orders.parquet
-source_revision: 619928788002e93885a616bc876f7c28442e5095
-canonical_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration/blob/619928788002e93885a616bc876f7c28442e5095/skills/odp-duckdb-inspect/SKILL.md
-listing_revision: '2'
+source_revision: a49014c1e6f784c92ca9644b301e23f6e4873592
+canonical_url: https://github.com/Open-Data-Product-Initiative/duckdb-integration/blob/a49014c1e6f784c92ca9644b301e23f6e4873592/skills/odp-duckdb-inspect/SKILL.md
+listing_revision: '3'
 linking_permission: true

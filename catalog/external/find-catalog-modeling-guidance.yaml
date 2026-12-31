@@ -35,7 +35,7 @@ execution_paths:
 - cli
 workflow_paths: []
 resources: []
-source_revision: 0bc69e37e072df94a4ac60645e125c488de06f2a
-canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/0bc69e37e072df94a4ac60645e125c488de06f2a/skills/find-catalog-modeling-guidance/SKILL.md
-listing_revision: '2'
+source_revision: 25b47dbd4f88ab0386a4a77fc07b5bdb87a4db4f
+canonical_url: https://github.com/Open-Data-Product-Initiative/odp-agent-sdk/blob/25b47dbd4f88ab0386a4a77fc07b5bdb87a4db4f/skills/find-catalog-modeling-guidance/SKILL.md
+listing_revision: '3'
 linking_permission: true
