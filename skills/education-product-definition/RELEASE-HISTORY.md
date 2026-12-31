@@ -1,5 +1,9 @@
 # Draft an education product definition history
 
+## 0.3.2 — draft
+
+Include the shared setup checks and the SDK installation command in the skill.
+
 ## 0.3.1 — draft
 
 Record that the SDK-only validation path requires no additional plugin. Assistant behavior remains untested.
